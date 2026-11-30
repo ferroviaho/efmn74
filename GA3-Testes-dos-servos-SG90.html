@@ -18,7 +18,7 @@ body { margin:0; color:var(--texto); background:#f3f5f7; font:17px/1.65 Arial,He
 h1 { color:var(--azul); font-size:30px; line-height:1.2; text-align:left; }
 h2 { color:var(--azul); font-size:21px; margin-top:25px; padding-bottom:5px; border-bottom:1px solid #d6e2eb; }
 a { color:var(--azul); }
-.voltar { display:inline-block; font-weight:600; text-decoration:none; margin:10px 0; }
+.voltar { color:#0056b3; display:inline-block; font-weight:600; text-decoration:none; margin:10px 0; }
 table { width:100%; border-collapse:collapse; }
 th,td { border:1px solid #d7e1ea; padding:8px 12px; text-align:left; }
 th { background:var(--claro); color:var(--azul); }
@@ -48,7 +48,7 @@ footer { border-top:1px solid #d6e2eb; margin-top:28px; }
 <tr><td>D10</td><td>22</td><td>Marrom</td></tr>
 </tbody></table>
 <h2>Preparação</h2>
-<ol><li>Instalar a biblioteca <strong>ESP32Servo</strong> no Gerenciador de Bibliotecas da Arduino IDE.</li><li>Conferir cada ligação do sinal no GPIO indicado. Os fios vermelhos dos servos devem ser conectados entre si e fazer sua interligação ao +5 V protegido pelo relé na GA3. O GND do servo vai ao GND sob a mesa.</li><li>Alimentar os servos por fonte externa de 5 V adequada e unir o GND dessa fonte ao GND da ESP32. Não alimentar os cinco servos diretamente pelo pino 5 V ou pela USB da placa.</li><li>Manter as hastes livres de cargas mecânicas. Selecionar a placa e a porta na IDE, carregar o código e abrir o Monitor Serial em <strong>115200 baud</strong>.</li></ol>
+<ol><li>Instalar a biblioteca <strong>ESP32Servo</strong> no Gerenciador de Bibliotecas da Arduino IDE.</li><li>Conferir cada ligação do sinal no GPIO indicado. O fio vermelho do servo vai ao +5 V protegido pelo relé e o GND do servo vai à barra GND comum.</li><li>Alimentar os servos por fonte externa de 5 V adequada e unir o GND dessa fonte ao GND da ESP32. Não alimentar os cinco servos diretamente pelo pino 5 V ou pela USB da placa.</li><li>Manter as hastes livres de cargas mecânicas. Selecionar a placa e a porta na IDE, carregar o código e abrir o Monitor Serial em <strong>115200 baud</strong>.</li></ol>
 <div class="aviso"><strong>Atenção:</strong> os ângulos de 60°, 90° e 120° são valores conservadores de demonstração. Ajustar os limites de cada desvio após observar a mecânica, sem forçar a haste contra batentes. O código não substitui as proteções operacionais definitivas da GA3.</div>
 <h2>Comandos de teste</h2>
 <table><thead><tr><th>Tecla</th><th>Operação</th></tr></thead><tbody><tr><td>T</td><td>Testa D5, D6, D8, D9 e D10, um por vez.</td></tr><tr><td>A</td><td>Executa dez movimentos aleatórios, retornando ao centro após cada movimento.</td></tr><tr><td>P</td><td>Comanda os pares D5/D6 e D8/D9. D10 é testado pelo comando T.</td></tr><tr><td>R</td><td>Retorna os cinco servos à posição central.</td></tr></tbody></table>
