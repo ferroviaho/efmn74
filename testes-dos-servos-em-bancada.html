@@ -3,274 +3,181 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teste dos 5 servos da GA3 | EFMN 74</title>
-<style>
-* { box-sizing:border-box; }
-body { margin:0; background:#f4f1ea; color:#222;
-  font:17px/1.65 Georgia,"Times New Roman",serif; }
-header { background:#151515; color:white;
-  border-bottom:4px solid #c89b2b; }
-.marca { max-width:1000px; margin:auto; padding:12px 18px;
-  display:flex; align-items:center; justify-content:center;
-  gap:16px; text-align:center; font-family:Arial,sans-serif; }
-.marca img { width:72px; height:auto; display:block; }
-.marca p { margin:0; }
-.marca small { color:#ddd; }
-main { max-width:1000px; margin:auto; padding:28px 20px; }
-h1 { font-size:2rem; line-height:1.25; text-align:left; }
-h2 { font-size:1.4rem; margin-top:1.6em; line-height:1.3; }
-a { color:#0056b3; }
-li { margin-bottom:.5em; }
-.table-wrap { overflow-x:auto; }
-table { width:100%; border-collapse:collapse; margin:16px 0; }
-th,td { border:1px solid #ded7c8; padding:10px; text-align:left; }
-th { background:#e9e3d6; }
-.nota,.ficha { background:#fffdf8; padding:14px 20px;
-  border-left:4px solid #c89b2b; }
-pre { background:#fffdf8; padding:16px; overflow-x:auto;
-  font:13px/1.5 Consolas,monospace; }
-.voltar,footer { font-family:Arial,sans-serif; }
-footer { margin-top:30px; }
-.bancada-com-video { display:grid;
-  grid-template-columns:minmax(0,280px) minmax(0,1fr);
-  gap:26px; align-items:end; }
-.video-bancada { width:100%; margin:0; }
-.video-bancada video { display:block; width:100%;
-  height:auto; max-height:420px; object-fit:contain; }
-.inicio-bancada { margin-top:0; }
-.lista-bancada { padding-left:24px; margin-bottom:0; }
-.lista-bancada li:last-child { margin-bottom:0; }
-@media(max-width:600px) {
-  main { padding:24px 16px; } h1 { font-size:1.65rem; }
-  .marca { gap:12px; font-size:14px; }
-  .bancada-com-video { display:block; }
-  .video-bancada { max-width:280px; margin:0 0 20px; }
-}
-</style>
+<title>Material utilizado na GA3 | EFMN 74</title>
+<style>*{box-sizing:border-box} body{margin:0;background:#f4f1ea;color:#222;font:17px/1.6 Georgia,"Times New Roman",serif}
+header{background:#151515;color:#fff;border-bottom:4px solid #c89b2b}
+.marca{max-width:1000px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:center;gap:16px;font-family:Arial,sans-serif}
+.marca img{width:72px;height:auto;display:block}.marca p{margin:0}.marca small{color:#ddd}
+main{max-width:1100px;margin:auto;padding:30px 20px}h1{text-align:left;font-size:2rem;line-height:1.25}h2{font-size:1.4rem;margin-top:30px}
+a{color:#0056b3}.nota{background:#fffdf8;border-left:4px solid #c89b2b;padding:14px 20px}
+.tabela{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fffdf8;font:15px/1.5 Arial,sans-serif}
+th,td{border:1px solid #ded7c8;padding:12px;text-align:left;vertical-align:top}th{background:#e9e3d6}td:nth-child(2){min-width:130px}
+footer,.voltar{font-family:Arial,sans-serif}footer{margin-top:30px}
+@media(max-width:650px){main{padding:24px 14px}.marca{gap:10px;font-size:14px}h1{font-size:1.65rem}table{min-width:760px}}
+@media print{.voltar{display:none}.tabela{overflow:visible}table{min-width:0}tr{break-inside:avoid}}
+.material{background:#fffdf8;border:1px solid #ded7c8;padding:16px 20px;margin:16px 0}.material h2{margin:0 0 12px}.material p{margin:6px 0}</style>
 </head>
 <body>
 <header><div class="marca">
-<a href="index.html"><img src="logo-efmn74.PNG"
-alt="Ferrovia EFMN 74 — Início"></a>
+<a href="index.html"><img src="logo-efmn74.PNG" alt="Ferrovia EFMN 74 — Início"></a>
 <div><p>Ferrovia EFMN 74 - Escala HO</p>
 <small>Construção, automação, memória e documentação</small></div>
 </div></header>
 <main>
-<p class="voltar"><a href="biblioteca.html">← Voltar</a></p>
-<h1>Teste dos 5 servos da GA3</h1>
-<p>
-Este documento reúne o registro dos resultados e o roteiro de preparação,
-conexão e operação, preservado para consulta e para novos servos.</p>
-<h2>Resultados dos testes concluídos</h2>
-<p>Os 19 servos foram testados individualmente
-com um programa carregado pela Arduino IDE. Todos responderam aos comandos.
-Os cinco servos da GA3, D5, D6, D8, D9 e D10,
-responderam aos testes individuais e em pares, com as hastes livres.</p>
-<p class="nota">Os servos já aprovados não precisam repetir os testes
-por causa desta consolidação. O roteiro abaixo fica como referência.
-A aprovação em bancada não substitui o ajuste após a instalação no desvio.</p>
+<p class="voltar"><a href="biblioteca.html" style="color:#0056b3;font-weight:600;text-decoration:none">← Voltar</a></p>
+<h1>Material utilizado na GA3</h1>
 
-<div class="bancada-com-video">
-<figure class="video-bancada">
-<video controls playsinline preload="metadata"
->
-<source src="videos/ttd-01-desvio.mp4" type="video/mp4">
-Seu navegador não reproduz este vídeo.
-<a href="videos/ttd-01-desvio.mp4">Abrir o vídeo do TTD-01</a>.
-</video>
+<p>Relação dos materiais da gaveta de controle da Área 3 da EFMN 74, com quantidades e finalidade de uso. Inclui os componentes externos atendidos pela gaveta.</p>
 
-</figure>
- 
-<div class="texto-bancada">
-<h2 class="inicio-bancada">1. Preparar a bancada</h2>
-<ol class="lista-bancada">
-<li>Separar o notebook com Arduino IDE, cabo USB, ESP32,
-protoboard, jumpers, fonte regulada de 5 V com capacidade
-para a corrente de partida do servo e os servos a testar.</li>
-<li>Sugere-se instalar a ESP32 na protoboard,
-deixando os pinos acessíveis para as conexões. Deixar espaço
-para o braço do servo se movimentar livremente.</li>
-<li>Conferir o encaixe da ESP32. As duas fileiras de pinos devem
-ficar em grupos de contatos separados, sem curto entre elas.</li>
-<li>Identificar cada servo antes do teste. Conectar somente um
-por vez e manter o mecanismo livre de obstáculos.</li>
-<li>Fazer ou alterar as ligações com a fonte desligada e o cabo USB desconectado.</li>
-</ol>
-</div>
-</div>
-<h2>2. Fazer as ligações</h2>
-<p>As cores abaixo correspondem ao cabo original usual do SG90.
-Conferir a identificação do servo antes de conectar.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Fio ou conexão</th><th>Destino</th></tr></thead>
-<tbody>
-<tr><td>Vermelho do servo</td><td>Positivo da fonte externa regulada de 5 V.</td></tr>
-<tr><td>Marrom ou preto do servo</td><td>Negativo da fonte externa, ligado também ao GND da ESP32.</td></tr>
-<tr><td>Laranja ou amarelo do servo</td><td>GPIO18 da ESP32.</td></tr>
-<tr><td>Cabo USB de dados</td><td>Notebook e conector USB
-da ESP32.</td></tr>
-</tbody></table></div>
-<p class="nota">Nesta montagem, alimentar a ESP32 pelo USB e o servo
-pela fonte externa de 5 V, com GND comum. Não conectar o positivo da fonte
-externa ao Vin nem ao 3V3 da ESP32. Não alimentar o servo pelo 3V3.
-Usar fios pretos para GND e vermelhos para +5 V. Conferir a polaridade
-antes de ligar. Se houver reinicialização ou instabilidade, interromper
-o teste e conferir a alimentação.</p>
-<h2>3. Preparar a Arduino IDE</h2>
-<ol>
-<li>Abrir a Arduino IDE no notebook. Se necessário, obter o instalador
-compatível em <a href="https://www.arduino.cc/en/software">arduino.cc/en/software</a>.</li>
-<li>No Gerenciador de Placas, instalar o pacote
-<code>Esp32</code> da Espressif Systems, se ainda não estiver
-instalado. Se necessário, acrescentar em Arquivo → Preferências,
-no campo de URLs adicionais do Gerenciador de Placas:
-<a href="https://espressif.github.io/arduino-esp32/package_esp32_index.json"><code>https://espressif.github.io/arduino-esp32/package_esp32_index.json</code></a>.</li>
-<li>No Gerenciador de Bibliotecas, procurar e instalar
-<code>ESP32Servo</code>. Se a configuração já funciona, preservá-la.
-Registrar as versões da IDE, do pacote ESP32 e da biblioteca.</li>
-<li>Conectar a ESP32 ao notebook pelo cabo USB, mantendo o
-servo desconectado durante a gravação.</li>
-<li>Selecionar a placa correspondente. Para a ESP32 clássica
-genérica deste roteiro, usar <code>ESP32 Dev Module</code>.</li>
-<li>Selecionar a porta correspondente à ESP32. A numeração
-pode mudar conforme a conexão do notebook.</li>
-</ol>
-<h2>4. Inserir e gravar o código</h2>
-<ol>
-<li>Guardar o arquivo original antes de usar uma ESP32 que já controla
-a GA3. Carregar outro sketch substitui o programa da placa. Abrir um novo sketch. Selecionar e apagar o conteúdo inicial.</li>
-<li>Acessar o código-fonte pelo link indicado no item 5, copiá-lo integralmente e colá-lo na IDE.</li>
-<li>Salvar o sketch com o nome <code>TTD01_Servo</code>.</li>
-<li>Clicar em <strong>Verificar</strong>. A compilação deve
-terminar sem erros. Se houver erro, conferir a primeira mensagem
-antes de prosseguir.</li>
-<li>Clicar em <strong>Carregar</strong>. Aguardar a conclusão
-da gravação. Se ficar em <code>Connecting</code>, manter BOOT
-pressionado até iniciar a transferência e então soltar.</li>
-<li>Com a fonte externa desligada, desconectar o USB. Conectar o servo
-conforme a tabela e reconectar o USB. Manter a fonte do servo desligada
-até iniciar os testes.</li>
-<li>Abrir o Monitor Serial. Selecionar <strong>115200 baud</strong>
-e o final de linha <strong>Nova linha</strong>.</li>
-</ol>
-<h2>5. Código-fonte disponível na Biblioteca</h2>
-<p>Os códigos-fonte dos testes dos servos SG90 da GA3 estão disponíveis em <strong>Biblioteca → Programas da ESP32</strong>, na página <a href="GA3-Testes-dos-servos-SG90.html">GA3 - Testes dos servos SG90</a>. Consultar essa página para obter o programa antes de executar os procedimentos descritos a seguir.</p>
-<h2>6. Conhecer os comandos</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>Comando</th><th>Resultado esperado</th></tr></thead>
-<tbody>
-<tr><td>C</td><td>Comandar a posição central de 90°.</td></tr>
-<tr><td>D</td><td>Comandar a posição de teste de 80°.</td></tr>
-<tr><td>A</td><td>Comandar a posição de teste de 100°.</td></tr>
-<tr><td>Número entre 60 e 120</td><td>Comandar o valor
-informado, dentro da faixa permitida.</td></tr>
-<tr><td>S</td><td>Interromper os pulsos de controle.
-A alimentação permanece ligada.</td></tr>
-</tbody></table></div>
-<p>Digitar um comando por vez no Monitor Serial e pressionar
-Enviar ou Enter. Com Nova linha selecionada, o programa recebe
-o terminador necessário para executar o comando.</p>
-<p class="nota">Os valores de 80°, 90° e 100° são referências
-para o teste do servo livre. Não representam a calibração final
-dos desvios. A mensagem no Monitor Serial informa o comando
-enviado, não mede a posição física nem confirma o movimento.</p>
-<h2>7. Executar os testes</h2>
-<ol>
-<li>Conferir o GND comum, a polaridade e o braço livre. Ligar a fonte
-externa do servo. Enviar <code>C</code>. Observar o servo assumir a posição
-central comandada. No Monitor Serial, deve aparecer
-<code>Commanded position: 90</code>.</li>
-<li>Enviar <code>D</code>. Observar o deslocamento para um lado.
-O Monitor Serial deve indicar <code>Commanded position: 80</code>.</li>
-<li>Enviar <code>A</code>. Observar o deslocamento para o outro
-lado. O Monitor Serial deve indicar
-<code>Commanded position: 100</code>.</li>
-<li>Alternar D → A → D várias vezes. Conferir se o movimento
-é regular e se o braço retorna às mesmas posições.</li>
-<li>Se necessário, testar ajustes numéricos graduais dentro
-da faixa de 60 a 120, sempre com o braço livre.</li>
-<li>Enviar <code>S</code> para conferir a interrupção dos pulsos.
-O programa deve informar que a alimentação USB continua ligada. A fonte externa do servo também
-permanece ligada. Esse comando não substitui a desconexão da alimentação.</li>
-<li>Enviar <code>C</code> para retomar o controle e deixar o
-servo na posição central. Desligar a fonte externa e desconectar o USB.</li>
-<li>Registrar o resultado. Retirar o servo e conectar o próximo
-somente com a alimentação desligada. Repetir até testar todos.</li>
-</ol>
-<h2>8. O que deve ser encontrado</h2>
-<ul>
-<li>Movimento nos dois sentidos, acompanhando os comandos.</li>
-<li>Retorno repetível às posições comandadas.</li>
-<li>Funcionamento sem travamento, vibração contínua ou
-aquecimento anormal.</li>
-<li>ESP32 funcionando sem reinicializações durante o movimento.</li>
-<li>Mensagens legíveis no Monitor Serial, correspondentes
-aos comandos enviados.</li>
-</ul>
-<p>Aprovar o servo somente após observar seu funcionamento.
-Se houver irregularidade, interromper o teste, registrar o
-problema e conferir a montagem antes de repetir.</p>
-<h2>9. Registrar o resultado de cada servo</h2>
-<div class="ficha">
-<p>Data: ______________________________</p>
-<p>Identificação do servo: ______________________________</p>
-<p>GPIO utilizado no roteiro: 18</p>
-<p>Posições comandadas: C = 90°, D = 80°, A = 100°.
-Se alteradas, registrar os valores utilizados: ______________</p>
-<p>Quantidade de ciclos realizados: ______________________</p>
-<p>Movimento nos dois sentidos: __________________________</p>
-<p>Retorno às posições: _________________________________</p>
-<p>Vibração, travamento ou aquecimento: __________________</p>
-<p>Reinicialização da ESP32: _____________________________</p>
-<p>Resultado: Aprovado / Requer nova conferência.</p>
-<p>Observações: _________________________________________</p>
-<p>Versões da IDE, pacote ESP32 e biblioteca: ______________</p>
-<p>Alimentação e faixa de pulsos: ________________________</p>
-<p>Arquivo do programa e versão: ________________________</p>
-</div>
-<p>Guardar o arquivo <code>.ino</code> utilizado junto com os
-registros. Separar os servos aprovados daqueles que precisam
-de nova conferência.</p>
-<h2>10. Se houver dificuldade</h2>
-<ul>
-<li><strong>Porta não aparece.</strong> Conferir o cabo USB de
-dados e o reconhecimento da placa pelo notebook.</li>
-<li><strong>Erro de compilação.</strong> Conferir a placa
-selecionada, o pacote esp32 e a biblioteca ESP32Servo.</li>
-<li><strong>Texto ilegível.</strong> Conferir 115200 baud no
-Monitor Serial.</li>
-<li><strong>Comando não executado.</strong> Selecionar Nova linha
-e enviar apenas um comando por vez.</li>
-<li><strong>Servo parado.</strong> Desligar a fonte, desconectar o USB e conferir
-positivo, GND, sinal no GPIO18 e encaixe dos jumpers.</li>
-<li><strong>Servo tremendo ou ESP32 reiniciando.</strong>
-Interromper o teste e conferir a estabilidade da alimentação
-e das conexões.</li>
-<li><strong>Travamento ou aquecimento anormal.</strong>
-Desligar imediatamente e verificar se existe impedimento
-mecânico antes de repetir.</li>
-</ul>
-<h2>Uso de um testador manual independente</h2>
-<p>Se for usado um testador com controle manual próprio, seguir as marcações
-de sinal, positivo e GND do equipamento. Conectar com a alimentação desligada,
-selecionar o modo manual e mover o comando lentamente nos dois sentidos.
-Conferir o retorno e desligar antes de retirar o servo. Os comandos do
-Monitor Serial e o GPIO18 pertencem ao roteiro com ESP32 acima.</p>
-<h2>11. Depois da instalação no desvio</h2>
-<p>A aprovação na bancada verifica o funcionamento do servo
-livre. Depois de instalar cada servo no desvio, ajustar
-individualmente as posições DI e AC, observando o assentamento
-das agulhas e evitando esforço contínuo no mecanismo.</p>
-<p>Os ângulos usados na bancada não devem ser aplicados
-automaticamente ao conjunto instalado. Registrar os valores
-finais de cada desvio e conferir seu funcionamento pelo
-controle definitivo antes de liberar a circulação.</p>
-<h2>Referências para consulta</h2>
-<ul>
-<li><a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html">Espressif — Instalação do suporte ESP32</a>.</li>
-<li><a href="https://github.com/madhephaestus/ESP32Servo">ESP32Servo — Documentação da biblioteca</a>.</li>
-</ul>
-<footer><a href="biblioteca.html">← Voltar</a></footer>
-</main>
-</body>
-</html>
+<section class="material"><h2>1. ESP32</h2>
+<p><strong>Quantidade:</strong> 1 unidade.</p>
+<p><strong>Especificação:</strong> ESP32 DevKit V1 com 30 pinos soldados.</p>
+<p><strong>Aplicação:</strong> Controle da GA3.</p>
+</section>
+<section class="material"><h2>2. Protoboard</h2>
+<p><strong>Quantidade:</strong> 2 módulos.</p>
+<p><strong>Especificação:</strong> Protoboard de 830 pontos, passo 2,54 mm.</p>
+</section>
+<section class="material"><h2>3. Fonte de alimentação</h2>
+<p><strong>Quantidade:</strong> 1 unidade.</p>
+<p><strong>Especificação:</strong> Saída regulada de 5 V CC, 10 A.</p>
+</section>
+<section class="material"><h2>4. PIP — Protetor de inversão de polaridade</h2>
+<p><strong>Quantidade:</strong> 1 módulo.</p>
+<p><strong>Especificação:</strong> Módulo de proteção contra inversão de polaridade, com MOSFETs de baixo RDS(on). Versão de 5 a 26 V CC para até 10 A.</p>
+<p><strong>Aplicação:</strong> Proteção da alimentação da GA3.</p>
+</section>
+<section class="material"><h2>5. Porta-fusível</h2>
+<p><strong>Quantidade:</strong> 1 unidade.</p>
+<p><strong>Especificação:</strong> Porta-fusível em linha, compatível com o cartucho instalado.</p>
+</section>
+<section class="material"><h2>6. Fusível</h2>
+<p><strong>Quantidade:</strong> 1 unidade.</p>
+<p><strong>Especificação:</strong> Fusível compatível com o porta-fusível. Amperagem ainda não definida.</p>
+</section>
+<section class="material"><h2>7. Módulo de relé</h2>
+<p><strong>Quantidade:</strong> 1 unidade.</p>
+<p><strong>Especificação:</strong> Módulo de 1 canal, terminais DC+, DC− e IN1, contatos COM, NO e NC, comando compatível com ESP32.</p>
+</section>
+<section class="material"><h2>8. Buzzer</h2>
+<p><strong>Quantidade:</strong> 1 módulo.</p>
+<p><strong>Especificação:</strong> Módulo buzzer ativo, alimentação de 3,3 a 5 V CC.</p>
+<p><strong>Aplicação:</strong> Alarme sonoro da GA3.</p>
+</section>
+<section class="material"><h2>9. Resistores de pull-up</h2>
+<p><strong>Quantidade:</strong> 5 unidades.</p>
+<p><strong>Especificação:</strong> 4,7 kΩ, terminais axiais para protoboard. Para reposição, 1/4 W atende esta função.</p>
+<p><strong>Aplicação:</strong> Um por sinal dos sensores S10 a S14. Pull-up para 3,3 V.</p>
+</section>
+<section class="material"><h2>10. Módulos MOSFET</h2>
+<p><strong>Quantidade:</strong> 4 unidades.</p>
+<p><strong>Especificação:</strong> Módulo de chaveamento CC tipo XY-MOS / Dual MOSFET, com VIN+, VIN−, OUT+, OUT−, TRIG/PWM e GND.</p>
+</section>
+<section class="material"><h2>11. Barra comum de GND</h2>
+<p><strong>Quantidade:</strong> 1 unidade.</p>
+<p><strong>Especificação:</strong> Barra de cobre com pontos de conexão para os negativos.</p>
+</section>
+<section class="material"><h2>12. Sindal X0</h2>
+<p><strong>Quantidade:</strong> 1 barra de 2 bornes.</p>
+<p><strong>Especificação:</strong> Régua de bornes com parafusos e corpo isolante, compatível com os fios de 1,5 mm².</p>
+<p><strong>Aplicação:</strong> Entrada de +5 V e GND.</p>
+</section>
+<section class="material"><h2>13. Sindal X1</h2>
+<p><strong>Quantidade:</strong> 1 barra de 2 bornes.</p>
+<p><strong>Especificação:</strong> Régua de bornes com parafusos e corpo isolante, compatível com os fios utilizados.</p>
+<p><strong>Aplicação:</strong> Distribuição do positivo dos servos, alimentado pelo contato NO do relé.</p>
+</section>
+<section class="material"><h2>14. Sindal X2</h2>
+<p><strong>Quantidade:</strong> 1 barra de 8 bornes.</p>
+<p><strong>Especificação:</strong> Régua de bornes com parafusos e corpo isolante, compatível com os fios utilizados.</p>
+<p><strong>Aplicação:</strong> Saídas de alimentação dos LEDs pelos MOSFETs em quatro locais.Os negativos dos servos serão ligados ao barramento GND sob a mesa, comum à ESP32.</p>
+</section>
+<section class="material"><h2>15. Sindal X3</h2>
+<p><strong>Quantidade:</strong> 1 barra de 5 bornes.</p>
+<p><strong>Especificação:</strong> Régua de bornes com parafusos e corpo isolante, compatível com os fios utilizados.</p>
+<p><strong>Aplicação:</strong> Cinco sinais dos servos.</p>
+</section>
+<section class="material"><h2>16. Sindal X4</h2>
+<p><strong>Quantidade:</strong> 1 barra de 5 bornes.</p>
+<p><strong>Especificação:</strong> Régua de bornes com parafusos e corpo isolante, compatível com os fios utilizados.</p>
+<p><strong>Aplicação:</strong> Entradas dos cinco sinais dos sensores S10 a S14.</p>
+</section>
+<section class="material"><h2>17. Conectores para servos</h2>
+<p><strong>Quantidade:</strong> 5 conjuntos de conexão.</p>
+<p><strong>Especificação:</strong> Conector de 3 vias compatível com o cabo do SG90, passo 2,54 mm, com polaridade identificada.</p>
+<p><strong>Aplicação:</strong> Conexão do servo.</p>
+</section>
+<section class="material"><h2>18. Pinos para os MOSFETs</h2>
+<p><strong>Quantidade:</strong> 1 barra.</p>
+<p><strong>Especificação:</strong> Barra de pinos macho compatível com a furação e com os jumpers fêmea.</p>
+</section>
+<section class="material"><h2>19. Fios de alimentação</h2>
+<p><strong>Quantidade:</strong> Rolo com 100 metros de cada cor</p>
+<p><strong>Aplicação:</strong> Vermelho para +5 V e preto para GND. Serão utilizados também na instalação abaixo dos trilhos, sob a mesa, para minimizar a queda de tensão e o mau contato. Os fios de GND dos MOSFETs são brancos malhados de preto e ligados à barra GND comum à ESP32.</p>
+</section>
+<section class="material"><h2>20. Jumpers macho-macho</h2>
+<p><strong>Quantidade:</strong> 1 kit com jumpers de 20 cm de comprimento.</p>
+<p><strong>Especificação:</strong> Passo 2,54 mm.</p>
+<p><strong>Aplicação:</strong> Interligações locais, resistores e sinais.</p>
+  
+
+</section>
+<section class="material"><h2>21. Jumpers macho-fêmea e fêmea-fêmea</h2>
+<p><strong>Quantidade:</strong> 1 kit de cada tipo, com jumpers de 20 cm de comprimento.</p>
+<p><strong>Especificação:</strong> Passo 2,54 mm.</p>
+<p><strong>Aplicação:</strong> Interligações locais, resistores e sinais.</p>
+</section>
+<section class="material"><h2>22. Fios de sinal e extensões</h2>
+<p><strong>Quantidade:</strong> Rolo com 100 metros.</p>
+<p><strong>Especificação:</strong> Cobre flexível isolado, 0,75 mm² na cor verde.</p>
+<p><strong>Aplicação:</strong> Interligações entre sensores Hall e GA3.</p>
+</section>
+<section class="material"><h2>23. Base de MDF</h2>
+<p><strong>Quantidade:</strong> 1 placa.</p>
+<p><strong>Especificação:</strong> MDF de 6 mm, 38 × 45 cm.</p>
+</section>
+<section class="material"><h2>24. Suporte sob a mesa</h2>
+<p><strong>Quantidade:</strong> 1 conjunto.</p>
+<p><strong>Especificação:</strong> Suporte dimensionado para a base e para a retirada da GA3.</p>
+
+<p><strong>Conferência:</strong> Material, medidas e ferragens a levantar no conjunto instalado.</p>
+</section>
+<section class="material"><h2>25. Fita dupla face</h2>
+<p><strong>Quantidade:</strong> 1 rolo pequeno.</p>
+<p><strong>Especificação:</strong> Fita para fixação das protoboards ao MDF.</p>
+</section>
+<section class="material"><h2>26. Parafusos, porcas e arruelas</h2>
+<p><strong>Quantidade:</strong> mínimo 100 unidades.</p>
+<p><strong>Especificação:</strong> Tamanho M3.</p>
+<p><strong>Aplicação:</strong> Fixação dos sindais, relé, barra de GND e suporte.</p>
+</section>
+<section class="material"><h2>27. Etiquetas de identificação</h2>
+<p><strong>Quantidade:</strong> 1 conjunto.</p>
+<p><strong>Especificação:</strong> Etiquetas adesivas para identificação dos módulos, sindais e condutores antes das instalações.</p>
+</section>
+<section class="material"><h2>28. Servos SG90</h2>
+<p><strong>Quantidade:</strong> 5 unidades.</p>
+<p><strong>Especificação:</strong> Microservo SG90 de 9 g, cabo de três vias, com braços e parafusos.</p>
+<p><strong>Aplicação:</strong> Desvios D5, D6, D8, D9 e D10.</p>
+</section>
+<section class="material"><h2>29. Sensores Hall</h2>
+<p><strong>Quantidade:</strong> 5 unidades.</p>
+<p><strong>Especificação:</strong> A3144E, três terminais, com identificação de alimentação, GND e saída.</p>
+<p><strong>Aplicação:</strong> S10 a S14. Positivo e negativo ligados aos barramentos de +5 V e GND sob a mesa, comum à ESP32.</p>
+</section>
+<section class="material"><h2>30. Iluminação das construções</h2>
+<p><strong>Quantidade:</strong> 8 LEDs com resistores.</p>
+<p><strong>Especificação:</strong> LEDs ou conjuntos de iluminação compatíveis com a alimentação, com limitação de corrente adequada.</p>
+<p><strong>Utilização:</strong></p>
+<p>MOSFET 1: 3 para a casa.</p>
+<p>MOSFET 2: 3 para o armazém.</p>
+<p>MOSFET 3: vago.</p>
+<p>MOSFET 4: 2 para a cabine de sinaleiro.</p>
+</section>
+<h2>Critério para fechar a compra</h2>
+<p>Contar os jumpers por tipo, medir os fios por bitola e cor e conferir as identificações da fonte, do relé e do fusível. Para PIP e buzzer, usar as especificações acima e conferir a versão recebida.</p>
+<p>Registrar as ferragens por medida. Comprar reposições com as mesmas características elétricas e mecânicas dos componentes confirmados.</p>
+<p>Notebook, cabo USB de programação, multímetro, ferramentas e TTD-01 são equipamentos de apoio. Não compõem a quantidade de componentes permanentes da gaveta. Nobreak, DPS e a alimentação geral pertencem à infraestrutura da ferrovia.</p>
+<footer><a href="biblioteca.html" style="color:#0056b3;font-weight:600;text-decoration:none">← Voltar</a></footer>
+</main></body></html>
+
