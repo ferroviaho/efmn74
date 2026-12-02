@@ -10,12 +10,15 @@ body { margin: 0; background: #f4f1ea; color: #222;
   font: 17px/1.6 Georgia, "Times New Roman", serif; }
 header { background: #151515; border-bottom: 4px solid #c89b2b; }
 .marca { max-width: 1000px; margin: auto; padding: 12px 16px;
-  display: flex; align-items: center; font: 16px/1.4 Arial, sans-serif; color: white; }
-.marca img { width: 72px; height: auto; margin-right: 14px; display: block; }
+  display: flex; flex-direction: column; align-items: center; text-align: center; font: 16px/1.4 Arial, sans-serif; color: white; }
+.marca img { width: 72px; height: auto; margin: 0 auto 4px; display: block; }
 .marca small { display: block; color: #ddd; }
 main { max-width: 900px; margin: auto; padding: 28px 18px; }
 a { color: #0056b3; }
 .voltar { font-family: Arial, sans-serif; }
+.voltar a, .voltar a:visited, .voltar a:hover, .voltar a:focus, .voltar a:active {
+  color: #0056b3; font-weight: 600; text-decoration: none;
+}
 h1, h2 { line-height: 1.2; }
 h1 { font-size: 2rem; }
 h2 { margin-top: 1.6em; font-size: 1.4rem; }
@@ -37,11 +40,12 @@ li { margin-bottom: .5em; }
 <p>Na EFMN 74, os 19 servos SG90 passaram pelo teste individual na bancada.
 Este guia reúne os resultados e descreve como usar o Testador Temporário
 de Desvios (TTD-01) para conferir o movimento de um servo com o braço livre.</p>
-<h2>Resultado dos testes de bancada</h2>
-<p>Em 5 de setembro de 2026, os 19 servos foram testados individualmente com
-um programa carregado pela IDE do Arduino. Todos responderam ao comando.
-Em 27 de outubro, os cinco servos da GA3 (D5, D6, D8, D9 e D10) também
-responderam aos comandos individuais e em pares, com as hastes livres.</p>
+<h2>5 de setembro de 2026 — Teste individual dos 19 servos</h2>
+<p>Antes da instalação nos desvios, cada SG90 foi ligado à bancada e acionado por um programa carregado pela IDE do Arduino. O braço ficou livre para que seu movimento pudesse ser observado. Os 19 servos responderam ao comando e foram aprovados nessa etapa.</p>
+<h2>27 de outubro de 2026 — Acionamento pela GA3</h2>
+<p>Com os cinco servos de D5, D6, D8, D9 e D10 conectados à gaveta, o teste passou a incluir o comando pela ESP32 e a fiação da GA3. As hastes continuaram livres.</p>
+<p>O programa permitiu acionar cada servo separadamente, executar uma sequência de dez acionamentos aleatórios e movimentar dois servos por vez. Durante os ensaios, o buzzer emitiu três bipes ao sinalizar uma falha na ligação de D5. Ao final, os cinco servos responderam aos comandos individuais e em pares.</p>
+<p>O ajuste do curso de cada haste fica para a instalação no respectivo desvio, quando será possível observar o movimento das agulhas nas duas posições.</p>
 <h2>Como testar um servo com o TTD-01</h2>
 <ol>
 <li>Identifique o servo e deixe o braço livre para girar. Com a alimentação
