@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como instalar e ajustar o servo SG90 de um desvio | EFMN 74</title>
+<style>
+:root { --azul:#153e66; --claro:#eaf2f9; --texto:#263543; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--texto); background:#f3f5f7; font:17px/1.65 Arial,Helvetica,sans-serif; }
+.site-header { background:#151515; border-bottom:3px solid #c89b2b; color:#fff; }
+.header-inner { max-width:1050px; margin:auto; padding:8px 20px; display:flex; align-items:center; justify-content:flex-start; gap:18px; }
+.header-logo { display:block; width:72px; height:auto; }
+.header-texto { text-align:left; font-family:Arial,Helvetica,sans-serif; }
+.header-linha1 { margin:0; font-size:22px; font-weight:bold; }
+.header-linha2 { margin:2px 0 0; font-size:14px; color:#ddd; }
+.pagina { max-width:1050px; margin:20px auto; background:white; padding:30px 40px 40px; border-radius:10px; }
+h1 { color:var(--azul); font-size:30px; line-height:1.2; text-align:left; }
+h2 { color:var(--azul); font-size:21px; margin-top:25px; padding-bottom:5px; border-bottom:1px solid #d6e2eb; }
+a { color:var(--azul); }
+.voltar { color:#0056b3; display:inline-block; font-weight:600; text-decoration:none; margin:10px 0; }
+table { overflow-wrap:anywhere; width:100%; border-collapse:collapse; }
+th,td { border:1px solid #d7e1ea; padding:6px; text-align:left; }
+th { background:var(--claro); color:var(--azul); }
+pre { white-space:pre; overflow-x:auto; background:#eef2f6; border-left:4px solid var(--azul); padding:18px; font:13px/1.5 Consolas,'Courier New',monospace; }
+.aviso { background:#fff5db; border-left:4px solid #d49b15; padding:12px 17px; }
+footer { border-top:1px solid #d6e2eb; margin-top:28px; }
+@media(max-width:640px) { .pagina { margin:0; padding:16px; } .header-inner { padding:7px 12px; gap:12px; } .header-logo { width:72px; } .header-linha1 { font-size:17px; } .header-linha2 { font-size:12px; } h1 {font-size:25px;} }
+.etapa::after { content:""; display:block; clear:both; }
+.etapa img { float:left; width:35%; max-width:300px; height:auto; margin:5px 22px 12px 0; }
+@media(max-width:640px) { .etapa img { width:40%; margin-right:12px; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="header-inner">
+  <a href="index.html" title="Voltar à página inicial"><img class="header-logo" src="logo-efmn74.PNG" alt="Logomarca da Ferrovia EFMN 74"></a>
+  <div class="header-texto"><p class="header-linha1">Ferrovia EFMN 74 - Escala HO</p><p class="header-linha2">Construção, automação, memória e documentação</p></div>
+ </div>
+</header>
+<main class="pagina">
+<a class="voltar" href="manual-indice.html">&larr; Voltar</a>
+<h1>Como instalar e ajustar o servo SG90 de um desvio</h1>
+<p>Na EFMN 74, usamos a própria GA3 para ajustar cada desvio já instalado na maquete.
+Começamos pelo D5. O objetivo é fazer cada agulha encostar no trilho sem que o servo
+continue empurrando a haste. Para isso, vamos determinar duas posições, DI e AC.</p>
+
+<h2>1. Monte o servo no suporte</h2>
+<div class="etapa">
+<img src="suporte-servo-3d.jpg" alt="Suporte impresso em 3D para o servo SG90">
+<p>Imprima o suporte em 3D conforme o modelo da foto. Antes de encaixar o SG90,
+confira de que lado ficará o eixo. O braço do servo precisa de espaço para movimentar
+a haste sem esbarrar na base ou na estrutura da mesa.</p>
+<p>Encaixe e fixe o servo no suporte. Daqui em diante, vamos chamar as duas peças
+montadas de <strong>conjunto</strong>.</p>
+</div>
+
+<h2>2. Fixe o conjunto à base de MDF</h2>
+<div class="etapa">
+<img src="servo-no-suporte.jpg" alt="Servo SG90 montado no suporte impresso em 3D">
+<p>Recorte uma base de <strong>4,5 × 5,5 cm</strong> em MDF de <strong>6 mm</strong>
+de espessura. Apoie o conjunto em um dos cantos e marque pelo menos três pontos
+de fixação. Reserve espaço para os parafusos que prenderão a base à mesa.</p>
+<p>Retire o conjunto e faça os pré-furos com uma broca bem fina. Recoloque o suporte
+e fixe-o ao MDF com parafusos de rosca soberba de <strong>2 × 6 mm</strong>.</p>
+<p>Faça pelo menos outros três furos na parte livre do MDF. Eles receberão os parafusos
+de <strong>2,6 × 15 mm</strong> na fixação definitiva. Confira a espessura da mesa
+e a posição dos trilhos e dos fios antes de furar.</p>
+</div>
+
+<h2>3. Confira a posição sob o D5</h2>
+<p>Desligue a tração e mantenha a haste solta. Mova as agulhas à mão de um extremo
+ao outro. Se houver resistência, corrija o problema antes de ligar o servo.</p>
+<p>Posicione a base sob a mesa, junto ao D5. Alinhe a haste com a barra que movimenta
+as agulhas. Use uma gota de Tekbond 125 para manter a base no lugar durante o ajuste.
+Aguarde a fixação e confira se a base está firme. Deixe os parafusos para o fim.</p>
+<p>Se precisar mudar a posição, desligue a alimentação, solte a haste e apoie a base.
+Introduza uma chave de fenda fina entre o MDF e a mesa e solte a base aos poucos.</p>
+
+<h2>4. Ligue somente o servo em teste</h2>
+<p>A GCP e os sensores podem ficar desligados. O notebook envia os comandos à ESP32
+pela USB. A fonte de 5 V da GA3 alimenta o servo por meio do relé.</p>
+<p class="aviso">Com a alimentação desligada, confira a função de cada fio no conector
+do servo. A cor pode mudar entre o cabo original, a extensão e o jumper da GA3.</p>
+<table>
+<thead><tr><th>Fio do SG90</th><th>Ligação na GA3</th></tr></thead>
+<tbody>
+<tr><td>Positivo (vermelho)</td><td>Sindal X1, saída de 5 V do relé.</td></tr>
+<tr><td>Negativo (preto ou marrom)</td><td>Barra GND sob a mesa, comum à ESP32
+e à fonte dos servos.</td></tr>
+<tr><td>Sinal</td><td>Borne D5 do Sindal X3. Confira a continuidade até o GPIO
+da ESP32 antes de configurar o programa.</td></tr>
+</tbody></table>
+
+<h2>5. Prepare o programa na Arduino IDE</h2>
+<ol>
+<li>Mantenha a fonte dos servos desligada e a haste desacoplada. Conecte a ESP32
+ao notebook com o cabo USB de dados.</li>
+<li>Na Arduino IDE, abra o Gerenciador de Bibliotecas. Procure <strong>ESP32Servo</strong>
+e instale a biblioteca, caso ainda não esteja instalada.</li>
+<li>Crie um novo sketch, apague o conteúdo inicial e cole o código abaixo, desde
+a linha <code>#include</code> até a última chave. Salve como <code>Ajuste_GA3</code>.</li>
+<li>Em <code>pinoServo</code>, substitua -1 pelo GPIO confirmado para o borne em uso.
+Por exemplo, use 13 somente se o D5 estiver ligado ao GPIO13. D5 é o nome do desvio.</li>
+<li>Confira se IN1 do relé está ligado ao GPIO23. Em <code>nivelAtivo</code>,
+substitua -1 por <code>LOW</code> se o módulo acionar em nível baixo ou
+<code>HIGH</code> se acionar em nível alto. Confira o ajuste do módulo antes de escolher.</li>
+<li>Em Ferramentas, selecione a placa ESP32 e a porta do notebook. Clique em
+<strong>Verificar</strong> e depois em <strong>Carregar</strong>. Abra o Monitor Serial
+em <strong>115200 baud</strong> e selecione <strong>Sem final de linha</strong>.</li>
+</ol>
+
+<h2>6. Código-fonte do ajuste manual</h2>
+<p>O programa controla um servo por vez. Os dois valores -1 bloqueiam o teste até
+que você complete a configuração. A faixa inicial de 70° a 110° limita o movimento
+durante o ajuste. Os limites mecânicos do desvio podem ser menores.</p>
+<pre><code>#include &lt;ESP32Servo.h&gt;
+
+const int pinoServo = -1;  // GPIO do sinal em X3
+const int pinoRele = 23;
+const int nivelAtivo = -1; // LOW ou HIGH
+const int centro = 90;
+const int minimo = 70, maximo = 110;
+Servo motor;
+int angulo = centro;
+bool pronto = false, ligado = false;
+
+void mover(int valor) {
+  if (valor &lt; minimo || valor &gt; maximo) {
+    Serial.println("Limite de ajuste");
+    return;
+  }
+  angulo = valor;
+  motor.write(angulo);
+  Serial.print("Angulo comandado: ");
+  Serial.println(angulo);
+}
+
+void setup() {
+  Serial.begin(115200);
+  if (nivelAtivo != LOW &amp;&amp; nivelAtivo != HIGH) {
+    Serial.println("Configure nivelAtivo");
+    return;
+  }
+  pinMode(pinoRele, OUTPUT);
+  digitalWrite(pinoRele, !nivelAtivo);
+  if (pinoServo &lt; 0 || pinoServo &gt; 33 || pinoServo == pinoRele) {
+    Serial.println("Confira pinoServo");
+    return;
+  }
+  motor.setPeriodHertz(50);
+  motor.attach(pinoServo, 1000, 2000);
+  if (!motor.attached()) {
+    Serial.println("Falha ao iniciar o servo");
+    return;
+  }
+  mover(centro);
+  pronto = true;
+  Serial.println("L liga, X desliga, C centraliza, + ou - ajusta");
+}
+
+void loop() {
+  if (!pronto || !Serial.available()) return;
+  char tecla = Serial.read();
+  if (tecla == 'X') {
+    digitalWrite(pinoRele, !nivelAtivo);
+    ligado = false;
+    Serial.println("Rele desligado");
+  } else if (tecla == 'L' &amp;&amp; !ligado) {
+    mover(centro);
+    delay(100);
+    digitalWrite(pinoRele, nivelAtivo);
+    ligado = true;
+    Serial.println("Rele ligado");
+  } else if (ligado) {
+    if (tecla == '+') mover(angulo + 1);
+    if (tecla == '-') mover(angulo - 1);
+    if (tecla == 'C') mover(centro);
+  }
+}</code></pre>
+
+<h2>7. Ajuste as duas posições do D5</h2>
+<ol>
+<li>Confira a mensagem de comandos no monitor. Com a haste ainda solta, ligue a fonte
+dos servos. Envie <strong>L</strong> em maiúscula. O relé liga e o servo vai para 90°.
+Se o servo se mover antes de L, desligue a fonte e confira o relé.</li>
+<li>Envie <strong>X</strong> e desligue a fonte dos servos. Sem girar o eixo, posicione
+o braço do servo, leve as agulhas ao meio do curso e prenda a haste sem forçá-la.</li>
+<li>Religue a fonte e envie <strong>L</strong>. Envie um único <strong>+</strong>.
+Observe para que lado as agulhas se movem. Se o movimento for em direção à posição
+aberta, envie <strong>C</strong> para centralizar e use <strong>-</strong>
+(a tecla de hífen) para chegar à posição direta.</li>
+<li><strong>Direta (DI).</strong> Avance um grau por vez. Pare assim que a agulha
+assentar no trilho. Anote o ângulo mostrado no monitor.</li>
+<li><strong>Aberta (AC).</strong> Envie <strong>C</strong> e avance no sentido oposto.
+Anote o segundo ângulo assim que a outra agulha assentar.</li>
+</ol>
+<p class="aviso">Se o servo ficar zumbindo ou a haste se curvar, recue um passo.
+Se atingir o limite do programa antes de a agulha encostar, confira o alinhamento
+da base, do braço e da haste antes de prosseguir.</p>
+
+<h2>8. Confira a passagem do vagão e fixe a base</h2>
+<p>Use + e − para alternar algumas vezes entre os dois valores anotados. Em cada
+posição, empurre um vagão à mão pela rota correspondente. Observe se as rodas
+passam pela ponta da agulha sem subir nela.</p>
+<p>Com as duas rotas aprovadas, envie X, desligue a fonte e aparafuse a base à mesa
+com os parafusos de 2,6 × 15 mm. Repita o teste após o aperto. Se a base se deslocar,
+refaça o ajuste e registre os valores finais.</p>
+<p>Repita o procedimento para D6, D8, D9 e D10, nessa ordem. Desligue a alimentação
+antes de trocar o servo. Confira o GPIO de cada saída, altere o programa e carregue-o
+novamente. O programa não grava os ângulos na memória da ESP32.</p>
+<table>
+<thead><tr><th>Desvio</th><th>GPIO</th><th>DI (°)</th><th>AC (°)</th><th>Vagão nas duas rotas</th></tr></thead>
+<tbody>
+<tr><td>D5</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>D6</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>D8</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>D9</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>D10</td><td></td><td></td><td></td><td></td></tr>
+</tbody></table>
+<footer><a class="voltar" href="manual-indice.html">&larr; Voltar</a></footer>
+</main>
+</body>
+</html>
