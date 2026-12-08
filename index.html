@@ -94,7 +94,7 @@ display: flex;
 overflow-y: auto;
 flex-direction: column;
 justify-content: flex-start;
-gap: 6px;
+gap: 2px;
 padding: 0 24px 12px;
 color: #111;
 background: rgba(244,241,234,.92);
@@ -106,7 +106,7 @@ z-index: 5;
 text-decoration: none;
 font-size: .92rem;
 line-height: 1.25;
-padding: 5px 0;
+padding: 3px 0;
 border-bottom: 1px solid rgba(0,0,0,.12);
 }
 .side-nav a:first-child {
@@ -114,10 +114,11 @@ padding-top: 0;
 }
 .menu-vazio {
 display: block;
-min-height: 39px;
+min-height: 12px;
 border-bottom: none;
 }
 
+.side-nav #abrir-contato { position: sticky; bottom: 0; z-index: 1; background: #f4f1ea; flex-shrink: 0; }
 .side-nav a:hover {
 color: #7a5a00;
 }
@@ -497,7 +498,7 @@ color: #68635a;
 <button class="mobile-menu-toggle" id="abrir-menu-movel" type="button" aria-controls="navegacao-principal" aria-expanded="false" aria-label="Abrir menu">☰</button>
 <nav id="navegacao-principal" aria-label="Navegação principal" class="side-nav">
 <span class="menu-vazio" aria-hidden="true"></span>
-<a href="uma-paixao-que-atravessa-geracoes.html">Nossa história</a>
+<a href="uma-paixão-que-atravessa-geracoes.html">Nossa história</a>
 <a href="curso-ferrovia.html">Automação com Arduino e C++</a>
 <a href="biblioteca.html">Biblioteca</a>
 
