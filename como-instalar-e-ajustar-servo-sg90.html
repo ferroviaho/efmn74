@@ -73,35 +73,31 @@ montadas de <strong>conjunto</strong>.</p>
 <p>Recorte uma base de <strong>4,5 × 5,5 cm</strong> em MDF de <strong>6 mm</strong>
 de espessura. Apoie o conjunto em um dos cantos e marque pelo menos três pontos
 de fixação. Reserve espaço para os parafusos que prenderão a base à mesa.</p>
-<p>Retire o conjunto e faça os pré-furos com uma broca bem fina. Recoloque o suporte
+<p>Retire o conjunto e faça os pré-furos com uma broca bem fina. Recoloque o conjunto
 e fixe-o ao MDF com parafusos de rosca soberba de <strong>2 × 6 mm</strong>.</p>
 <p>Faça pelo menos outros três furos na parte livre do MDF. Eles receberão os parafusos
-de <strong>2,6 × 15 mm</strong> na fixação definitiva. Confira a espessura da mesa
-e a posição dos trilhos e dos fios antes de furar.</p>
+de <strong>2,6 × 15 mm</strong> na fixação definitiva da mesa. 
+</p>
 </div>
 </div>
 
 <h2>3. Confira a posição sob o D5</h2>
-<p>Desligue a tração e mantenha a haste solta. Mova as agulhas à mão de um extremo
-ao outro. Se houver resistência, corrija o problema antes de ligar o servo.</p>
-<p>Posicione a base sob a mesa, junto ao D5. Alinhe a haste com a barra que movimenta
+<p>Mantenha a haste solta e mova as agulhas à mão de um extremo
+ao outro. Se houver resistência, corrija o problema antes de posicionar o conjunto.</p>
+<p>Posicione este conjunto junto ao D5 e alinhe a haste com a barra que movimenta
 as agulhas. Use uma gota de Tekbond 125 para manter a base no lugar durante o ajuste.
-Aguarde a fixação e confira se a base está firme. Deixe os parafusos para o fim.</p>
-<p>Se precisar mudar a posição, desligue a alimentação, solte a haste e apoie a base.
-Introduza uma chave de fenda fina entre o MDF e a mesa e solte a base aos poucos.</p>
+Aguarde a secagem da cola e confira se o conjunto está firme. Deixe os parafusos para o fim.</p>
+<p>Se precisar mudar o conjunto de posição solte a haste e introduza uma chave de fenda fina entre o MDF e a mesa e solte a base aos poucos.</p>
 
 <h2>4. Ligue somente o servo em teste</h2>
-<p>A GCP e os sensores podem ficar desligados. O notebook envia os comandos à ESP32
-pela USB. A fonte de 5 V da GA3 alimenta o servo por meio do relé.</p>
-<p class="aviso">Com a alimentação desligada, confira a função de cada fio no conector
-do servo. A cor pode mudar entre o cabo original, a extensão e o jumper da GA3.</p>
+<p class="aviso">Com a alimentação desligada, confira com cuidado cada conexão feita. </p>
 <table>
 <thead><tr><th>Fio do SG90</th><th>Ligação na GA3</th></tr></thead>
 <tbody>
 <tr><td>Positivo (vermelho)</td><td>Sindal X1, saída de 5 V do relé.</td></tr>
 <tr><td>Negativo (preto ou marrom)</td><td>Barra GND sob a mesa, comum à ESP32
 e à fonte dos servos.</td></tr>
-<tr><td>Sinal</td><td>Borne D5 do Sindal X3. Confira a continuidade até o GPIO
+<tr><td>Sinal (branco)</td><td>Borne D5 do Sindal X3. Confira a continuidade até o GPIO
 da ESP32 antes de configurar o programa.</td></tr>
 </tbody></table>
 
