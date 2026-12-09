@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Como instalar e ajustar o servo SG90 de um desvio | EFMN 74</title>
+<title>Como instalar e ajustar os servos SG90 | EFMN 74</title>
 <style>
 :root { --azul:#153e66; --claro:#eaf2f9; --texto:#263543; }
 * { box-sizing:border-box; }
@@ -46,9 +46,9 @@ footer { border-top:1px solid #d6e2eb; margin-top:28px; }
 </header>
 <main class="pagina">
 <a class="voltar" href="manual-indice.html">&larr; Voltar</a>
-<h1>Como instalar e ajustar o servo SG90 de um desvio</h1>
-<p>Na EFMN 74, os desvios da GA3 foram ajustados começando pelo D5. O objetivo é fazer com que cada agulha encoste no trilho sem que o servo
-continue empurrando a haste. Para isso, é importante determinar duas posições, DI e AC.</p>
+<h1>Como instalar e ajustar os servos SG90</h1>
+<p>Na EFMN 74, os desvios da GA3 foram ajustados começando pelo D5. O objetivo foi fazer com que a agulha encoste no trilho sem que o servo
+continue empurrando a haste. Para isso, é importante determinar as duas posições, DI e AC.</p>
 
 <h2>1. Monte o servo no suporte</h2>
 <div class="etapa">
@@ -56,8 +56,7 @@ continue empurrando a haste. Para isso, é importante determinar duas posições
 <img src="suporte-servo-3d.jpg" alt="Suporte impresso em 3D para o servo SG90">
 </div>
 <div class="etapa-texto">
-<p>Imprima o suporte em 3D conforme o modelo da foto. Antes de encaixar o SG90,
-confira de que lado ficará o eixo. O braço do servo precisa de espaço para movimentar
+<p>Imprima o suporte em 3D conforme o modelo da foto. O braço do servo precisa de espaço para movimentar
 a haste sem esbarrar na base ou na estrutura da mesa.</p>
 <p>Encaixe e fixe o servo no suporte. Daqui em diante, vamos chamar as duas peças
 montadas de <strong>conjunto</strong>.</p>
@@ -87,7 +86,7 @@ ao outro. Se houver resistência, corrija o problema antes de posicionar o conju
 <p>Posicione este conjunto junto ao D5 e alinhe a haste com a barra que movimenta
 as agulhas. Use uma gota de Tekbond 125 para manter a base no lugar durante o ajuste.
 Aguarde a secagem da cola e confira se o conjunto está firme. Deixe os parafusos para o fim.</p>
-<p>Se precisar mudar o conjunto de posição solte a haste e introduza uma chave de fenda fina entre o MDF e a mesa e solte a base aos poucos.</p>
+<p>Se precisar mudar o conjunto de posição introduza uma chave de fenda fina entre o MDF e a mesa e solte a base aos poucos.</p>
 
 <h2>4. Ligue somente o servo em teste</h2>
 <p class="aviso">Com a alimentação desligada, confira com cuidado cada conexão feita. </p>
@@ -95,13 +94,12 @@ Aguarde a secagem da cola e confira se o conjunto está firme. Deixe os parafuso
 <thead><tr><th>Fio do SG90</th><th>Ligação na GA3</th></tr></thead>
 <tbody>
 <tr><td>Positivo (vermelho)</td><td>Sindal X1, saída de 5 V do relé.</td></tr>
-<tr><td>Negativo (preto ou marrom)</td><td>Barra GND sob a mesa, comum à ESP32
-e à fonte dos servos.</td></tr>
+<tr><td>Negativo (preto ou marrom)</td><td>Barra GND da GA3 ou fio preto do barramento sob a mesa se ele já estiver conectado a fonte (comum à ESP32).</td></tr>
 <tr><td>Sinal (branco)</td><td>Borne D5 do Sindal X3. Confira a continuidade até o GPIO
-da ESP32 antes de configurar o programa.</td></tr>
+da ESP32 antes de inserir o programa no Arduino IDE.</td></tr>
 </tbody></table>
 
-<h2>5. Prepare o programa na Arduino IDE</h2>
+<h2>5. Prepare o programa no Arduino IDE</h2>
 <ol>
 <li>Mantenha a fonte dos servos desligada e a haste desacoplada. Conecte a ESP32
 ao notebook com o cabo USB de dados.</li>
