@@ -112,7 +112,7 @@ article::after { content: ""; display: block; clear: both; }
 </p>
 
 <h1>Diário de Bordo - Parte 1/2</h1>
-<p>Atualizado em 26/11/2026.</p>
+<p>Atualizado em 10/12/2026.</p>
 
 <div class="intro">
 <p>
@@ -182,6 +182,10 @@ loading="lazy">
 <p>Instalados conectores Sindal abaixo da mesa nos barramentos de L1 e L2 para melhorar a distribuição da alimentação, reduzir mau contato e facilitar derivações e manutenção.</p>
 
 <p>Mantido em estudo o detalhamento definitivo do percurso de alimentação entre nobreak, proteção, chave geral, indicação, fontes e ESP32. A sequência final deverá ser consolidada no projeto elétrico antes de ser adotada como referência de montagem.</p>
+<h3>10/12/2026 — GCP: revisão do diagrama geral de blocos</h3>
+<p>Foi analisada a proposta de alimentação e proteção da GCP: rede de 127 Vca, DPS, nobreak, chave geral, sinaleiro, alimentação das ESP32 e seleção dos modos analógico, desligado e digital (A/0/D). O esquema ainda está em desenvolvimento e não representa uma montagem concluída.</p>
+<p>A posição 0 deverá interromper a tração, mantendo o controle alimentado. As saídas de tração analógica e DCC não poderão ser conectadas simultaneamente. A necessidade de uma fonte de 24 V e de um conversor para 5 V permanece em avaliação. A definição das proteções, do relé, das fontes e das interligações das duas ESP32 será consolidada no Projeto Elétrico, antes da montagem.</p>
+<p>Estão previstos três desenhos complementares: diagrama geral de blocos, esquema elétrico multifilar e diagrama de comando e interligações. As respectivas pendências serão detalhadas na <a href="diario-de-bordo-2.html">Parte 2/2 do Diário de Bordo</a>.</p>
 
 <p>Em 28/09/2026 foi adotada a sigla PIP para identificar o Protetor de Inversão de Polaridade. O módulo foi instalado na GA3. Sua função é a proteção contra inversão de polaridade. A proteção contra curto e sobrecorrente deverá ser tratada separadamente no projeto elétrico.</p>
 <p>Em 02/10/2026 avançou a montagem do circuito de alimentação dos servos da GA3. Naquela data, a montagem aguardava conferência elétrica antes da energização.</p>
@@ -642,9 +646,8 @@ pl1n3K4sZLV3nI1JZpMY5taJgWQv0MmQq7SVx1wwJJW/ycyttDBg3/W2fRCohwvkN+iEy6zblcWMlq7z
 <img src="esp32-entre-protoboards.jpg" alt="ESP32 de 30 pinos entre duas protoboards" loading="lazy">
 </figure>
 <ol style="list-style-position:inside;padding-left:0;">
-<Usar duas protoboards de 830 pontos, afastadas o suficiente para instalar a ESP32 entre elas e manter os pinos dos dois lados acessíveis aos jumpers.
-<p>
-<Fixar as protoboards na vertical, próximas à borda inferior da placa de MDF. Orientar o conector USB da ESP32 para essa borda e deixar espaço para conectar o cabo ao notebook durante as atualizações do software.</p>
+<li>Usar duas protoboards de 830 pontos, afastadas o suficiente para instalar a ESP32 entre elas e manter os pinos dos dois lados acessíveis aos jumpers.</li>
+<li>Fixar as protoboards na vertical, próximas à borda inferior da placa de MDF. Orientar o conector USB da ESP32 para essa borda e deixar espaço para conectar o cabo ao notebook durante as atualizações do software.</li>
 </ol>
 <p> Durante a montagem, prender cada Sindal de baixa tensão ao MDF com uma gota de Tekbond 125 para facilitar o reposicionamento. Parafusar a base do Sindal somente quando a gaveta estiver concluída e for instalada para operação.</p>
 <p>Na imagem ao lado, as setas verdes indicam os furos livres para jumpers nos dois lados da ESP32. O conector USB fica voltado para a borda inferior do MDF.</p>
@@ -708,14 +711,14 @@ pl1n3K4sZLV3nI1JZpMY5taJgWQv0MmQq7SVx1wwJJW/ycyttDBg3/W2fRCohwvkN+iEy6zblcWMlq7z
 <h3>25/11/2026 — Ensaio da barreira infravermelha</h3>
 <p>Eduardo comprou quatro pares de emissor e receptor para testes. A adoção da barreira em lugar dos sensores Hall dependerá do desempenho observado. O objetivo principal é detectar a chegada da locomotiva e a passagem do último veículo da composição, inclusive em trens de comprimentos diferentes.</p>
 <p><strong>Montagem e ligação.</strong> Instalar o emissor de um lado da via e o receptor do outro. Alinhar o feixe acima dos engates, numa faixa opaca comum aos veículos, verificando janelas, vãos e o vagão mais baixo. O emissor permanece ligado. O Adafruit 2167 foi a referência pesquisada. Nos pares comprados, confirmar modelo, pinagem, alimentação de 5 V e tipo de saída. Usar o +5 V e o GND comum do barramento quando compatíveis. Antes de ligar ao X4, medir o sinal com feixe livre e interrompido. A entrada da ESP32 deve receber de 0 a 3,3 V. Se a saída for de coletor aberto compatível, usar o pull-up de 4,7 kΩ ao 3V3 da entrada escolhida.</p>
-<p><strong>Comparação com o Hall.</strong> Para o primeiro ensaio, instalar a barreira no S2 em entrada própria da GA3. O S10 permanece como possível ponto de comparação posterior. O mesmo programa C++ deve aceitar Hall em alguns trechos e barreiras em outros. Configurar por entrada o identificador, o GPIO e o nível ativo medido. Registrar no monitor serial os horários das mudanças de estado. Comparar detecções perdidas ou extras nas velocidades mínima, média e máxima previstas, com diferentes vagões e nos dois sentidos de circulação.</p>
+<p><strong>Comparação com o Hall.</strong> A proposta inicial era ensaiar a barreira no S2. Em 27/11/2026, ficou definido iniciar pelo S10, da GA3, usando um sensor por vez no mesmo borne X4–S10, com leitura pelo Monitor Serial e sem depender da GCP. O mesmo programa C++ deve aceitar Hall em alguns trechos e barreiras em outros. Configurar por entrada o identificador, o GPIO e o nível ativo medido. Registrar no monitor serial os horários das mudanças de estado. Comparar detecções perdidas ou extras nas velocidades mínima, média e máxima previstas, com diferentes vagões e nos dois sentidos de circulação.</p>
 <h3>26/11/2026 — Posição dos sensores na fronteira S2</h3>
 <img class="registro-foto" src="s2-hall-opt.png" alt="Hall e barreira infravermelha alinhados entre D18 e D6">
 <p><strong>Fronteira S2 entre D18 e D6.</strong> O Hall fica entre os trilhos. O emissor e o receptor ficam em lados opostos da via, com o feixe cruzando o trilho no mesmo alinhamento do Hall. Os dois sensores monitoram a mesma fronteira. O instante de acionamento pode variar conforme a posição do ímã na locomotiva.</p>
-<p><strong>Decisão de 26/11/2026.</strong> Adotar a disposição D18 → S2 (Hall e infravermelho alinhados) → D6, conforme o desenho s2-hall-opt.png. Nesta fase, ambos dependem da GA3. Quando a GA1 estiver instalada, avaliar a transferência da leitura de IV para ela, mantendo H na GA3. Verificar como o programa sinalizará divergência ou perda de comunicação antes de usar essa divisão como redundância entre gavetas.</p>
+<p><strong>Decisão de 26/11/2026.</strong> Adotar a disposição D18 → S2 (Hall e infravermelho alinhados) → D6, conforme o desenho s2-hall-opt.png. Em 27/11/2026 foi esclarecido que S2 pertence à GA1. O ensaio de redundância Hall e infravermelho fica para uma etapa posterior, com entradas independentes. Eventual leitura pela GA3 será provisória. Verificar como o programa sinalizará divergência ou perda de comunicação antes de usar essa divisão como redundância entre gavetas.</p>
 </article>
 <p class="voltar-final"><a href="index.html">← Voltar</a></p>
-<p class="voltar-final"><a href="diario-de-bordo-2.html">Diário de Bordo - Parte 2</a></p>
+<p class="voltar-final"><a href="diario-de-bordo-2.html">Diário de Bordo - Parte 2/2</a></p>
 </main>
 </body>
 </html>
