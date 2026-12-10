@@ -1,0 +1,8 @@
+.efmn-share { clear: both; margin: 32px 0 0; text-align: center; padding: 22px 12px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; color: #222; }
+.efmn-share h3 { margin: 0 0 16px; font-size: 19px; }
+.efmn-share-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.efmn-share-links a, .efmn-share-links button { display: flex; align-items: center; flex-direction: column; justify-content: center; gap: 5px; width: 95px; min-height: 74px; background: #fff; border: 1px solid #ddd; border-radius: 8px; color: #222; font: 600 12px Arial,sans-serif; text-decoration: none; cursor: pointer; }
+.efmn-share-links a:hover, .efmn-share-links button:hover { background: #f0f4f8; border-color: #a5b5c5; }
+.efmn-share-links a:focus-visible, .efmn-share-links button:focus-visible { outline: 3px solid #0056b3; }
+.efmn-share-icon { height: 26px; width: 26px; }
+.efmn-share-message { margin: 10px 0 0; font-size: 13px; color: #555; }
