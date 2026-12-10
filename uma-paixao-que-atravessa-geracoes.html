@@ -38,6 +38,14 @@ footer { clear: both; margin-top: 36px; padding: 18px 0; border-top: 1px solid #
   .foto { float: none; width: 100%; margin: 0 0 16px; }
 }
 </style>
+<style>
+.efmn-share { clear: both; margin: 32px 0 16px; text-align: center; padding: 22px 12px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; }
+.efmn-share h3 { margin: 0 0 16px; font-size: 19px; }
+.efmn-share-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.efmn-share-links a, .efmn-share-links button { display: inline-flex; align-items: center; flex-direction: column; justify-content: center; gap: 5px; width: 95px; min-height: 74px; background: #fff; border: 1px solid #ddd; border-radius: 8px; color: #222; font: 600 12px Arial,sans-serif; text-decoration: none; cursor: pointer; }
+.efmn-share-icon { width: 26px; height: 26px; }
+.efmn-share-message { margin: 10px 0 0; font-size: 13px; color: #555; }
+</style>
 <link rel="stylesheet" href="compartilhar.css">
 </head>
 <body>
@@ -104,7 +112,7 @@ footer { clear: both; margin-top: 36px; padding: 18px 0; border-top: 1px solid #
 <p>Aquele menino que um dia desenhou uma locomotiva para ganhar de Natal continua vivendo dentro de mim.</p>
 <p>E a vida vai passando, passando...</p>
 <p>Mas os trens continuam percorrendo seus trilhos.</p>
-<p class="autoria">Eduardo Carvalhaes Nobre é engenheiro, jornalista e idealizador da EFMN 74, uma ferrovia em escala HO.</p>
+<p class="autoria">* Eduardo Carvalhaes Nobre é engenheiro, jornalista e idealizador da EFMN 74, uma ferrovia em escala HO.</p>
 <h3>Uma homenagem a dois grandes amigos</h3>
 <p>Não poderia deixar de registrar, na história da EFMN 74, a valiosa contribuição de dois grandes amigos que nos deixaram precocemente.</p>
 <p>O primeiro, Marcos Abi Ackel, colega da Cemig desde 1975, iniciou um projeto de acionamento das locomotivas utilizando recursos avançados de eletrônica digital. Tive o privilégio de acompanhar o desenvolvimento desse trabalho, que resultou na transformação de quatro locomotivas, operadas diretamente pelo meu iPhone.</p>
@@ -115,7 +123,34 @@ footer { clear: both; margin-top: 36px; padding: 18px 0; border-top: 1px solid #
 <p><strong>Aos dois amigos, minha eterna gratidão. Seus conhecimentos, sua dedicação e sua amizade permanecerão para sempre nos trilhos da EFMN 74.</strong></p>
 </article>
 <footer>
-  <section id="efmn-compartilhar" aria-label="Compartilhar página"></section>
+  <section id="efmn-compartilhar" class="efmn-share" aria-label="Compartilhar página">
+    <h3>Compartilhe esta página</h3>
+    <div class="efmn-share-links">
+      <button type="button" onclick="window.open(&#x27;https://www.facebook.com/sharer/sharer.php?u=&#x27;+ encodeURIComponent(location.href.split(&#x27;#&#x27;)[0]),&#x27;_blank&#x27;,&#x27;noopener&#x27;);"><svg class="efmn-share-icon" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path fill="white" d="M14 24V14h3l.5-4H14V8c0-1 .4-2 2-2h2V2h-3c-3 0-5 2-5 6v2H7v4h3v10z"/></svg><span>Facebook</span></button>
+      <button type="button" onclick="efmnCopiar(true);"><svg class="efmn-share-icon" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="#c13584" stroke-width="2.5"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#c13584" stroke-width="2.5"/><circle cx="18" cy="6" r="1.5" fill="#c13584"/></svg><span>Instagram</span></button>
+      <button type="button" onclick="window.open(&#x27;https://twitter.com/intent/tweet?url=&#x27;+ encodeURIComponent(location.href.split(&#x27;#&#x27;)[0])+&#x27;&amp;text=&#x27;+encodeURIComponent(document.title),&#x27;_blank&#x27;,&#x27;noopener&#x27;);"><svg class="efmn-share-icon" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5l13 18h-5L3 3zm17 0L4 21" fill="none" stroke="#111" stroke-width="2.5"/></svg><span>X</span></button>
+      <button type="button" onclick="window.open(&#x27;https://wa.me/?text=&#x27;+encodeURIComponent(document.title+&#x27; &#x27;+location.href.split(&#x27;#&#x27;)[0]),&#x27;_blank&#x27;,&#x27;noopener&#x27;);"><svg class="efmn-share-icon" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#128c4a" d="M12 1a11 11 0 0 0-9.5 16.5L1 23l5.6-1.5A11 11 0 1 0 12 1z"/><path d="M7 6c-.8 0-1.4 1-1 3.1 1 4.2 5 8 9 9 2 .5 3.4-.4 3.5-2l-4-2-1.5 1.5C10.8 14.5 9.6 13 8.5 11L10 9.5 8 6z" fill="white"/></svg><span>WhatsApp</span></button>
+      <button type="button" onclick="efmnCopiar(false);"><svg class="efmn-share-icon" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8l3-3a4 4 0 0 1 6 6l-3 3M14 16l-3 3a4 4 0 0 1-6-6l3-3M8 16l8-8" fill="none" stroke="#0056b3" stroke-width="2.5"/></svg><span>Copiar link</span></button>
+    </div>
+    <p class="efmn-share-message" role="status" aria-live="polite"></p>
+  </section>
+  <script>
+  function efmnCopiar(instagram) {
+    var endereco = location.href.split('#')[0];
+    var msg = document.querySelector('#efmn-compartilhar .efmn-share-message');
+    function aviso() {
+      msg.textContent = instagram ? 'Link copiado. Cole-o em uma mensagem ou Story do Instagram.' : 'Link copiado!';
+      setTimeout(function () { msg.textContent = ''; }, instagram ? 12000 : 3000);
+    }
+    function alternativa() {
+      window.prompt('Copie o endereço desta página:', endereco);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(endereco).then(aviso, alternativa);
+    } else { alternativa(); }
+    if (instagram) window.open('https://www.instagram.com/', '_blank', 'noopener');
+  }
+  </script>
   <script src="compartilhar.js" defer></script>
   <a class="voltar" href="index.html">← Voltar</a>
 </footer>
