@@ -26,18 +26,40 @@
     el.innerHTML = icons[icon] + '<span>' + name + '</span>';
     links.appendChild(el);
   }
-  function manualCopy() { window.prompt('Copie o endereço desta página:', address); }
+  var messageTimer;
+  function showMessage(text, duration) {
+    clearTimeout(messageTimer);
+    message.textContent = text;
+    if (duration) {
+      messageTimer = setTimeout(function () { message.textContent = ''; }, duration);
+    }
+  }
   function copy(done) {
+    function fallback() {
+      var field = document.createElement('textarea');
+      field.value = address;
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(field);
+      if (ok) done();
+      else window.prompt('Copie o endereço desta página:', address);
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(address).then(done, manualCopy);
-    } else { manualCopy(); }
+      navigator.clipboard.writeText(address).then(done, fallback);
+    } else { fallback(); }
   }
   add('Facebook','facebook','https://www.facebook.com/sharer/sharer.php?u='+enc(address));
   add('Instagram','instagram',null,function () {
-    copy(function () { message.textContent = 'Link copiado. Cole-o em uma mensagem ou no adesivo de link dos Stories do Instagram.'; });
-    if (!navigator.clipboard) message.textContent = 'Copie o link e cole-o em uma mensagem ou nos Stories do Instagram.';
+    copy(function () {
+      showMessage('Link copiado. Cole-o em uma mensagem do Instagram ou no adesivo de link dos Stories.', 12000);
+    });
+    window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
   });
   add('X','x','https://twitter.com/intent/tweet?url='+enc(address)+'&text='+enc(title));
   add('WhatsApp','whatsapp','https://wa.me/?text='+enc(title+' '+address));
-  add('Copiar link','link',null,function(){copy(function(){message.textContent='Link copiado!';});});
+  add('Copiar link','link',null,function(){copy(function(){showMessage('Link copiado!', 3000);});});
 }());
