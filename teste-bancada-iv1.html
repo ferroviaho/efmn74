@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Registro do teste em bancada do sensor infravermelho IV1 da EFMN 74, realizado em 15/12/2026.">
+<title>Teste em bancada do sensor infravermelho IV1 | EFMN 74</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #222; }
+header { background: #000; color: #fff; padding: 8px 20px; border-bottom: 4px solid #c9a227; display: flex; justify-content: center; align-items: center; gap: 16px; }
+header img { width: 72px; height: auto; display: block; }
+header a { flex-shrink: 0; }
+.header-text { text-align: left; }
+.header-title { font-size: 0.95rem; font-weight: 600; }
+.header-subtitle { font-size: 0.9rem; color: #d8d8d8; }
+main { max-width: 960px; margin: auto; padding: 20px; }
+h1 { font-size: 1.5rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; margin-top: 24px; }
+p, li { line-height: 1.6; }
+.voltar { color: #0056b3; font-weight: 600; text-decoration: none; }
+figure { float: left; width: 55%; margin: 0 22px 12px 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid #ddd; }
+figcaption { font-size: .85rem; color: #555; margin-top: 6px; line-height: 1.45; }
+.etapa { display: flow-root; }
+.etapa:after { content: ""; display: block; clear: both; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .95rem; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; overflow-wrap: anywhere; }
+th { background: #eee; }
+.aviso { background: #fff7dc; border-left: 4px solid #c9a227; padding: 12px 16px; }
+footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #ccc; }
+@media (max-width: 600px) {
+ header { padding: 16px 20px; }
+ figure { float: none; width: 100%; margin: 0 0 12px; }
+ th, td { padding: 6px; font-size: .85rem; }
+}
+</style>
+<link rel="stylesheet" href="compartilhar.css">
+<script src="compartilhar.js" defer></script>
+</head>
+<body>
+<header>
+  <a href="index.html"><img src="logo-efmn74.PNG" alt="EFMN 74"></a>
+  <div class="header-text">
+    <div class="header-title">Estrada de Ferro Maia Nobre</div>
+    <div class="header-subtitle">EFMN 74 – Documentação</div>
+  </div>
+</header>
+<main>
+<a class="voltar" href="documentacao.html">← Voltar</a>
+<h1>Teste em bancada do sensor infravermelho IV1</h1>
+<p><strong>Data do teste:</strong> 15/12/2026.</p>
+<h2>Objetivo</h2>
+<p>Verificar o funcionamento do primeiro dos quatro pares de sensores infravermelhos (IV) adquiridos para a EFMN 74. O IV1 será instalado junto ao sensor Hall S10, na linha L2, sob supervisão da GA3 (Gaveta da Área 3). O ensaio em bancada foi realizado sem conexão à ESP32.</p>
+<h2>Material utilizado</h2>
+<ul>
+<li>Um emissor infravermelho de dois fios e um receptor de três fios.</li>
+<li>Fonte de 5 Vcc, multímetro, protoboard e cabos de ligação.</li>
+<li>Dois resistores de 4,7 kΩ e um cartão opaco para interromper o feixe.</li>
+</ul>
+<h2>1. Ligação inicial e teste funcional</h2>
+<div class="etapa">
+<figure><img src="iv1-ligacao-sem-resistores.png" alt="Diagrama do emissor e receptor alimentados a 5 V, com multímetro entre o sinal branco e o GND."><figcaption>Figura 1 – Ligações iniciais de bancada, sem resistores externos.</figcaption></figure>
+<p>No par ensaiado, os fios vermelhos do emissor e do receptor foram ligados ao +5 V e os pretos ao GND. O fio branco do receptor corresponde à saída de sinal. O multímetro, em tensão contínua, foi ligado entre o fio branco (ponta vermelha) e o preto (ponta preta).</p>
+<p>Com as duas peças alinhadas frente a frente, foram realizadas medições com o feixe livre, interrompido por um cartão opaco e com somente o emissor desligado.</p>
+</div>
+<h2>2. Teste com resistores</h2>
+<div class="etapa">
+<figure><img src="iv1-ligacao-com-resistores.png" alt="Diagrama da ligação de dois resistores de 4,7 kΩ em série entre o sinal branco e o GND do IV1, com medição em paralelo."><figcaption>Figura 2 – Ligação experimental com dois resistores de 4,7 kΩ em série entre a saída e o GND.</figcaption></figure>
+<p>A saída inicial de 4,97 V com o feixe livre não é adequada para ligação direta à ESP32. Foi ligado inicialmente um resistor de 4,7 kΩ entre o fio branco e o GND, reduzindo a tensão a 2,36 V.</p>
+<p>Em seguida, foram ligados dois resistores de 4,7 kΩ em série, totalizando nominalmente 9,4 kΩ. A resistência do conjunto, após conferência, foi de 9,30 kΩ. A tensão medida com o feixe livre foi inicialmente de 3,21 V, chegando a 3,22 V nas medições finais.</p>
+<p>As leituras sugerem uma resistência interna de elevação da saída da ordem de 5,2 kΩ. O tipo de saída e a resistência interna não foram confirmados pelo fabricante.</p>
+</div>
+<h2>3. Resultados elétricos</h2>
+<table>
+<thead><tr><th scope="col">Condição</th><th scope="col">Sem resistor</th><th scope="col">Com 4K7</th><th scope="col">Com 9K4 nominal</th></tr></thead>
+<tbody>
+<tr><td>Feixe livre</td><td>4,97 V</td><td>2,36 V</td><td>3,21 V (inicial)</td></tr>
+<tr><td>Feixe interrompido</td><td>0,10 V</td><td>0,00 V</td><td>0,00 V</td></tr>
+<tr><td>Emissor desligado</td><td>0,00 V</td><td>Não medido</td><td>0,00 V</td></tr>
+</tbody>
+</table>
+<p>Durante as verificações, ocorreram leituras de 5 V mesmo com a carga resistiva prevista. Após conferir o conjunto e refazer as medições, foram obtidos 3,20 V e, posteriormente, 3,22 V. A causa das leituras de 5 V não foi comprovada. Há suspeita de mau contato na montagem experimental.</p>
+<h2>4. Teste de distância</h2>
+<p>A distância foi medida entre as faces frontais do emissor e do receptor, mantendo as peças alinhadas e o feixe livre. Os dois resistores permaneceram ligados.</p>
+<table>
+<thead><tr><th scope="col">Distância</th><th scope="col">Tensão de saída</th><th scope="col">Avaliação durante o ensaio</th></tr></thead>
+<tbody>
+<tr><td>3 cm</td><td>3,22 V</td><td>Estável</td></tr>
+<tr><td>5 cm</td><td>3,22 V</td><td>Estável</td></tr>
+<tr><td>10 cm</td><td>3,22 V</td><td>Estável</td></tr>
+<tr><td>15 cm</td><td>3,22 V</td><td>Estável</td></tr>
+<tr><td>20 cm</td><td>1,78 V</td><td>Inadequada</td></tr>
+</tbody>
+</table>
+<p>Recomenda-se inicialmente uma distância de 5 a 10 cm na maquete, a confirmar conforme o espaço, o alinhamento e a iluminação do local.</p>
+<h2>5. Verificação final a 10 cm</h2>
+<table>
+<thead><tr><th scope="col">Condição</th><th scope="col">Tensão</th></tr></thead>
+<tbody>
+<tr><td>Feixe livre</td><td>3,22 V</td></tr>
+<tr><td>Feixe interrompido</td><td>0,00 V</td></tr>
+<tr><td>Feixe novamente livre</td><td>3,22 V</td></tr>
+</tbody>
+</table>
+<h2>6. Conclusão</h2>
+<p><strong>IV1 aprovado no teste funcional em bancada.</strong> A interrupção do feixe e o desligamento do emissor produziram nível baixo na saída. A lógica prevista é nível alto para feixe livre e nível baixo para feixe interrompido ou falha do emissor. A detecção da ocupação da via pela composição deverá ser validada na maquete.</p>
+<div class="aviso"><strong>Atenção:</strong> A conexão à ESP32 ainda não foi aprovada. O arranjo resistivo foi utilizado apenas como ensaio e depende das características internas do receptor e da integridade das conexões. Uma falha de contato pode expor a entrada da ESP32 a aproximadamente 5 V. A interface elétrica definitiva deverá ser definida e validada antes de qualquer conexão à placa.</div>
+<h2>7. Próximas etapas</h2>
+<ol>
+<li>Instalar o IV1 junto ao S10, na L2, com dois resistores de 4,7 kΩ em série entre o fio branco e o GND, soldados e isolados junto ao receptor. O sinal do IV1 seguirá por cabo verde independente até a GA3.</li>
+<li>Medir as tensões na chegada ao sindal da GA3, com feixe livre e interrompido, mantendo a ESP32 desconectada. Verificar a estabilidade das tensões com os servos da GA3 e, posteriormente, das demais gavetas em funcionamento.</li>
+<li>Após os ensaios, definir e validar a interface elétrica definitiva, inclusive quanto ao risco de 5 V por falha de contato. Não adquirir outros componentes antes de avaliar os resultados.</li>
+<li>Somente após a validação elétrica, conectar o IV1 a uma entrada independente da ESP32 e verificar a leitura pelo Monitor Serial.</li>
+<li>Realizar testes com locomotiva e vagões utilizando a GAR Frateschi, verificando a passagem do primeiro e do último veículo, os espaços entre vagões e a iluminação ambiente. Avaliar o resultado para aprovação do IV1 na maquete.</li>
+<li>Somente após a aprovação do IV1 na maquete e sua integração à ESP32, realizar os ensaios dos pares IV2, IV3 e IV4.</li>
+</ol>
+<p>(15/12/26)</p>
+<footer><a class="voltar" href="documentacao.html">← Voltar</a></footer>
+</main>
+</body>
+</html>
