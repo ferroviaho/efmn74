@@ -8,12 +8,6 @@
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; font-family: Arial, sans-serif; color: #222; }
-body > header.efmn-topo { background: #000; color: #fff; padding: 8px 20px; border-bottom: 4px solid #c9a227; display: flex; justify-content: center; align-items: center; gap: 16px; width: 100%; margin: 0; min-height: 0; height: auto; }
-body > header.efmn-topo img { width: 72px; max-width: 72px; height: auto; display: block; margin: 0; }
-body > header.efmn-topo a { flex: 0 0 72px; padding: 0; margin: 0; display: block; }
-body > header.efmn-topo .header-text { text-align: left; }
-body > header.efmn-topo .header-title { font-size: 0.95rem; font-weight: 600; }
-body > header.efmn-topo .header-subtitle { font-size: 0.9rem; color: #d8d8d8; }
 main { max-width: 960px; margin: auto; padding: 20px; }
 h1 { font-size: 1.5rem; line-height: 1.25; }
 h2 { font-size: 1.15rem; margin-top: 24px; }
@@ -30,7 +24,6 @@ th { background: #eee; }
 .aviso { background: #fff7dc; border-left: 4px solid #c9a227; padding: 12px 16px; }
 footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #ccc; }
 @media (max-width: 600px) {
-  body > header.efmn-topo { padding: 16px 20px; }
  figure { float: none; width: 100%; margin: 0 0 12px; }
  th, td { padding: 6px; font-size: .85rem; }
 }
@@ -39,13 +32,20 @@ footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #ccc; }
 <script src="compartilhar.js" defer></script>
 </head>
 <body>
-<header class="efmn-topo">
-  <a href="index.html"><img src="logo-efmn74.PNG" alt="EFMN 74"></a>
-  <div class="header-text">
-    <div class="header-title">Ferrovia EFMN 74 - Escala HO</div>
-    <div class="header-subtitle">Construção, automação, memória e documentação</div>
-  </div>
-</header>
+<div id="cabecalho"></div>
+<script>
+fetch('cabecalho.html')
+  .then(function(r) {
+    if (!r.ok) throw new Error('Cabeçalho indisponível');
+    return r.text();
+  })
+  .then(function(html) {
+    document.getElementById('cabecalho').outerHTML = html;
+  })
+  .catch(function(erro) {
+    console.error(erro);
+  });
+</script>
 <main>
 <a class="voltar" href="documentacao.html">← Voltar</a>
 <h1>Teste em bancada do sensor infravermelho IV1</h1>
