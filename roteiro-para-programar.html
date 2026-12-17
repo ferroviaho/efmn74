@@ -40,7 +40,7 @@
     fetch("cabecalho.html")
       .then(response => response.text())
       .then(html => {
-        document.getElementById("cabecalho").innerHTML = html;
+        document.getElementById("cabecalho").outerHTML = html;
       });
   </script>
   <main>
