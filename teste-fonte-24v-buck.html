@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Registro dos testes em bancada da fonte de 24 V e do conversor buck da Ferrovia EFMN 74 em 17/12/2026.">
+<meta name="author" content="Eduardo Carvalhaes Nobre">
+<title>Teste em bancada da fonte de 24 V e do conversor buck | EFMN 74</title>
+<style>
+:root { --bg:#f4f1ea; --ink:#222; --line:#ded7c8; --link:#0056b3; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:Georgia,"Times New Roman",serif; line-height:1.6; }
+main { max-width:1000px; margin:0 auto; padding:36px 20px 60px; }
+.voltar-inicio,.voltar-final { margin:0 0 20px; }
+.voltar-final { margin:30px 0 0; }
+.voltar-inicio a,.voltar-final a { color:var(--link); text-decoration:none; font-family:Arial,Helvetica,sans-serif; font-size:1rem; font-weight:600; }
+a { color:var(--link); }
+h1 { margin:0 0 8px; font-size:2rem; }
+h2 { margin:24px 0 8px; font-size:1.35rem; }
+figure { margin:1em 0; }
+figure img { display:block; width:100%; height:auto; border:1px solid var(--line); }
+figcaption { font-size:.9rem; margin-top:.35em; }
+table { width:100%; border-collapse:collapse; margin:1em 0; }
+th,td { border:1px solid var(--line); padding:.5em; text-align:left; vertical-align:top; }
+th { background:#e8e2d5; }
+.nota { border-left:4px solid #b28a32; padding:10px 14px; background:#fff9e9; }
+@media(max-width:700px) { main { padding:26px 16px 44px; } h1 { font-size:1.65rem; } }
+</style>
+</head>
+<body>
+<div id="cabecalho"></div>
+<script>
+fetch('cabecalho.html')
+  .then(function (resposta) {
+    if (!resposta.ok) throw new Error('Erro ao carregar o cabeçalho');
+    return resposta.text();
+  })
+  .then(function (html) {
+    document.getElementById('cabecalho').outerHTML = html;
+  })
+  .catch(function (erro) { console.error(erro); });
+</script>
+<main>
+<p class="voltar-inicio"><a href="documentacao.html">← Voltar</a></p>
+<h1>Teste em bancada da fonte de 24 V e do conversor buck</h1>
+<p>17/12/2026</p>
+<p>Realizamos ensaios preliminares da fonte chaveada de 24 Vcc / 10 A e de um conversor buck DC-DC ajustável, visando avaliar o aproveitamento dos componentes na automação da EFMN 74.</p>
+<h2>1. Objetivo e equipamentos</h2>
+<ul>
+<li>Fonte chaveada de 24 Vcc / 10 A nominais, com seleção de entrada 110/220 Vca.</li>
+<li>Um conversor buck ajustável, com chave ON/OFF e bornes IN e OUT. Dois módulos foram adquiridos. A capacidade contínua de cada um ainda não foi comprovada.</li>
+<li>Multímetro digital para as medições de tensão.</li>
+</ul>
+<h2>2. Montagem e ensaios realizados</h2>
+<p>Inicialmente a fonte apresentou saída nula. Foi identificada a seleção de entrada em 220 V. Após desligar e corrigir a seleção para 110 V, a fonte foi energizada e apresentou LED aceso. A medição da rede realizada neste ensaio foi de 124 Vca, distinta da medição de 115 V registrada em 13/12/2026.</p>
+<p>A saída da fonte foi conectada à entrada IN do buck, respeitando a polaridade. Foram medidas as tensões na fonte, na entrada do buck e na sua saída durante os ajustes, sem carga externa conhecida.</p>
+<figure>
+<img src="teste-fonte-buck-diagrama.png" alt="Diagrama de blocos dos ensaios da fonte e do conversor buck sem carga">
+<figcaption>Diagrama 1 — Montagem funcional e resultados das medições. Não substitui o esquema elétrico definitivo.</figcaption>
+</figure>
+<h2>3. Resultados registrados</h2>
+<table>
+<thead><tr><th>Verificação</th><th>Resultado</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Entrada CA da fonte</td><td>124 Vca</td><td>Medição do dia.</td></tr>
+<tr><td>Fonte com seletor em 220 V</td><td>Saída inicialmente nula</td><td>Seletor corrigido para 110 V.</td></tr>
+<tr><td>Fonte energizada sem carga</td><td>23,6 Vcc</td><td>LED aceso. Resultado preliminar próximo de 24 V nominal.</td></tr>
+<tr><td>Entrada IN do buck, em ON</td><td>23,6 Vcc</td><td>Compatível com a saída da fonte.</td></tr>
+<tr><td>Leitura intermediária</td><td>18,8 V</td><td>Valor relatado durante a sequência. Ponto e condição exata não confirmados.</td></tr>
+<tr><td>Saída do buck, leituras próximas de 12 V</td><td>11,99 a 12,01 V. Outra leitura: 11,99 V.</td><td>Sem carga conhecida.</td></tr>
+<tr><td>Leituras durante ajustes posteriores</td><td>11,71 V. Meio giro: 11,83 V. Giro total: 11,69 V.</td><td>Não confirmada a função exata do ajuste executado.</td></tr>
+<tr><td>Saída de 5 V e limitação de corrente</td><td>Não validadas</td><td>O ajuste pretendido de 5 V não equivale à confirmação de 5 V na saída.</td></tr>
+</tbody>
+</table>
+<p class="nota"><strong>Conclusão:</strong> a fonte forneceu tensão próxima da nominal sem carga. O buck apresentou tensão de saída e resposta a ajustes, porém não foi demonstrada a regulação de 5 V, a limitação de corrente ou a capacidade contínua sob carga. Não conectar equipamentos de 5 V enquanto a saída não for corretamente ajustada e conferida.</p>
+<h2>4. Decisão sobre a alimentação de 5 V</h2>
+<p>Para o barramento geral de acessórios GND/+5 V, a preferência passou a ser uma fonte chaveada dedicada de 115 Vca (entrada compatível com a faixa da rede) para 5 Vcc. A corrente deverá ser dimensionada pelo consumo real. Essa solução dispensa buck e PWM destinados unicamente à alimentação fixa e reduz o número de componentes e conexões.</p>
+<p>Decidimos não adquirir, por ora, um reostato de potência para os ensaios. A validação sob carga continuará necessária, podendo ser realizada progressivamente com os equipamentos reais após confirmar que a tensão e as proteções são compatíveis. O PWM empregado no controle de brilho, velocidade ou outros efeitos permanece aplicável conforme o projeto.</p>
+<h2>5. Possíveis usos futuros</h2>
+<figure>
+<img src="fonte-buck-usos-futuros.png" alt="Alternativas de alimentação do barramento de 5 V com fonte dedicada e eventual aproveitamento da fonte de 24 V com buck na GES">
+<figcaption>Diagrama 2 — Preferência para o barramento e possível aproveitamento na Gaveta de Efeitos Sonoros (GES).</figcaption>
+</figure>
+<ul>
+<li><strong>GES:</strong> aproveitar a fonte de 24 V nos módulos compatíveis e o buck para tensões inferiores, conforme os requisitos de áudio e a corrente necessária. Avaliar ruído elétrico e interferência audível.</li>
+<li><strong>Barramento GND/+5 V:</strong> alternativa possível com o conjunto de 24 V e buck, somente após comprovar a saída de 5 V e a capacidade sob carga. A preferência permanece pela fonte dedicada de 5 V.</li>
+<li><strong>Bancada:</strong> reaproveitar o conjunto em testes futuros de circuitos compatíveis, respeitando limites de tensão, corrente e potência.</li>
+</ul>
+<p>A destinação definitiva do conjunto ainda não foi definida. Os servos permanecem alimentados através dos relés de suas respectivas gavetas, e não diretamente pelo barramento de acessórios.</p>
+<h2>6. Cuidados para validação futura</h2>
+<ol>
+<li>Identificar o modelo e o manual de cada módulo, a função dos ajustes, os bornes e a faixa admissível de entrada e saída. Não tomar a potência anunciada como capacidade contínua comprovada.</li>
+<li>Trabalhar com a rede e o nobreak desligados e impedir reenergização durante conexões. Proteger bornes CA, assegurar aterramento de proteção quando previsto pelo fabricante e ventilação adequada. Não confundir GND de baixa tensão com o aterramento de proteção.</li>
+<li>Antes de conectar qualquer equipamento, medir a saída em tensão contínua, conferir a polaridade e ajustar para a tensão exigida. Verificar a proteção contra sobrecorrente e utilizar cabos e proteções dimensionados para cada ramal.</li>
+<li>Conectar cargas compatíveis progressivamente, sem utilizar uma ESP32 como primeira carga de uma saída ainda não validada. Medir a corrente com instrumento apropriado, sem ligar o amperímetro diretamente entre os bornes da fonte.</li>
+<li>Medir a tensão nos bornes da fonte e nos pontos de consumo em repouso e durante a operação. Na GA3, manter o limite previsto de dois servos simultâneos. No teste geral, considerar o consumo simultâneo das gavetas conforme o regime real.</li>
+<li>Observar a estabilidade e o aquecimento durante o ensaio, dentro dos limites do fabricante. Interromper se houver queda de tensão incompatível, oscilação, sobreaquecimento, cheiro anormal ou reinicializações. O multímetro pode não registrar transientes rápidos. Utilizar osciloscópio se necessário.</li>
+<li>Manter separados os positivos de fontes independentes. Conferir o GND comum de baixa tensão conforme o projeto e a isolação entre a rede e os circuitos de controle.</li>
+</ol>
+<p>Referência geral de instalação e proteção: <a href="https://www.meanwell-web.com/content/files/pdfs/productPdfs/MW/Installation_Manual/PCB_EN.pdf">manual de instalação de fontes chaveadas Mean Well</a>. Consultar o manual específico dos componentes efetivamente utilizados antes da instalação.</p>
+<h2>7. Situação</h2>
+<p>Ensaios preliminares sem carga realizados em 17/12/2026. Permanecem pendentes o teste da saída do buck em 5 V, a confirmação da limitação de corrente, a verificação de estabilidade com carga real, a capacidade contínua, a avaliação do segundo módulo conforme necessidade e a escolha definitiva de aplicação.</p>
+<p class="voltar-final"><a href="documentacao.html">← Voltar</a></p>
+</main>
+</body>
+</html>
