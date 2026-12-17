@@ -10,8 +10,6 @@
 :root {
 --bg: #f4f1ea;
 --ink: #222;
---dark: #151515;
---gold: #c89b2b;
 --line: #ded7c8;
 --link: #0056b3;
 --max: 1000px;
@@ -24,31 +22,6 @@ color: var(--ink);
 font-family: Georgia, "Times New Roman", serif;
 line-height: 1.6;
 }
-header {
-background: var(--dark);
-color: white;
-border-bottom: 4px solid var(--gold);
-}
-.header-inner {
-max-width: var(--max);
-margin: 0 auto;
-padding: 8px 20px;
-display: flex;
-align-items: center;
-justify-content: center;
-gap: 16px;
-font-family: Arial, Helvetica, sans-serif;
-}
-.header-logo {
-width: 72px;
-height: auto;
-display: block;
-margin: 0;
-flex: 0 0 auto;
-}
-.header-texto { text-align: left; }
-.header-linha1 { margin: 0; font-size: 0.95rem; font-weight: 600; }
-.header-linha2 { margin: 2px 0 0; font-size: 0.9rem; color: #d8d8d8; }
 main {
 max-width: var(--max);
 margin: 0 auto;
@@ -78,7 +51,6 @@ article { padding: 20px 0; border-top: 1px solid var(--line); }
 article h2 { margin-top: 0; font-size: 1.35rem; }
 article p { margin: 0.65em 0; }
 @media (max-width: 700px) {
-.header-inner { padding: 16px; }
 main { padding: 26px 16px 44px; }
 h1 { font-size: 1.75rem; }
 .intro { font-size: 1.05rem; }
@@ -96,23 +68,28 @@ article::after { content: ""; display: block; clear: both; }
 </head>
 <body>
 
-<header>
-<div class="header-inner">
-<a href="index.html"><img src="logo-efmn74.PNG" alt="Logomarca da Ferrovia EFMN 74" class="header-logo"></a>
-<div class="header-texto">
-<p class="header-linha1">Ferrovia EFMN 74 - Escala HO</p>
-<p class="header-linha2">Construção, automação, memória e documentação</p>
-</div>
-</div>
-</header>
+<div id="cabecalho"></div>
+<script>
+fetch('cabecalho.html')
+  .then(function (resposta) {
+    if (!resposta.ok) throw new Error('Erro ao carregar o cabeçalho');
+    return resposta.text();
+  })
+  .then(function (html) {
+    document.getElementById('cabecalho').outerHTML = html;
+  })
+  .catch(function (erro) {
+    console.error(erro);
+  });
+</script>
 
 <main>
 <p class="voltar-inicio">
-<a href="diario-de-bordo.html">← Voltar ao Diário de Bordo 1/1</a>
+<a href="diario-de-bordo.html">← Voltar ao Diário de Bordo 1/2</a>
 </p>
 
 <h1>Diário de Bordo - Parte 2/2</h1>
-<p>Atualizado em 13/12/2026.</p>
+<p>(Atualizado em 17/12/26)</p>
 
 <div class="indice">
 <h2>Assuntos</h2>
@@ -232,6 +209,7 @@ article::after { content: ""; display: block; clear: both; }
 <h3>Opção de alimentação em anel</h3>
 <p>Em cada trecho elétrico de L1 ou L2, dois condutores sob os trilhos podem alimentar a via por derivações curtas. A e B identificam os fios mesmo quando o Frateschi inverte a polaridade. Para fechar o anel, as duas pontas de A retornam ao borne A da mesma saída de tração e as duas de B ao borne B. A montagem deve preservar as seções isoladas e a independência das saídas dos controladores.</p>
 <p>Nos acessórios, o fio vermelho pode formar um anel com as duas pontas no +5 V da fonte dedicada ao barramento de sensores e LEDs. O preto pode formar outro com as duas pontas no negativo dessa mesma fonte. Os positivos da fonte da GA3 e da fonte do barramento ficam separados. Os anéis dos acessórios são independentes dos trilhos e não alimentam os servos da GA3, que recebem o positivo pelo relé da própria gaveta.</p>
+<p>Em 15/12/2026 foi reafirmada a possibilidade de fechar em anel tanto o +5 V quanto o GND do barramento de acessórios, sempre retornando à mesma fonte. A alimentação dos servos permanece condicionada ao relé da respectiva gaveta. O fechamento efetivo dos anéis e a estabilidade das alimentações serão conferidos na instalação.</p>
 <h3>03 e 13/12/2026 — GAR Frateschi e alimentação das linhas L1 e L2</h3>
 <p>Em 03/12/2026 foi concluída a montagem do suporte da GAR com corrediça telescópica. Os fios de alimentação dos trilhos de L1 e L2 foram conectados aos respectivos condutores sob a mesa, para reduzir maus contatos e quedas de tensão. A montagem em anel permanece em avaliação.</p>
 <p>Em 13/12/2026 foi concluída a montagem da GAR Frateschi, com um controlador independente para L1 e outro para L2. As duas linhas permanecem eletricamente independentes. A GAR Frateschi será utilizada nos primeiros testes reais da GA3. Os ensaios de funcionamento e a integração com a GCP ainda serão realizados.</p>
@@ -247,7 +225,9 @@ article::after { content: ""; display: block; clear: both; }
 <p>A composição poderá ser posicionada manualmente em qualquer ponto da ferrovia, que passa a ser considerado o ponto inicial válido. O operador deverá identificar a posição, determinar o sentido, apresentar somente rotas compatíveis e bloquear as incompatíveis.</p>
 <p>Após confirmação da rota, o sistema posicionará automaticamente os desvios, executará a verificação final de segurança e somente então iniciará a circulação.</p>
 <p>Ficou decidido que novas rotas somente serão estudadas após a construção completa da ferrovia e os testes operacionais das rotas R1 a R7.</p>
-<p>Definida a regra de transição do modo Analógico para o modo Digital: ao selecionar Digital, o sistema deverá desenergizar momentaneamente a tração, confirmar a seleção do sistema Digital/DCC e retirar o travamento especial dos desvios imposto pelo modo Analógico.</p>
+<h3>13/12/2026 — Seleção A/0/D na GCP</h3>
+<p>Foi proposta a adoção de uma chave de três posições para selecionar o modo de tração. Posição A: habilita exclusivamente a GAR Frateschi (analógica). Posição 0: desenergiza a tração, mantendo a automação ativa. Posição D: habilita exclusivamente a GAR Digital (DCC). As ESP32, os sensores, os servos e os demais circuitos de controle continuam independentes da seleção da tração. O intertravamento e a comutação deverão ser validados de modo a impedir a ligação simultânea das duas GARs aos trilhos.</p>
+<p>Definida a regra de transição do modo Analógico para o modo Digital: desenergizar a tração na passagem pela posição 0, conferir o desligamento da saída analógica e confirmar a seleção do sistema Digital/DCC antes de liberar a tração. Retirar o travamento especial dos desvios imposto pelo modo Analógico somente após a confirmação do modo selecionado.</p>
 <p>Na mudança para o modo Digital, os desvios deverão permanecer fisicamente na posição em que se encontravam, sem retorno automático às posições normais. Após a confirmação do modo Digital, ficam liberados para operação normal conforme as regras de segurança vigentes.</p>
 <p>No modo Digital/DCC, deverá existir um travamento de segurança que impeça a partida até que estejam definidos a locomotiva, sua posição inicial e o sentido de movimento. Somente depois dessa identificação o sistema poderá carregar o perfil operacional da locomotiva e avaliar as condições para movimentação.</p>
 <p>Se a composição estiver fora da Estação, o sistema deverá preparar seu retorno automático à Estação, verificando sensores, sentido, desvios pertinentes e demais condições de segurança. Concluído o retorno, a composição permanecerá parada enquanto o sistema executa as verificações necessárias. Somente então serão apresentadas ao operador as rotas compatíveis para escolha e posterior comando de partida.</p>
@@ -869,9 +849,13 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <h2>Inicialização, testes e liberação</h2>
 <p><strong>Filosofia adotada:</strong> energizar o sistema de controle não significa liberar imediatamente a circulação. Antes da liberação da via, o sistema deverá executar verificações de segurança, distinguir falhas bloqueantes das não bloqueantes e somente permitir a operação quando as condições necessárias estiverem atendidas. A lista exata de testes, limites e critérios será consolidada no Procedimento de Inicialização e Operação e no Plano de Testes da EFMN 74.</p>
 <p>Na inicialização, a alimentação geral disponibilizará energia ao sistema conforme o projeto da GCP. A tração permanecerá bloqueada até a aprovação das verificações aplicáveis ao modo de operação. A energização geral não equivale à autorização de partida de locomotivas.</p>
-<h3>10 e 11/12/2026 — Alimentação geral, segurança e rearme</h3>
-<p>Foi definida a proposta de alimentação geral com proteção de entrada, DPS e nobreak SMS de 600 VA, seguida do conjunto de desligamento de segurança e distribuição. A chave mecânica de segurança NF ficará eletricamente após o nobreak, para que sua atuação desligue os circuitos a jusante, inclusive durante falta de energia da rede. A montagem definitiva e a especificação dos dispositivos ainda dependem de conferência no Projeto Elétrico.</p>
+<h3>10 a 14/12/2026 — Alimentação geral, segurança e rearme</h3>
+<p>Foi definida a proposta de alimentação geral com proteção de entrada, DPS e nobreak SMS de 600 VA, seguida do conjunto de desligamento de segurança e distribuição. Em 13/12/2026 foi medida a tensão da rede residencial: 115 V. Em 14/12/2026 foi revisto o diagrama de alimentação geral para registrar a sequência proposta: rede de 115 V, conjunto de sobrepor com disjuntor de 10 A e tomada incorporada, DPS de encaixe nessa tomada, nobreak SMS, chave mecânica de segurança NF e conjunto de comando e distribuição com proteções individuais para GCP, GA1, GA2, GA3, GAR e GES. A chave de segurança fica eletricamente após o nobreak, inclusive se instalada fisicamente junto ao DPS. Sua atuação deverá desligar os circuitos a jusante também durante a falta da rede. A montagem definitiva e as especificações dos dispositivos dependem de conferência no Projeto Elétrico. Prever, se necessária, outra chave de segurança em série no circuito de comando, sem alterar a exigência de rearme manual.</p>
 <p>Em 11/12/2026 foi definido que o rearme mecânico da chave de segurança não deverá religar a maquete automaticamente. Um botão LIGA, com comando de retenção (selo), será necessário para nova energização. O LED verde indicará a maquete energizada. Após a atuação da proteção ou a interrupção da alimentação, a próxima partida deverá obedecer à mesma sequência de inicialização e testes de segurança do início do dia, sem retomada automática da circulação. O circuito de comando, os contatos e as características nominais do relé ou contator deverão ser verificados antes da instalação.</p>
+<p>Em 14/12/2026, ao colocar o nobreak SMS em carga, observou-se o LED vermelho fixo, sem bipe. O equipamento desligou ao ser retirado da tomada. Ao reconectá-lo, o LED somente voltou a acender após o acionamento do botão LIGA. Essas observações não comprovam a autonomia da bateria. O ensaio com carga conhecida permanece pendente. O procedimento está registrado em <a href="teste-bateria-nobreak-sms.html">Teste de autonomia da bateria do nobreak SMS</a>.</p>
+<h3>15/12/2026 — Alimentação provisória da GA3</h3>
+<p>Enquanto a GCP não estiver operacional, foi adotada uma solução provisória para permitir os testes da GA3 na maquete: utilizar a fonte de 5 V/10 A da GA3 para alimentar também os barramentos de +5 V e GND. Os servos continuam recebendo o positivo por meio do relé da própria gaveta, sem ligação direta ao barramento geral de acessórios. A solução destina-se aos testes desta etapa e não altera o projeto definitivo de alimentação. Na passagem à configuração definitiva, retirar a ligação provisória, manter separados os positivos das fontes independentes e conferir a alimentação, o GND comum de baixa tensão e as proteções antes da energização.</p>
+<p>As soluções provisórias adotadas para antecipar os testes deverão ser identificadas no registro de montagem, diferenciadas do projeto definitivo e revistas na integração das gavetas com a GCP.</p>
 <p>Os testes automáticos incluirão ESP32, comunicações previstas, sensores, servos SG90, alimentações, curto entre trilhos e sobrecorrente, de acordo com os componentes efetivamente instalados.</p>
 <p>Os testes específicos da GA3 passaram das conferências de montagem aos ensaios energizados e funcionais de bancada. O documento “<a href="GA3-testes-e-resultados.html">GA3 — Guia de instalação</a>” reúne os testes fundamentais, os procedimentos de instalação na maquete e os registros necessários ao software. Também foi preparado o documento “Testes finais da GA3”, destinado à seção Documentação / Testes e segurança. A preparação dos roteiros não representa execução ou aprovação dos testes ainda pendentes.</p>
 <p>Cada desvio, identificado no padrão Dx, deverá ser comandado para DI e AC durante o teste, aguardando-se o tempo necessário ao movimento e registrando-se a posição como comandada. Não haverá, inicialmente, sensores Hall dedicados para confirmação física de DI ou AC em todos os desvios. Falhas bloqueantes impedirão a operação.</p>
@@ -908,9 +892,35 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 </tbody></table>
 <p>Transferimos a ponta do jumper de GPIO32 de B23 para D35 da protoboard e a de VN de B31 para B32. Instalamos o jumper de B23 a RX2 para S14.</p>
 <p>Usar esse mapa ao conferir o desenho da GA3, a tabela de ligações e os programas que leem X4. Conferir também as referências aos pinos no procedimento de instalação do Hall, no teste com o Frateschi e no roteiro de software.</p>
-<h3>12 e 13/12/2026 — Teste de IV e primeiro teste real S10 + IV1</h3>
-<p>Em 12/12/2026 foram recebidos quatro pares de sensores infravermelhos (IV). Antes de instalá-los, serão realizados testes individuais de bancada para conferir a identificação dos componentes, a alimentação, a saída, os níveis de sinal e a compatibilidade com as entradas de 3,3 V da ESP32. Também serão verificadas a interrupção do feixe, a distância, a iluminação ambiente, a interferência entre os pares e as condições de falha.</p>
-<p>Com a GAR Frateschi concluída, foi previsto o primeiro teste real na L2, no ponto S10 da GA3. Usar o Hall S10 e o IV1 na mesma seção da via, com entradas independentes da ESP32, sem unir os sinais. Comparar as passagens da locomotiva e dos vagões em diferentes velocidades, mantendo o registro local pelo Monitor Serial e a confirmação visual da cauda. O GPIO do IV1 e o mapa definitivo de S10 deverão ser conferidos antes da ligação. A redundância no S2, da GA1, será ensaiada posteriormente. Nenhum destes testes reais foi dado como concluído.</p>
+<h3>12 a 16/12/2026 — Sensores infravermelhos e primeiro ensaio S10 + IV1</h3>
+<p>Em 12/12/2026 foram recebidos quatro pares de sensores infravermelhos (IV) por interrupção de feixe. Em 15/12/2026 foi realizado o primeiro ensaio de bancada do IV1, sem conexão à ESP32. A alimentação do emissor e receptor foi de 5 Vcc, com fio vermelho no +5 V, preto no GND e branco destinado ao sinal do receptor.</p>
+<table class="registro-tabela">
+<caption>Medições de bancada do IV1 em 15/12/2026</caption>
+<thead><tr><th>Condição ensaiada</th><th>Tensão medida no sinal</th></tr></thead>
+<tbody>
+<tr><td>Feixe livre, sem resistor externo</td><td>4,97 V</td></tr>
+<tr><td>Feixe livre, um resistor de 4,7 kΩ entre sinal e GND</td><td>2,36 V</td></tr>
+<tr><td>Feixe livre, dois resistores de 4,7 kΩ em série entre si, ligados do sinal ao GND (9,30 kΩ medidos)</td><td>3,21 V</td></tr>
+<tr><td>Distância de 10 cm, feixe livre, interrompido e novamente livre, com a associação de resistores</td><td>3,22 V / 0,00 V / 3,22 V</td></tr>
+<tr><td>Emissor desligado</td><td>0,00 V</td></tr>
+<tr><td>Distância de 20 cm</td><td>1,78 V (reprovado)</td></tr>
+</tbody>
+</table>
+<p>A associação dos dois resistores de 4,7 kΩ em série (9,4 kΩ nominais) apresentou resultado satisfatório nas condições ensaiadas a 10 cm. A medição sem resistor evidenciou a necessidade de adequar o sinal antes de conectar a ESP32. Os resultados de bancada não representam aprovação da interface na instalação definitiva nem dos demais três pares. O registro completo está em <a href="teste-bancada-iv1.html">Teste em bancada do sensor infravermelho IV1</a>, disponível em Documentação / Sensores.</p>
+<h3>15/12/2026 — Proteção dos resistores do IV1</h3>
+<figure style="float:left;clear:left;width:40%;max-width:380px;margin:0 1em .6em 0;">
+<img src="proteção-resistores-IV.png" alt="Ilustração da proteção mecânica dos dois resistores de 4,7 kΩ do sensor infravermelho" style="display:block;width:100%;height:auto;">
+<figcaption>Proposta de proteção mecânica dos resistores do IV1 com tubo termorretrátil sem contração.</figcaption>
+</figure>
+<p>Foi proposta a montagem compacta dos dois resistores de 4,7 kΩ soldados em série entre si junto à saída do fio branco do receptor e à conexão com o cabo verde de sinal que segue até o sindal da GA3. A associação deve reproduzir a ligação ensaiada, entre o sinal e o GND. A sugestão é proteger o conjunto com tubo termorretrátil sem aquecê-lo para contração, fixando as extremidades e assegurando alívio de tração. A proteção é mecânica e deve manter as soldas isoladas. Não foi prevista necessidade de ventilação adicional para essa montagem.</p>
+<p>Não serão acrescentados componentes preventivamente. A solução será avaliada nas condições reais antes da decisão definitiva.</p>
+<h3 style="clear:both;">15/12/2026 — Instalação física do IV1 na posição S10</h3>
+<p>O emissor e o receptor do IV1 foram instalados fisicamente na mesma seção do Hall S10, na L2, com suportes plásticos tipo L de 2 × 2 cm. A solução de fixação foi considerada satisfatória e foram adquiridos mais 20 pares de suportes, que podem ser colados com Tekbond 125 ou aparafusados.</p>
+<p>Em S10, o emissor ficará embutido na montanha de pedra, deixando somente a lente visível. O receptor ficará oculto na vegetação, assim como os suportes, sem obstrução do caminho óptico. Nas demais posições serão estudadas soluções de camuflagem compatíveis com o cenário. A instalação física foi concluída. A ligação à ESP32 e a validação elétrica e funcional estão pendentes.</p>
+<h3>16/12/2026 — Estabilidade do sinal na chegada à GA3</h3>
+<p>Os cabos verdes dos sensores da GA3 percorrem trajetos independentes dos barramentos +5 V, GND, L1 e L2. O S10 está na posição mais distante da respectiva gaveta, enquanto os demais sensores têm cabos independentes e distâncias menores às suas gavetas. Se a instalação do IV1 em S10 for aprovada nas condições reais, a expectativa é de que os demais pontos também apresentem desempenho satisfatório, sem dispensar as verificações individuais.</p>
+<p>Antes de conectar o sinal do IV1 à ESP32, medir no borne de chegada ao sindal da GA3 a tensão com feixe livre e interrompido, verificando a estabilidade inicialmente com os servos da GA3 em funcionamento e, posteriormente, com os servos das demais gavetas em funcionamento. Manter o sinal do IV1 desconectado da entrada da ESP32 durante essas medições. Registrar os valores e possíveis interferências. Somente após essa validação será avaliada a necessidade de alguma alteração na solução adotada.</p>
+<p>Com a GAR Frateschi concluída e o IV1 fisicamente instalado, o primeiro teste real será na L2, no ponto S10 da GA3. Após a validação da interface e do sinal na chegada ao sindal, usar o Hall S10 e o IV1 na mesma seção da via, com entradas independentes da ESP32, sem unir os sinais. Conferir previamente o GPIO do IV1 e o mapa definitivo de S10. Comparar as passagens da locomotiva e dos vagões em diferentes velocidades, mantendo o registro pelo Monitor Serial, a trava de ré e a confirmação visual da cauda. A redundância no S2, da GA1, será ensaiada posteriormente. O teste real S10 + IV1 permanece pendente.</p>
 </article>
 
 <article id="site">
@@ -949,6 +959,8 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <p>Foi preparado o <a href="roteiro-para-programar.html">Roteiro para programar a EFMN 74</a>, que reúne em sete passos as referências para desenvolver e testar o software de controle.</p>
 <p>Em 08/12/2026 foi criada no site a seção “Nossa História”, como primeiro item do índice, com a publicação da crônica “Uma paixão que atravessa gerações”, escrita por Eduardo Carvalhaes Nobre em 2024.</p>
 <p>Em 10/12/2026 foi desenvolvido um novo rodapé de compartilhamento do site, destinado a permitir que leitores enviem o link do conteúdo por redes sociais e outros canais. A implantação e o funcionamento dos recursos nas páginas ainda precisam ser conferidos antes da disponibilização geral.</p>
+<p>Os arquivos comuns do rodapé de compartilhamento são <code>compartilhar.css</code> e <code>compartilhar.js</code>. Conferir as referências corretas nas páginas que receberem o rodapé e validar o funcionamento dos canais de compartilhamento.</p>
+<p>Em 15/12/2026 foi padronizado o cabeçalho preto do site por meio do arquivo reutilizável <code>cabecalho.html</code>, situado na mesma pasta de <code>index.html</code>. O cabeçalho contém a logomarca vinculada à página inicial, o título “Ferrovia EFMN 74 - Escala HO” e o subtítulo “Construção, automação, memória e documentação”. As páginas revisadas ou novas deverão chamar a subrotina por JavaScript com <code>fetch()</code>, removendo o HTML e os estilos exclusivos do cabeçalho anterior, sem modificar o restante da página. Nesta revisão, o Diário de Bordo Parte 2/2 passou a utilizar esse padrão.</p>
 </article>
 
 <article id="materiais">
@@ -959,21 +971,23 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <p>Foi recebido o módulo relé de 3,3 V destinado à montagem da GA3. Em 02/10/2026 também foram recebidos dez módulos Mosfet para os estudos e a implantação da iluminação setorizada.</p>
 <p>Em 10/12/2026 foram adquiridos dois conversores Buck DC-DC ajustáveis, anunciados como 300 W e 15 A, com ajuste de tensão e limitação de corrente. O aproveitamento de cada módulo dependerá da aprovação em bancada. Os valores anunciados não constituem comprovação de capacidade contínua.</p>
 <p>Para a proteção geral foi adquirido um conjunto de sobrepor com disjuntor de 10 A e tomada destinada ao DPS de encaixe. A adequação dos componentes ao projeto e à instalação permanece pendente de conferência.</p>
+<p>Em 12/12/2026 foram recebidos quatro pares de sensores IV. Em 15/12/2026 foram adquiridos mais 20 pares de suportes plásticos tipo L de 2 × 2 cm, após a aprovação da solução de fixação física do IV1 na posição S10.</p>
 </article>
 
 <article id="pendencias-tecnicas">
 <h2>Pendências técnicas</h2>
-<p>Situação em 13/12/2026. A montagem da GAR Frateschi e de seu suporte foi concluída. Os quatro MOSFETs e as cinco entradas individuais de X4 foram aprovados em bancada. As verificações abaixo continuam abertas.</p>
+<p>Situação em 17/12/2026. A montagem da GAR Frateschi e de seu suporte está concluída. A tensão da rede residencial foi medida em 115 V em 13/12/2026. Os quatro MOSFETs e as cinco entradas individuais de X4 foram aprovados em bancada. O IV1 foi ensaiado em bancada e instalado fisicamente na posição S10. A validação elétrica na maquete, a conexão à ESP32 e o teste real permanecem pendentes.</p>
 <ol>
-<li><strong>Alimentação e proteção da GCP e da GA3.</strong> Consolidar e validar os três desenhos de referência: diagrama geral de blocos, esquema elétrico multifilar e diagrama de comando e interligações. Conferir o disjuntor de 10 A, o DPS, o nobreak, a chave de segurança NF, o contato de retenção, o botão LIGA, o LED verde e o relé ou contator de desligamento geral. Confirmar a tensão da bobina, os contatos NA/NF, a capacidade nominal e a ausência de religamento automático. Confirmar a seleção A/0/D, com a posição 0 bloqueando a tração sem desenergizar o controle, e o intertravamento entre as saídas analógica e DCC. Verificar as fontes das gavetas, a eventual necessidade de fonte de 24 V e conversão para 5 V, a alimentação definitiva da ESP32, o GND comum dos circuitos de baixa tensão, a separação dos positivos e a isolação em relação à rede. Na GA3, medir a alimentação durante a partida de dois servos sob carga e verificar eventual tensão em X1 com o relé aberto.</li>
-<li><strong>Bateria do nobreak SMS de 600 VA.</strong> Antes da instalação definitiva, carregar conforme o manual e testar a autonomia sob carga conhecida, registrando o resultado e avaliando a necessidade de substituição da bateria. Teste pendente.</li>
+<li><strong>Alimentação e proteção da GCP e da GA3.</strong> Consolidar e validar os três desenhos de referência: diagrama geral de blocos, esquema elétrico multifilar e diagrama de comando e interligações, considerando os 115 V já medidos e o DPS de encaixe na tomada da caixa do disjuntor. Conferir o disjuntor de 10 A, o DPS, o nobreak, a chave de segurança NF após o nobreak, o contato de retenção, o botão LIGA, o LED verde e o relé ou contator de desligamento geral. Confirmar a tensão da bobina, os contatos NA/NF, a capacidade nominal e a ausência de religamento automático. Confirmar a seleção A/0/D e o intertravamento entre a GAR Frateschi e a GAR Digital, com a posição 0 bloqueando a tração sem desenergizar o controle. Verificar as fontes das gavetas, a eventual necessidade de fonte de 24 V e conversão para 5 V, a alimentação definitiva da ESP32, o GND comum dos circuitos de baixa tensão, a separação dos positivos e a isolação em relação à rede. Conferir a alimentação provisória de 5 V/10 A da GA3, o fechamento dos anéis de acessórios e a retirada da ligação provisória quando a GCP estiver operacional. Na GA3, medir a alimentação durante a partida de dois servos sob carga e verificar eventual tensão em X1 com o relé aberto.</li>
+<li><strong>Bateria do nobreak SMS de 600 VA.</strong> Antes da instalação definitiva, executar o <a href="teste-bateria-nobreak-sms.html">teste de autonomia da bateria do nobreak SMS</a>, conforme o procedimento registrado. Carregar conforme o manual, cronometrar a autonomia com carga conhecida e avaliar a necessidade de substituição da bateria. O comportamento observado em 14/12/2026 não confirma a autonomia. Teste pendente.</li>
 <li><strong>Montagem das duas ESP32 da GCP.</strong> Avaliar se a protoboard de 1.660 furos pode ser separada em duas matrizes de 830 pontos, sem danos. Conferir a disposição longitudinal das duas placas, os furos livres para jumpers e acesso aos cabos USB antes da fixação no MDF. Definir a divisão de funções e a comunicação entre as ESP32 e as gavetas de área.</li>
 <li><strong>Conversores Buck DC-DC.</strong> Ensaiar individualmente os dois módulos adquiridos. Conferir entrada e polaridade, ajustar e medir a saída, verificar a limitação de corrente, testar com carga compatível e registrar a estabilidade e o aquecimento. Confirmar a capacidade de operação contínua antes de definir a aplicação e instalar os módulos.</li>
 <li><strong>Desvios da GA3.</strong> Instalar hastes e fixações, ajustar DI e AC em cada desvio e conferir o movimento real. Validar o limite de dois servos simultâneos e a fila dos demais. Identificar os desvios que precisarão de confirmação por Hall.</li>
 <li><strong>Leitura conjunta de X4.</strong> Testar os cinco bornes com um único programa e conferir no Monitor Serial a identificação de cada entrada.</li>
 <li><strong>Hall S10 a S14.</strong> Ensaiar cada sensor a partir de X4 com e sem ímã e depois com a composição em movimento. Repetir a medição de S12 nas duas condições para esclarecer a leitura de 0,47 V. Registrar posição, distância do ímã e velocidade em cada ensaio.</li>
-<li><strong>Teste de IV em bancada.</strong> Ensaiar os quatro pares recebidos, identificar pinagem, tensão, tipo de saída e nível ativo, verificar a adaptação para 3,3 V quando necessária e registrar a resposta com o feixe livre, interrompido e em caso de falha. Testar alinhamento, iluminação ambiente, passagem de vagões e interferência entre pares. Avaliar a eventual substituição de um Hall por IV somente após a validação.</li>
-<li><strong>Teste real S10 + IV1 na L2.</strong> Com a GAR Frateschi concluída, conferir a alimentação e a instalação do S10 e do IV1 na mesma seção da via. Confirmar o mapa de X4 e a entrada independente do IV1. Ensaiar primeiro com a via livre, depois com a locomotiva e vagões, em ambos os sentidos e diferentes velocidades. Comparar a leitura dos dois sensores, observar falhas e confirmar visualmente a cauda. Ainda não realizado.</li>
+<li><strong>Testes de IV em bancada e proteção dos resistores.</strong> Registrar como concluído o primeiro ensaio de bancada do IV1, sem ESP32, com resultado satisfatório a 10 cm e reprovado a 20 cm. Conferir a montagem da proteção mecânica dos dois resistores de 4,7 kΩ em série entre si, ligados conforme o ensaio. Ensaiar os três pares restantes, identificar pinagem, tensão, tipo de saída e nível ativo e registrar o comportamento com feixe livre, interrompido e em caso de falha. Testar alinhamento, iluminação ambiente, passagem de vagões e interferência entre pares. Avaliar a eventual substituição de um Hall por IV somente após a validação.</li>
+<li><strong>Estabilidade do sinal IV1 no sindal da GA3.</strong> Medir e registrar a tensão na chegada do cabo verde ao sindal, com feixe livre e interrompido, inicialmente com os servos da GA3 em funcionamento e, posteriormente, com os servos das demais gavetas em funcionamento. Manter o sinal do IV1 desconectado da entrada da ESP32 durante todas essas medições. Avaliar interferências e registrar a estabilidade antes de decidir sobre a ligação definitiva ou eventuais alterações na solução.</li>
+<li><strong>Teste real S10 + IV1 na L2.</strong> A instalação física do IV1 está concluída. Após a aprovação da estabilidade do sinal e da interface elétrica, conferir a alimentação e o alinhamento do S10 e do IV1, o mapa de X4 e a entrada independente do IV1. Ensaiar primeiro com a via livre e depois com a locomotiva e vagões em ambos os sentidos, em diferentes velocidades, com a locomotiva à frente. Comparar as leituras, observar falhas, manter a trava de ré e confirmar visualmente a cauda. O teste real ainda não foi realizado.</li>
 <li><strong>Redundância nas fronteiras S1 e S2.</strong> Após o ensaio S10 + IV1, preparar a instalação de Hall e IV em entradas independentes no S2, pertencente à GA1. Registrar horários, perdas, pulsos extras e divergências nos dois sentidos e em três velocidades. Simular falhas de cada sensor. Avaliar a duplicação no S1 e testar as interligações e a perda de comunicação com a GCP, quando disponíveis.</li>
 <li><strong>Cauda e contagem.</strong> Medir o maior intervalo de feixe livre entre veículos em baixa velocidade e ajustar o temporizador X. Ensaiar uma locomotiva com três vagões e repetir com composições longas. Parar com o vão sobre o feixe e definir a confirmação independente para liberar o desvio. Até a validação, conferir a cauda visualmente.</li>
 <li><strong>GAR Frateschi, OA e GAR eletrônica.</strong> A montagem da GAR Frateschi está concluída. Confirmar em bancada e na via as características da saída de cada controlador, a polaridade e o funcionamento de L1 e L2. Validar os OA escolhidos e sua interface com as entradas de 3,3 V da ESP32, dimensionar os componentes necessários, reservar quatro entradas para a leitura das duas polaridades das duas linhas e testar a indicação de sentido no painel, inclusive na ausência de tensão. Definir e validar a solução elétrica para transferir locomotivas entre L1 e L2, preservando a independência dos controladores. Na GAR eletrônica, avaliar o terceiro polo independente da chave e a leitura de neutro.</li>
@@ -983,17 +997,14 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <li><strong>Iluminação e som.</strong> Confirmar quais GPIOs comandam os MOSFETs 3 e 4, completar o mapa de saídas PWM, conferir a separação dos positivos e dimensionar os resistores dos LEDs reaproveitados. Testar os quatro módulos com as cargas reais. Definir posição, dimensões e equipamentos da GES e testar a reprodução simultânea nos alto-falantes previstos.</li>
 <li><strong>Perda de comunicação.</strong> Quando a GCP estiver disponível, interromper o Wi-Fi durante um ensaio de passagem na GA3. Repetir no S2 quando a GA1 estiver disponível. Conferir o registro local da gaveta responsável e verificar se a GCP mantém o bloqueio até receber a confirmação correspondente àquela passagem.</li>
 <li><strong>Integração e painel.</strong> Validar o ensaio GA3–Frateschi com o Monitor Serial, inicialmente com a via livre. Testar alarmes, bloqueio após reinício e liberação após correção da falha. Concluir a escolha do tablet e testar o painel. Atualizar o esquema, o mapa de pinos, o Guia da GA3 e os resultados individuais após os ensaios.</li>
-<li><strong>Documentação e site.</strong> Atualizar os documentos afetados pelos ensaios da GA3, pelo projeto da GCP e pela GAR Frateschi, incluindo o Diário de Bordo – Parte 1/2 quando aplicável. Conferir a implantação e o funcionamento do rodapé de compartilhamento nas páginas do site.</li>
+<li><strong>Documentação e site.</strong> Atualizar os documentos afetados pelos ensaios da GA3, pelo projeto da GCP e pela GAR Frateschi, incluindo o Diário de Bordo – Parte 1/2 quando aplicável. Aplicar a chamada a <code>cabecalho.html</code> às páginas novas e antigas quando forem revisadas e conferir a implantação e o funcionamento do rodapé de compartilhamento com <code>compartilhar.css</code> e <code>compartilhar.js</code>.</li>
 </ol>
 </article>
-<!-- Diário atualizado em 13/12/2026 -->
+<!-- Diário atualizado em 17/12/2026 -->
 <!-- ===== INSERIR NOVAS DECISÕES NO TEMA CORRESPONDENTE ===== -->
-
 <p class="voltar-final">
-<a href="diario-de-bordo.html">← Voltar ao Diário de Bordo 1/1</a>
+<a href="diario-de-bordo.html">← Voltar ao Diário de Bordo 1/2</a>
 </p>
-
 </main>
-
 </body>
 </html>
