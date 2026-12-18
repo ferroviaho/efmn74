@@ -266,8 +266,20 @@ fetch('cabecalho.html')
 <p><strong>Filosofia adotada:</strong> a sinalização deverá refletir as condições de rota e segurança, enquanto a iluminação deverá ser controlável de forma setorizada e independente das funções críticas de circulação. Quantidades de sinais, resistores, módulos e ligações registradas permanecem como detalhes específicos do projeto eletrônico da EFMN 74.</p>
 <p>Adotada a sigla SI para identificação dos sinaleiros, com identificação vinculada à região, como SI01ES, SI02AG e SI01TU.</p>
 <p>Os AMVs de transição entre L1 e L2, nos sentidos LO e OL, utilizarão inicialmente quatro sinais por AMV, totalizando oito sinais principais no trecho do Túnel.</p>
+<div style="display:flow-root;">
+<figure style="float:left;clear:left;width:40%;max-width:380px;margin:0 1em .6em 0;">
+<img src="iluminacao-leds-natal.png" alt="Barramento e ligações dos LEDs dos sinaleiros e dos LEDs de Natal reaproveitados" style="display:block;width:100%;height:auto;">
+<figcaption>Barramento e ligações dos LEDs dos sinaleiros e de Natal. O resistor dos LEDs reaproveitados ainda deverá ser definido.</figcaption>
+</figure>
 <p>Para os LEDs dos sinaleiros, foi previsto barramento local de +5 V e GND, resistor de 330 Ω em série e um fio individual de comando. Essa previsão não define o resistor dos LEDs de Natal a serem reaproveitados, cujo valor permanece pendente.</p>
+</div>
+<div style="display:flow-root;">
+<figure style="float:left;clear:left;width:40%;max-width:380px;margin:0 1em .6em 0;">
+<img src="controle-iluminacao-pwm.png" alt="Exemplo de controle de brilho de LED por PWM com Arduino Uno e potenciômetro" style="display:block;width:100%;height:auto;">
+<figcaption>Exemplo ilustrativo de controle de brilho por PWM com Arduino Uno. Não corresponde ao esquema elétrico definitivo da EFMN 74.</figcaption>
+</figure>
 <p>Previsto o uso do módulo PCA9685 para iluminação de casas, galpões, postes, efeitos de iluminação e controle de brilho por PWM. Com o cancelamento da gaveta dedicada de Iluminação e Som, os componentes de iluminação serão distribuídos entre GA1, GA2 e GA3 conforme a área física correspondente.</p>
+</div>
 <p>Foram recebidos dez módulos anunciados como Dual MOSFET, destinados ao comando da iluminação. A etiqueta informa alimentação de 5 a 36 V.</p>
 <div style="display:flow-root;overflow:hidden">
 <img alt="Conexões do módulo MOSFET da GA3" data-arquivo="conexoes-mosfet.png" style="float:left;width:46%;max-width:460px;height:auto;margin:0 1.2rem 0.7rem 0" src="data:image/jpeg;base64,
