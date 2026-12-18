@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Registro automático das ocorrências e análise dos resultados dos testes operacionais da EFMN 74.">
+  <title>Registro e análise dos testes operacionais | Ferrovia EFMN 74</title>
+  <style>
+    :root { --bg:#f4f1ea; --paper:#fffdf8; --ink:#222; --gold:#c89b2b; --line:#ded7c8; --link:#0056b3; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Georgia,"Times New Roman",serif; line-height:1.6; }
+    main { max-width:1000px; margin:0 auto; padding:34px 20px 56px; }
+    h1 { margin:0 0 12px; font-size:2rem; line-height:1.2; }
+    h2 { margin:24px 0 8px; font-size:1.35rem; line-height:1.3; }
+    p, ul, ol { margin:0 0 14px; }
+    li { margin:6px 0; }
+    a { color:var(--link); }
+    .voltar { font-family:Arial,Helvetica,sans-serif; margin:0 0 22px; }
+    .voltar a { color:var(--link); text-decoration:none; font-weight:600; }
+    .voltar a:hover { text-decoration:underline; }
+    .aviso { background:#fff7dc; border-left:5px solid var(--gold); padding:14px 18px; margin:20px 0; border-radius:6px; }
+    .tabela { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; background:var(--paper); }
+    caption { text-align:left; font-weight:600; padding:8px 0; }
+    th, td { border:1px solid var(--line); padding:8px; text-align:left; vertical-align:top; }
+    th { background:#e9e1cf; }
+    footer { margin-top:28px; }
+    @media (max-width:700px) {
+      main { padding:26px 16px 44px; }
+      h1 { font-size:1.75rem; }
+      table { font-size:.9rem; min-width:640px; }
+    }
+  </style>
+</head>
+<body>
+<div id="cabecalho"></div>
+<script>
+fetch('cabecalho.html')
+  .then(function (resposta) {
+    if (!resposta.ok) throw new Error('Erro ao carregar o cabeçalho');
+    return resposta.text();
+  })
+  .then(function (html) {
+    document.getElementById('cabecalho').outerHTML = html;
+  })
+  .catch(function (erro) { console.error(erro); });
+</script>
+<main>
+  <p class="voltar"><a href="documentacao.html">← Voltar</a></p>
+  <h1>Registro e análise dos testes operacionais</h1>
+  <p>Foi adotado o registro automático das ocorrências durante os testes reais da EFMN 74. O objetivo é documentar a sequência executada, comparar os resultados obtidos com os esperados e encaminhar os registros ao ChatGPT para análise dos procedimentos e sugestões de aperfeiçoamento do software.</p>
+  <div class="aviso"><strong>Estágio atual:</strong> Diretriz adotada para o desenvolvimento do software. O sistema de registro e exportação ainda deverá ser implementado e testado. Os exemplos desta página são ilustrativos.</div>
+
+  <h2>1. Fluxo das informações</h2>
+  <ol>
+    <li>As ESP32 das gavetas registram as ocorrências de suas respectivas funções, identificando a origem e a sequência dos eventos.</li>
+    <li>As informações são encaminhadas pela rede Wi-Fi dedicada à ESP32 responsável pela supervisão na GCP.</li>
+    <li>A ESP32 principal da GCP, por meio de seu software C++, consolida os registros em ordem cronológica, associa os resultados esperados, identifica lacunas e grava os eventos no cartão microSD. Ela será responsável pela geração automática do arquivo CSV.</li>
+    <li>Ao finalizar o teste, o operador seleciona o botão <strong>Exportar resultados</strong> no tablet. A ESP32 principal da GCP disponibiliza o CSV pela rede Wi-Fi dedicada. O operador baixa o arquivo no notebook, na pasta <strong>EFMN 74 — Resultados dos testes</strong>, e o encaminha manualmente ao ChatGPT para análise.</li>
+  </ol>
+  <p>A comunicação com o ChatGPT não será necessária para realizar os testes nem para operar a ferrovia.</p>
+
+  <h2>2. Informações a registrar</h2>
+  <ul>
+    <li>Identificação do teste, versão do software das ESP32, configuração da rota, sentido e composição utilizada.</li>
+    <li>Número sequencial, tempo decorrido desde o início do teste, instante de recebimento na GCP, gaveta e componente envolvidos.</li>
+    <li>Comandos do operador, comandos de desvios, confirmações físicas quando houver sensores de posição, passagens pelos sensores Hall e IV e acionamentos da tração.</li>
+    <li>Verificações de segurança, interrupções da comunicação, tempos-limite, falhas, alarmes, comandos de TESTE/REARME e resultados das novas verificações.</li>
+    <li>Resultado esperado, resultado obtido, unidade de medida quando aplicável e condição final de cada etapa.</li>
+  </ul>
+  <p>O registro distinguirá comando enviado, confirmação recebida e posição ou estado efetivamente comprovado. A falta de informação será identificada como tal, sem presumir aprovação. O método de sincronização dos tempos e de detecção de registros perdidos deverá ser definido no software.</p>
+
+  <h2>3. Arquivo de resultados</h2>
+  <p>Propõe-se inicialmente um arquivo CSV (valores separados por delimitador), em UTF-8, com uma linha por evento e colunas padronizadas. O formato facilita a leitura pelo Excel e o encaminhamento ao ChatGPT. O arquivo deverá conter a identificação do teste e permitir associar todos os registros ao mesmo ensaio.</p>
+  <p>Cada arquivo receberá uma identificação única, por exemplo, <code>teste-0001-GA3.csv</code>. A numeração deverá impedir a sobrescrita dos ensaios anteriores. A cópia original ficará no cartão microSD da GCP e a cópia exportada, na pasta de resultados do notebook.</p>
+  <p>Na montagem da GCP deverá ser instalado um módulo leitor e gravador de cartão microSD, conectado à ESP32 principal. O cartão armazenará os eventos durante os testes, mesmo sem conexão com o notebook. A gravação periódica, o fechamento dos arquivos e a recuperação após interrupção de energia deverão ser testados, pois uma interrupção pode causar perda dos últimos registros ainda não gravados ou corromper o arquivo.</p>
+  <p>O modelo do módulo, a capacidade do cartão, a alimentação, os GPIO utilizados, o procedimento de exportação e o tratamento de falhas de gravação e comunicação serão definidos e validados antes da implantação.</p>
+
+  <h2>4. Exemplo de registro de um teste</h2>
+  <p>Exemplo hipotético de passagem de uma composição pela GA3. Os tempos não representam medições realizadas nem limites de segurança definidos.</p>
+  <div class="tabela">
+    <table>
+      <caption>Sequência ilustrativa de eventos</caption>
+      <thead><tr><th scope="col">Seq.</th><th scope="col">Tempo</th><th scope="col">Origem</th><th scope="col">Evento</th><th scope="col">Esperado</th><th scope="col">Obtido</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>00:00</td><td>GCP</td><td>Verificações iniciais</td><td>Aprovadas</td><td>Aprovadas</td></tr>
+        <tr><td>2</td><td>00:01</td><td>GCP</td><td>Liberação da tração</td><td>Comando liberado</td><td>Comando liberado</td></tr>
+        <tr><td>3</td><td>00:15</td><td>GA3</td><td>Passagem pelo S10</td><td>Detectada</td><td>Detectada</td></tr>
+        <tr><td>4</td><td>00:23</td><td>GA3</td><td>Passagem pelo S11</td><td>Detectada</td><td>Detectada</td></tr>
+        <tr><td>5</td><td>00:35</td><td>GA3</td><td>Passagem pelo S12 no prazo previsto</td><td>Detectada</td><td>Não detectada</td></tr>
+        <tr><td>6</td><td>00:35</td><td>GCP</td><td>Bloqueio e comando de corte da tração</td><td>Executados</td><td>Executados</td></tr>
+        <tr><td>7</td><td>00:36</td><td>GCP</td><td>Mensagem de falha ao tablet</td><td>Exibida</td><td>Exibida</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>O registro do comando de corte não comprova, isoladamente, a interrupção física da tração. A confirmação deverá ser registrada separadamente, quando houver meio de verificá-la.</p>
+
+  <h2>5. Encaminhamento e análise</h2>
+  <p>O operador encaminhará ao ChatGPT o CSV, o roteiro do teste, as condições de aprovação previstas e, quando necessário, o código-fonte C++ correspondente e seu PDF explicativo.</p>
+  <p>A análise deverá identificar a etapa em que ocorreu cada divergência, sua localização, possíveis causas, procedimentos de verificação e eventuais sugestões de correção. Deverá também indicar informações insuficientes e os testes que precisam ser repetidos.</p>
+  <p>A avaliação poderá classificar cada etapa como compatível com o esperado, divergente ou inconclusiva. Ensaios com registros incompletos não poderão ser considerados aprovados apenas pela análise do arquivo.</p>
+
+  <h2>6. Segurança e aprovação dos testes</h2>
+  <p>Os comandos, intertravamentos, alarmes, interrupção de tração e condições de rearme permanecerão sob responsabilidade do software local. A inteligência artificial não comandará diretamente as ESP32 nem liberará a circulação.</p>
+  <p>O operador deverá confirmar as condições reais da ferrovia e avaliar as recomendações antes de qualquer alteração. Após uma falha, o TESTE/REARME somente permitirá a liberação se as verificações pertinentes forem aprovadas. A análise do registro não substitui os testes físicos nem a aprovação final pelo operador.</p>
+
+  <h2>7. Etapas de implantação</h2>
+  <ol>
+    <li>Definir o padrão de registro e identificação de eventos no software.</li>
+    <li>Implementar a transmissão e consolidação dos eventos na GCP, sem comprometer as rotinas locais de segurança.</li>
+    <li>Instalar na montagem da GCP o módulo de cartão microSD e testar a gravação local, a leitura e a recuperação dos registros após interrupção da alimentação.</li>
+    <li>Implementar e testar a geração do CSV pela ESP32 principal, o botão Exportar resultados no tablet e a transferência do arquivo para o notebook pela rede Wi-Fi dedicada.</li>
+    <li>Realizar um primeiro ensaio em bancada, seguido de teste real controlado, comparando os registros com a observação física.</li>
+    <li>Aperfeiçoar os procedimentos e documentar os resultados na área de Documentação.</li>
+  </ol>
+  <p>Uma integração automática para análise durante os testes poderá ser estudada posteriormente. A etapa inicial utilizará exclusivamente o envio manual do arquivo gerado.</p>
+
+  <footer><p class="voltar"><a href="documentacao.html">← Voltar</a></p></footer>
+</main>
+</body>
+</html>
