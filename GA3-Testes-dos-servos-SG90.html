@@ -21,6 +21,8 @@ a { color:var(--azul); }
 .voltar { color:#0056b3; display:inline-block; font-weight:600; text-decoration:none; margin:10px 0; }
 table { width:100%; border-collapse:collapse; }
 th,td { border:1px solid #d7e1ea; padding:8px 12px; text-align:left; }
+.identificacao-servos { width:50%; }
+.identificacao-servos th, .identificacao-servos td { text-align:center; }
 th { background:var(--claro); color:var(--azul); }
 pre { white-space:pre; overflow-x:auto; background:#eef2f6; border-left:4px solid var(--azul); padding:18px; font:13px/1.5 Consolas,'Courier New',monospace; }
 .aviso { background:#fff5db; border-left:4px solid #d49b15; padding:12px 17px; }
@@ -40,7 +42,7 @@ footer { border-top:1px solid #d6e2eb; margin-top:28px; }
 <h1>GA3 – Testes dos servos SG90</h1>
 <p>Código-fonte de referência para reproduzir os testes dos cinco servos SG90 da GA3. O programa abaixo foi reorganizado a partir dos procedimentos registrados, não sendo uma cópia verificada do arquivo original usado nos testes.</p>
 <h2>Identificação dos servos e GPIOs</h2>
-<table><thead><tr><th>Desvio</th><th>GPIO da ESP32</th><th>Jumpers</th></tr></thead><tbody>
+<table class="identificacao-servos"><thead><tr><th>Desvio</th><th>GPIO da ESP32</th><th>Jumpers</th></tr></thead><tbody>
 <tr><td>D5</td><td>13</td><td>Laranja</td></tr>
 <tr><td>D6</td><td>18</td><td>Azul</td></tr>
 <tr><td>D8</td><td>19</td><td>Amarelo</td></tr>
