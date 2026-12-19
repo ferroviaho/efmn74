@@ -116,7 +116,7 @@ article::after { content: ""; display: block; clear: both; }
 </p>
 
 <h1>Diário de Bordo - Parte 1/2</h1>
-<p>(Atualizado em 14/12/26)</p>
+
 
 <div class="intro">
 <p>
@@ -160,7 +160,7 @@ reunindo em um mesmo local as decisões, experiências, dificuldades e avanços 
 <p>Estruturados os modos de operação Analógico e DCC, mantendo-se os dois sistemas para permitir a utilização das locomotivas analógicas existentes, a futura incorporação de locomotivas digitais DCC e possibilitar que amigos e visitantes possam operar a EFMN 74 de forma simples pelo modo analógico, sem as restrições e configurações próprias da operação digital. Definidos também os conceitos dos painéis de controle, tablets e sinótico.</p>
 <p>Durante a fase atual, todas as decisões operacionais, de segurança e de automação devem ser registradas. A separação posterior em rotinas de software será feita quando começar o desenvolvimento do programa.</p>
 
-<p><em>(Atualizado em 14/12/26)</em></p>
+
 </article>
 
 <article id="layout-componentes">
@@ -177,7 +177,7 @@ loading="lazy">
 <figcaption>Traçado da EFMN 74 com os desvios, os sensores de presença e os limites das três áreas de controle. A posição dos componentes poderá ser ajustada após os testes na via.</figcaption>
 </figure>
 <p><a href="layout-e-componentes.pdf">Abrir o desenho em PDF</a></p>
-<p><em>(Atualizado em 14/12/26)</em></p>
+
 </article>
 
 <article id="energia">
@@ -212,7 +212,7 @@ loading="lazy">
 <p>Em 13/12/2026 foi concluída a montagem da GAR Frateschi e de seu suporte, com um controlador independente para L1 e outro para L2. Essa gaveta será utilizada nos primeiros testes reais da GA3. Os ensaios operacionais permanecem pendentes.</p>
 <p>Foi definida a utilização de optoacopladores (OA) para informar à ESP32 da GCP a polaridade das duas linhas, mantendo isolamento galvânico entre a tração e o controle. Estão previstos quatro canais de detecção, dois por linha, um para cada polaridade. O estudo anterior com quatro PC817 individuais pode ser consultado no <a href="frateschi-opt.png">desenho de referência</a>. O circuito definitivo e a seleção dos módulos OA dependerão da confirmação das características das saídas e dos testes em bancada. Com tensão de tração nula, a leitura de polaridade poderá ficar indisponível.</p>
 <p>Os sinais dos OA serão analisados pela GCP para auxiliar a indicação do sentido comandado no painel. A transferência de locomotivas entre L1 e L2 dependerá de solução elétrica compatível com a independência das duas linhas. Os OA apenas informam a polaridade e não realizam essa comutação.</p>
-<p><em>(Atualizado em 14/12/26)</em></p>
+
 </article>
 
 <article id="gavetas">
@@ -246,7 +246,7 @@ loading="lazy">
 <p>Em 12/11/2026 foi dispensado o antigo X2 destinado ao GND dos servos. O antigo X5 passou a se chamar X2, destinado às saídas de alimentação dos LEDs pelos MOSFETs. A identificação atual é: X0 — Entrada de 5 V CC e GND. X1 — Positivo dos servos após o relé. X2 — Saídas para os LEDs. X3 — Saídas dos sinais de controle dos servos. X4 — Entradas dos sinais dos sensores Hall. As referências anteriores a X2 como GND dos servos representam a montagem antiga.</p>
 <p>Confirmadas em 12/11/2026 as ligações GPIO23 → IN1 do relé, com fio amarelo, e NO do relé → X1, com fio vermelho. Para o Mosfet 1, GPIO26 → PWM utiliza fio amarelo, GND → barra GND comum utiliza fio branco malhado de preto e VIN+ está ligado a X0+, sem cor registrada. O destino físico e a cor do fio VIN− ainda precisam ser registrados, mantendo sua ligação ao negativo da fonte.</p>
 <p>Em 14/11/2026 foram concluídos e aprovados em bancada os testes de acionamento dos quatro módulos Mosfet da GA3. Foram verificadas as alternâncias de tensão de saída, com leituras próximas de 0 V (desligado) e 4,9 V (ligado), após correção da referência GND comum. A aprovação corresponde ao funcionamento elétrico ensaiado. Ainda será necessária a validação das cargas de iluminação na instalação definitiva. O procedimento e os programas de teste estão relacionados na <a href="biblioteca.html">Biblioteca</a>, incluindo <a href="GA3-Testes-dos-4-modulos-Mosfets.html">GA3 — Testes dos 4 módulos Mosfets</a>.</p>
-<h3 id="ga3-fontes">GA3 — Alimentação com duas fontes (23/11/2026)</h3>
+<h3 id="ga3-fontes">GA3 — Alimentação com duas fontes</h3>
 <p>Conforme a definição de 25/11/2026, a Fonte 1 de 5 V CC alimenta os sensores e os LEDs pelo barramento sob a mesa. A Fonte 2 de 5 V CC, própria da GA3, alimenta a eletrônica da GA3 e os cinco servos por X0. Os negativos se encontram na barra GND comum. Os positivos das fontes permanecem separados.</p>
 <figure class="figura-ga3"><img src="GA3-duas-fontes.png" alt="Distribuição dos dois circuitos de 5 V da GA3"></figure>
 <p>Da Fonte 2, o positivo entra por X0, passa pelo fusível e chega a V1+ do PIP. A saída V0+ segue ao COM do relé. Quando o contato NO fecha, X1 recebe os 5 V para os servos. O negativo da Fonte 2 chega também a X0−, e V0− integra o GND comum à ESP32.</p>
@@ -262,7 +262,7 @@ loading="lazy">
 <figcaption>Em uma junção separada, unir os fios de GND dos cinco servos. Ligar essa junção diretamente à barra GND sob a mesa com um único fio preto de 1,5 mm². </figcaption>
 </figure>
 </div>
-<h3>Montagem das próximas gavetas (23/11/2026)</h3>
+<h3>Montagem das próximas gavetas </h3>
 <figure class="figura-ga3" style="float:left;width:30%;margin:0 1em .5em 0;">
 <img src="esp32-entre-protoboards.jpg" alt="ESP32 de 30 pinos entre duas protoboards" loading="lazy">
 </figure>
@@ -274,7 +274,7 @@ loading="lazy">
 <p>Na imagem ao lado, as setas verdes indicam os furos livres para jumpers nos dois lados da ESP32. O conector USB fica voltado para a borda inferior do MDF.</p>
 <p>Essas recomendações se aplicam às próximas gavetas. A GA3 mantém a disposição atual.</p>
 <div style="clear:both;"></div>
-<p><em>(Atualizado em 14/12/26)</em></p>
+
 </article>
 
 
@@ -305,7 +305,7 @@ loading="lazy">
 <p>Em 21/11/2026 ficou definido que o software será organizado, sempre que possível, em pequenas funções ou subrotinas. Cada rotina terá uma tarefa definida, com registro dos dados que recebe e do resultado que fornece. O padrão se aplica à leitura dos sensores Hall e RFID, aos desvios, às rotas, à iluminação, aos alarmes e às mensagens no tablet.</p>
 <p>Se as entradas, as saídas e o comportamento esperado forem preservados, a alteração poderá ficar restrita à rotina afetada. Por exemplo, ao ajustar a filtragem de pulsos repetidos do Hall, será revista a rotina de leitura e testada também a contagem de passagens que depende dela.</p>
 <p>Quando mudar o valor, o formato ou o significado de uma saída, serão identificadas todas as rotinas que a utilizam. As que precisarem de ajuste serão revistas em conjunto. O aviso de revisão informará qual saída mudou, as rotinas dependentes, as alterações realizadas, os resultados dos testes e as verificações pendentes.</p>
-<p><em>(Atualizado em 14/12/26)</em></p>
+
 </article>
 <article id="sensores">
 <h2>Sensores de presença</h2>
@@ -332,15 +332,15 @@ loading="lazy">
 <p>Em 23/11/2026, no teste de bancada de S10, o multímetro indicou cerca de 3,2 V no borne de sinal de X4 com o ímã afastado. O primeiro ímã não acionou o sensor. Com um ímã mais forte, a leitura caiu para 0,05 a 0,06 V. A leitura pela ESP32 e a passagem da composição em velocidade ainda precisam ser verificadas. S11 a S14 aguardam teste funcional.</p>
 <p>Em 27/11/2026 foram aprovadas, em bancada, as cinco entradas X4 da GA3 (S10 a S14), mediante a simulação de acionamento em cada borne e a indicação livre/acionado no Monitor Serial. A aprovação das entradas não equivale à validação dos sensores na via. O teste real permanece pendente.</p>
 <p>Nos ensaios de S10 a S14, registrar individualmente o local, o borne de X4, as tensões com o ímã afastado, próximo e novamente afastado, o resultado e as correções de ligação. Registrar separadamente a medição em X4, a leitura pela ESP32 e a detecção com o trem em movimento.</p>
-<h3>25/11/2026 — Ensaio da barreira infravermelha</h3>
+<h3>Ensaio da barreira infravermelha</h3>
 <p>Foram adquiridos quatro pares de emissor e receptor infravermelho. A escolha entre Hall e barreira infravermelha em cada ponto dependerá da facilidade de instalação e da confiabilidade obtida nos ensaios. O objetivo é detectar a chegada da locomotiva e a passagem do último veículo da composição, inclusive em trens de comprimentos diferentes.</p>
 <p><strong>Montagem e ligação.</strong> Instalar o emissor de um lado da via e o receptor do outro. Alinhar o feixe acima dos engates, numa faixa opaca comum aos veículos, verificando janelas, vãos e o vagão mais baixo. O emissor permanece ligado. O Adafruit 2167 foi a referência pesquisada. Nos pares comprados, confirmar modelo, pinagem, alimentação de 5 V e tipo de saída. Usar o +5 V e o GND comum do barramento quando compatíveis. Antes de ligar ao X4, medir o sinal com feixe livre e interrompido. A entrada da ESP32 deve receber de 0 a 3,3 V. Se a saída for de coletor aberto compatível, usar o pull-up de 4,7 kΩ ao 3V3 da entrada escolhida.</p>
 <p><strong>Comparação com o Hall.</strong> A proposta inicial era ensaiar a barreira no S2. Em 27/11/2026 ficou definido iniciar pelo S10, da GA3, com leitura pelo Monitor Serial e sem depender da GCP. Em 12/12/2026, com a chegada dos quatro pares IV, foi definido testar primeiramente os pares em bancada. Depois, no primeiro teste real em L2, serão utilizados o Hall S10 e o IV1 na mesma seção da via, em entradas independentes da ESP32. Os resultados deverão permitir comparar a detecção nos dois sensores, antes de definir a solução definitiva para cada ponto.</p>
-<h3>26/11/2026 — Posição dos sensores na fronteira S2</h3>
+<h3>Posição dos sensores na fronteira S2</h3>
 <img class="registro-foto" src="s2-hall-opt.png" alt="Hall e barreira infravermelha alinhados entre D18 e D6">
 <p><strong>Fronteira S2 entre D18 e D6.</strong> O Hall fica entre os trilhos. O emissor e o receptor ficam em lados opostos da via, com o feixe cruzando o trilho no mesmo alinhamento do Hall. Os dois sensores monitoram a mesma fronteira. O instante de acionamento pode variar conforme a posição do ímã na locomotiva.</p>
 <p><strong>Decisão de 26/11/2026.</strong> Adotar a disposição D18 → S2 (Hall e infravermelho alinhados) → D6, conforme o desenho s2-hall-opt.png. Em 27/11/2026 foi esclarecido que S2 pertence à GA1. O ensaio de redundância Hall e infravermelho fica para uma etapa posterior, com entradas independentes. Eventual leitura pela GA3 será provisória. Verificar como o programa sinalizará divergência ou perda de comunicação antes de usar essa divisão como redundância entre gavetas.</p>
-<p><em>(Atualizado em 14/12/26)</em></p>
+
 </article>
 <p class="voltar-final"><a href="index.html">← Voltar</a></p>
 <p class="voltar-final"><a href="diario-de-bordo-2.html">Diário de Bordo - Parte 2/2</a></p>
