@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teste das entradas dos sensores S10 a S14 | EFMN 74</title>
+<title>Testes das entradas dos sensores Hall | EFMN 74</title>
 <style>
 :root { --azul:#153e66; --claro:#eaf2f9; --texto:#263543; }
 * { box-sizing:border-box; }
@@ -30,7 +30,7 @@ fetch("cabecalho.html")
     if (!resposta.ok) throw new Error("Erro ao carregar o cabeçalho");
     return resposta.text();
   })
-  .then(html => { document.getElementById("cabecalho").innerHTML = html; })
+  .then(html => { document.getElementById("cabecalho").outerHTML = html; })
   .catch(erro => console.error(erro));
 </script>
 <main class="pagina">
