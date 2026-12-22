@@ -26,8 +26,12 @@ footer { border-top:1px solid #d6e2eb; margin-top:28px; }
 <div id="cabecalho"></div>
 <script>
 fetch("cabecalho.html")
-  .then(resposta => resposta.text())
-  .then(html => { document.getElementById("cabecalho").innerHTML = html; });
+  .then(resposta => {
+    if (!resposta.ok) throw new Error("Erro ao carregar o cabeçalho");
+    return resposta.text();
+  })
+  .then(html => { document.getElementById("cabecalho").innerHTML = html; })
+  .catch(erro => console.error(erro));
 </script>
 <main class="pagina">
 <a class="voltar" href="biblioteca.html">&larr; Voltar ao índice</a>
