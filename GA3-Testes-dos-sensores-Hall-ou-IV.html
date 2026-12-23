@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Testes das entradas dos sensores Hall | EFMN 74</title>
+<title>Testes das entradas dos sensores Hall ou IV | EFMN 74</title>
 <style>
 :root { --azul:#153e66; --claro:#eaf2f9; --texto:#263543; }
 * { box-sizing:border-box; }
@@ -35,8 +35,8 @@ fetch("cabecalho.html")
 </script>
 <main class="pagina">
 <a class="voltar" href="biblioteca.html">&larr; Voltar ao índice</a>
-<h1>Testes das entradas dos sensores Hall</h1>
-<p>Programa de referência para testar individualmente os cinco sensores Hall A3144E da GA3. Esta página apresenta o procedimento previsto e o código de bancada. Os testes e os resultados de S10 a S14 ainda não foram registrados como concluídos.</p>
+<h1>Testes das entradas dos sensores Hall ou IV</h1>
+<p>Programa de referência para testar individualmente os cinco sensores Hall ou IV GA3. Esta página apresenta o procedimento previsto e o código de bancada. Os testes e os resultados de S10 a S14 ainda não foram registrados como concluídos.</p>
 <h2>Identificação dos sensores</h2>
 <table><thead><tr><th>Sensor</th><th>Área</th><th>Entrada durante o teste</th><th>Resultado</th></tr></thead><tbody>
 <tr><td>S10</td><td>GA3</td><td>GPIO32 (temporário)</td><td>Pendente</td></tr>
@@ -63,7 +63,7 @@ fetch("cabecalho.html")
 </tbody></table>
 <p>As mensagens aparecem quando o sinal muda. A atuação depende da orientação, polaridade e distância do ímã. Se não houver alternância, conferir a pinagem, o resistor e a conexão GND.</p>
 <h2>Código-fonte completo</h2>
-<pre><code>// EFMN 74 - GA3 - Teste individual dos sensores Hall S10 a S14
+<pre><code>// EFMN 74 - GA3 - Teste individual dos sensores Hall ou IV
 // Conectar um sensor por vez ao GPIO32, com resistor externo de 4k7.
 // A3144E: saida em LOW quando o campo magnetico atua.
 
