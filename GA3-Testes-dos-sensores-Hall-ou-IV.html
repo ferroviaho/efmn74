@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Testes das entradas dos sensores Hall ou IV | EFMN 74</title>
+<title>Testes das entradas dos sensores Hall | EFMN 74</title>
 <style>
 :root { --azul:#153e66; --claro:#eaf2f9; --texto:#263543; }
 * { box-sizing:border-box; }
@@ -35,8 +35,8 @@ fetch("cabecalho.html")
 </script>
 <main class="pagina">
 <a class="voltar" href="biblioteca.html">&larr; Voltar ao índice</a>
-<h1>Testes das entradas dos sensores Hall ou IV</h1>
-<p>Programa de referência para testar individualmente os cinco sensores Hall ou IV GA3. Esta página apresenta o procedimento previsto e o código de bancada. Os testes e os resultados de S10 a S14 ainda não foram registrados como concluídos.</p>
+<h1>Testes das entradas dos sensores Hall</h1>
+<p>Programa de referência para testar individualmente os cinco sensores Hall A3144E da GA3. Esta página apresenta o procedimento previsto e o código de bancada. Os testes e os resultados de S10 a S14 ainda não foram registrados como concluídos.</p>
 <h2>Identificação dos sensores</h2>
 <table><thead><tr><th>Sensor</th><th>Área</th><th>Entrada durante o teste</th><th>Resultado</th></tr></thead><tbody>
 <tr><td>S10</td><td>GA3</td><td>GPIO32 (temporário)</td><td>Pendente</td></tr>
@@ -63,7 +63,7 @@ fetch("cabecalho.html")
 </tbody></table>
 <p>As mensagens aparecem quando o sinal muda. A atuação depende da orientação, polaridade e distância do ímã. Se não houver alternância, conferir a pinagem, o resistor e a conexão GND.</p>
 <h2>Código-fonte completo</h2>
-<pre><code>// EFMN 74 - GA3 - Teste individual dos sensores Hall ou IV
+<pre><code>// EFMN 74 - GA3 - Teste individual dos sensores Hall S10 a S14
 // Conectar um sensor por vez ao GPIO32, com resistor externo de 4k7.
 // A3144E: saida em LOW quando o campo magnetico atua.
 
@@ -97,6 +97,7 @@ void loop() {
     }
   }
 }</code></pre>
+<p><strong>Nota:</strong> <a href="GA3-Descricao-software-testes-sensores-Hall-ou-IV.pdf">Clique aqui</a> para consultar o documento que explica cada linha de comando do software de testes dos sensores Hall ou IV.</p>
 <h2>Registro dos testes e resultados</h2>
 <p>Preencher após a execução real: data, sensor, tensão medida em VCC, tensão de OUT sem ímã, tensão de OUT com ímã, resposta no Monitor Serial e observações de instalação. Não atribuir aprovação antecipada.</p>
 <table><thead><tr><th>Sensor</th><th>Sem ímã (V)</th><th>Com ímã (V)</th><th>Situação</th></tr></thead><tbody>
