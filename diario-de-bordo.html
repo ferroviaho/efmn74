@@ -203,9 +203,9 @@ loading="lazy">
 <p>GND dos MOSFETs identificado por fio branco malhado de preto. Consultar <a href="#ga3-fontes">GA3 — Alimentação com duas fontes</a>.</p>
 <p>ESP32 alimentada por USB na bancada. Validar a alimentação definitiva pelo VIN antes do contato NO, mantendo o controle ativo com servos desligados. Conferir compatibilidade do uso simultâneo de VIN e USB.</p>
 <h3>Leitura do sentido de circulação</h3>
-<p>Estudar uma forma de identificar automaticamente o sentido de circulação selecionado na GAR Frateschi, utilizando o contato auxiliar da GAR eletrônica ou a polaridade elétrica aplicada à saída de tração.</p>
+<p>Estudadas as alternativas para identificar automaticamente o sentido selecionado na GAR Frateschi, utilizando o contato auxiliar da GAR eletrônica ou um circuito com optoacoplador PC817 para detectar a polaridade da saída de tração.Ver desenho de referência com PC817.</p>
 <p>Concluída a montagem da GAR Frateschi e seu suporte, com controladores independentes para L1 e L2. Consultar <a href="teste-ga3-frateschi.html">Teste da GA3 com o controlador Frateschi</a>.</p>
-<p>Previstos quatro canais OA (dois por linha) para detectar polaridades com isolamento galvânico. Sem tensão, o sentido poderá ficar indisponível. Validar os módulos e o circuito. Ver <a href="frateschi-opt.png">desenho de referência</a> com PC817.</p>
+
 <p>Os OA informarão o sentido comandado à GCP. A transferência L1/L2 exige solução própria, sem interligar indevidamente os controladores.</p>
 
 </article>
