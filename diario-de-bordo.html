@@ -192,10 +192,10 @@ loading="lazy">
 <figcaption style="margin-top:.35em; font-size:.9rem;">GCP — Diagrama multifilar de força e comando. Clique no desenho para ampliá-lo.</figcaption>
 </figure>
 <h3>Seleção dos modos de operação e distribuição de baixa tensão</h3>
-<p>Chave A–0–D: A habilita apenas a GAR Frateschi, 0 desenergiza a tração e D habilita apenas a GAR Digital. A automação permanece ativa. Intertravamento impede a ligação simultânea das GARs. A chave de segurança geral é independente.</p>
+<p>Chave A–0–D: A habilita apenas a GAR Frateschi, 0 desenergiza a tração e D habilita o sistema digital</p>
 <p>Após ensaio da fonte de 24 V e buck, adotada fonte dedicada de 5 Vcc para o barramento geral. O conjunto 24 V/buck poderá ser aproveitado na GES. Consultar <a href="teste-fonte-24v-buck.html">Teste da fonte de 24 V com Buck</a>.</p>
 <p>Instalados os barramentos de L1, L2, +5 V e GND. O barramento de 5 V atende sensores e iluminação. Servos recebem alimentação das fontes locais por meio do relé. Consultar <a href="#ga3-fontes">GA3 — Alimentação com duas fontes</a>.</p>
-<p>Admitido o fechamento dos barramentos em anel, a validar na instalação. Preservar a independência das linhas de tração e das fontes distintas.</p>
+<p>O barramentos sob a mesa foi fechado em anel.</p>
 <h3>Histórico da proteção e alimentação da GA3</h3>
 <p>Instalado o PIP (Protetor de Inversão de Polaridade) na GA3. Proteção contra curto e sobrecorrente será definida separadamente.</p>
 
@@ -322,7 +322,7 @@ loading="lazy">
 
 <p>Sensores Hall: barramento +5 V/GND, sinal individual em X4 e pull-up de 4,7 kΩ a 3,3 V. Não aplicar 5 V diretamente ao GPIO.</p>
 <p>Testar S10 a S14 na via, inicialmente com ímã e Hall. RFID será ensaiado depois na linha de carga.</p>
-<p>Avaliar um ímã por vagão para conferência da composição e da cauda. O bloqueio permanece até confirmação de todas as passagens e da saída completa.</p>
+
 <p>S10 ensaiado em bancada: 3,2 V com ímã afastado e 0,05–0,06 V com ímã mais forte. Detecção pela ESP32 e em movimento ainda pendente.</p>
 <p>Aprovadas as cinco entradas X4 em bancada, na simulação LIVRE/ACIONADO pelo Monitor Serial. Falta teste conjunto e na via.</p>
 <p>Registrar separadamente os ensaios individuais de tensão em X4, leitura pela ESP32 e passagem da composição.</p>
