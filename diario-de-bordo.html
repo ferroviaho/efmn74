@@ -120,21 +120,16 @@ article::after { content: ""; display: block; clear: both; }
 
 
 <div class="intro">
-<p>
-Este Diário de Bordo registra a construção da Ferrovia EFMN 74 e as decisões que impactam o projeto.
-A organização temática permite consultar diretamente um assunto específico,
-reunindo em um mesmo local as decisões, experiências, dificuldades e avanços relacionados. </p>
-<p>Este documento também será utilizado quando for escrito o software que irá operacionalizar esta ferrovia.</p>
+<p>Este Diário de Bordo registra sucintamente a evolução e as decisões da EFMN 74, por assunto, como memória do projeto e fonte de requisitos para o software.</p>
 </div>
 
 <article id="antes">
 <h2>Antes do Diário de Bordo</h2>
-<p>A história da ferrovia teve início antes da criação deste Diário de Bordo.</p>
-<p>Em 2022, foi retomada com maior dedicação a atividade de ferromodelismo, dando início à ferrovia que seria posteriormente ampliada, modificada e aperfeiçoada até chegar à atual Ferrovia EFMN 74.</p>
-<p>Nos primeiros anos foram assentados trilhos e construídos cenários, pontes, túneis, cachoeiras, vegetação e outros elementos, em um processo contínuo de experiências, correções e aprendizado.</p>
-<p>Nesse período ainda não era mantido um registro organizado dos trabalhos realizados.</p>
-<p>O Diário de Bordo propriamente dito teve início em julho de 2026, quando os principais trabalhos, decisões, experiências e avanços do projeto passaram a ser registrados sistematicamente.</p>
-<p>A partir de agosto de 2026, diante do aumento da quantidade de decisões técnicas e operacionais, o Diário passou a ser organizado por temas, facilitando a consulta e servindo também como futura fonte de requisitos para o desenvolvimento do software de controle.</p>
+<p>A história da ferrovia começou antes da criação deste Diário de Bordo.</p>
+<p>Em 2022, o ferromodelismo foi retomado com maior dedicação, dando origem à atual EFMN 74.</p>
+<p>Nos primeiros anos foram construídos trilhos, cenários, pontes, túneis, cachoeiras e vegetação, ainda sem registro organizado.</p>
+<p>O Diário de Bordo teve início em julho de 2026, registrando os avanços e decisões do projeto.</p>
+<p>Em agosto de 2026, passou a ser organizado por temas para facilitar a consulta e o futuro desenvolvimento do software.</p>
 </article>
 
 <div class="indice">
@@ -151,23 +146,22 @@ reunindo em um mesmo local as decisões, experiências, dificuldades e avanços 
 
 <article id="arquitetura">
 <h2>Arquitetura geral e automação</h2>
-<p><strong>Critério de registro:</strong> este item reúne a filosofia e as decisões de arquitetura que orientam toda a automação. A distribuição exata de entradas, saídas, rotinas e parâmetros de cada ESP32 será consolidada posteriormente na documentação técnica e no software específico da EFMN 74.</p>
-<p>A maquete foi dividida em três áreas operacionais para simplificar a operação  de detecção: Área 1 — Serviços, compreendendo Estação, pátio de cargas, manutenção e rotunda. Área 2 — Túnel. Área 3 — Armazéns. O S1 atua como fronteira entre as Áreas 1 e 2 e o S2 como fronteira entre as Áreas 1 e 3.</p>
-<p>A localização de GA1, GA2 e GA3 deverá aproveitar a proximidade física com os desvios e sensores de cada área, reduzindo a quantidade e o comprimento da fiação de sinal e tornando testes, ajustes e manutenção mais simples.</p>
+<p><strong>Critério de registro:</strong> preservar as decisões de arquitetura. Pinos, ligações, parâmetros e rotinas serão detalhados na documentação técnica.</p>
+<p>A1 — Serviços: Estação, pátio de cargas, manutenção e rotunda. A2 — Túnel. A3 — Armazéns. S1 delimita A1 ↔ A2 e S2 delimita A1 ↔ A3.</p>
+<p>GA1, GA2 e GA3 serão instaladas próximas aos componentes de suas áreas, reduzindo os cabos de sinal e facilitando testes e manutenção.</p>
 
-  <p>Revisada a arquitetura de automação para uma estrutura distribuída: a GCP — Gaveta de Controle Principal terá duas ESP32 para as funções centrais de supervisão e comunicação. GA1, GA2 e GA3 possuirão uma ESP32 própria para executar localmente os comandos e as leituras de sua respectiva área. A atribuição de funções e a interligação das duas placas da GCP serão consolidadas no projeto.</p>
-<p>As ESP32 regionais deverão se comunicar com a GCP, evitando a concentração de toda a fiação de sensores e servos no controle principal. Essa distribuição reduz o comprimento dos condutores de sinal, simplifica a manutenção e permite que cada área tenha firmware C++ próprio.</p>
-<p>A GES centralizará os efeitos sonoros ambientais e operacionais, com ESP32 e módulos próprios, integrada à supervisão da GCP. GA1, GA2 e GA3 deixam de executar a reprodução desses efeitos e mantêm sensores, desvios e iluminação de suas áreas. Os avisos locais por buzzer permanecem separados do sistema de efeitos sonoros.</p>
-<p>Estruturados os modos de operação Analógico e DCC, mantendo-se os dois sistemas para permitir a utilização das locomotivas analógicas existentes, a futura incorporação de locomotivas digitais DCC e possibilitar que amigos e visitantes possam operar a EFMN 74 de forma simples pelo modo analógico, sem as restrições e configurações próprias da operação digital. Definidos também os conceitos dos painéis de controle, tablets e sinótico.</p>
-<p>Durante a fase atual, todas as decisões operacionais, de segurança e de automação devem ser registradas. A separação posterior em rotinas de software será feita quando começar o desenvolvimento do programa.</p>
+  <p>Adotada arquitetura distribuída: duas ESP32 na GCP para supervisão e comunicação, e uma em cada gaveta de área para os comandos e leituras locais. Definir a divisão das funções da GCP.</p>
+<p>As ESP32 das áreas comunicarão seus dados à GCP e terão software C++ próprio.</p>
+<p>A GES concentrará os efeitos sonoros com ESP32 e módulos próprios. As gavetas das áreas manterão sensores, desvios e iluminação. Buzzers locais independentes.</p>
+<p>Adotados os modos Analógico e Digital/DCC, preservando o uso das locomotivas existentes e possibilitando operação analógica simples por visitantes. Tablet e TV formarão as interfaces de operação e visualização.</p>
 
 
 </article>
 
 <article id="layout-componentes">
 <h2>Layout dos componentes</h2>
-<p>O desenho mostra como os trilhos, os desvios e os sensores de presença se distribuem pela ferrovia. A Área 1 reúne a Estação e o pátio, a Área 2 corresponde ao Túnel e a Área 3 aos Armazéns Gerais. As gavetas GA1, GA2 e GA3 controlam os componentes das respectivas áreas.</p>
-<p>Para acompanhar um percurso, siga a linha a partir da Estação. As marcações D identificam os desvios que encaminham a composição de uma linha para outra. As marcações S indicam os pontos de detecção de presença. Poderão ser utilizados sensores Hall ou infravermelhos (IV), escolhendo em cada ponto a solução mais conveniente, de instalação mais fácil e com detecção confiável. S1 marca a passagem entre A1 e A2. S2 marca a passagem entre A1 e A3.</p>
+<p>O desenho reúne o traçado, as três áreas de controle, os desvios e os sensores de presença da EFMN 74.</p>
+<p>D identifica desvios e S, sensores de presença. A escolha entre Hall e IV dependerá de instalação e confiabilidade em cada ponto.</p>
 <figure style="margin:1em 0">
 <iframe
 src="layout-e-componentes.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
@@ -187,77 +181,74 @@ loading="lazy">
 <a href="gcp-alimentacao-eletrica-115v.png"><img src="gcp-alimentacao-eletrica-115v.png" alt="Diagrama de blocos da alimentação geral da GCP, com rede medida de 115 V, disjuntor, DPS, nobreak, chave de segurança, K1 e distribuição geral"></a>
 <figcaption>GCP — Diagrama de blocos da alimentação geral. Clique no desenho para ampliá-lo.</figcaption>
 </figure>
-<p><strong>Filosofia adotada:</strong> a alimentação elétrica da EFMN 74 será organizada de forma segura, protegida, setorizada e de fácil manutenção. O diagrama ao lado reúne as definições da alimentação geral registradas até o momento. O detalhamento dos circuitos de força e comando, proteções, terminais, bitolas e cabeamento pertence ao Projeto Elétrico e ao Projeto de Cabeamento.</p>
-<p><strong>Rede elétrica.</strong> Foi medida a tensão da rede residencial de 115 Vca, em substituição aos 127 V anteriormente considerados nos estudos. A tensão medida não altera, por si só, as tensões nominais dos equipamentos. A compatibilidade dos componentes e a proteção de cada circuito serão verificadas antes da montagem definitiva.</p>
-<p><strong>Proteção geral.</strong> A sequência definida é: rede elétrica, disjuntor geral adquirido de 10 A em caixa de sobrepor com tomada, DPS portátil encaixado nessa tomada, nobreak SMS de 600 VA, chave de segurança, contator K1 e distribuição geral às gavetas GCP, GA1, GA2, GA3, GAR e GES. O nobreak SMS de 600 VA foi reprovado no teste de autonomia. Após recarga de 24 horas, a lâmpada LED de 15 W apagou em 22 segundos. Ficou decidido encaminhar o equipamento à assistência técnica antes da instalação definitiva. Consultar <a href="teste-bateria-nobreak-sms.html">Teste de autonomia da bateria do nobreak SMS – 600 VA</a>.</p>
-<p><strong>Segurança e rearme.</strong> A chave de segurança de contato normalmente fechado (NF) ficará eletricamente depois do nobreak. Ao ser acionada, deverá interromper o comando de K1 e desligar a distribuição energizada por ele. O rearme mecânico da chave não deverá religar a maquete. A religação exigirá o acionamento do botão Liga (NA), com a função de selo de K1. Um sinaleiro verde indicará que a maquete está energizada.</p>
-<p>O diagrama de blocos registra a proposta de distribuição. O diagrama multifilar a seguir complementa o estudo dos circuitos de força e comando da GCP. É um pré-projeto, não representa montagem concluída nem substitui a conferência da bobina e dos contatos de K1, o dimensionamento das proteções, a identificação dos bornes e os ensaios de segurança. As pendências constam na <a href="diario-de-bordo-2.html">Parte 2/2</a>.</p>
+<p><strong>Filosofia adotada:</strong> alimentação protegida, setorizada e de fácil manutenção. Circuitos, proteções, terminais e bitolas serão detalhados nos projetos Elétrico e de Cabeamento.</p>
+<p><strong>Rede elétrica:</strong> medida de 115 Vca, em substituição à referência anterior de 127 V. Conferir a compatibilidade dos equipamentos antes da montagem definitiva.</p>
+<p><strong>Proteção geral:</strong> disjuntor de 10 A, DPS, nobreak SMS de 600 VA (SMA), chave de segurança, K1 e distribuição às gavetas. DPS aprovado. SMA reprovado: 22 s com LED de 15 W após 24 h de recarga. Encaminhar à assistência técnica. Consultar <a href="teste-bateria-nobreak-sms.html">Teste de autonomia da bateria do nobreak SMS – 600 VA</a>.</p>
+<p><strong>Segurança e rearme:</strong> chave NF após o nobreak, desligamento por K1, novo acionamento pelo botão LIGA (NA) com selo e LED verde. Sem religamento automático após rearme.</p>
+<p>Os diagramas de blocos e multifilar são pré-projetos a validar. As pendências estão na <a href="diario-de-bordo-2.html">Parte 2/2</a>.</p>
 <div style="clear:both;"></div>
 <figure style="width:100%; margin:1.25em 0; clear:both;">
 <a href="gcp-multifilar-115v-microsd.png"><img src="gcp-multifilar-115v-microsd.png" alt="Diagrama multifilar de força e comando da GCP, alimentação de 115 Vca, proteção, contator K1, distribuição geral e módulo microSD" style="display:block; width:100%; height:auto;"></a>
 <figcaption style="margin-top:.35em; font-size:.9rem;">GCP — Diagrama multifilar de força e comando. Clique no desenho para ampliá-lo.</figcaption>
 </figure>
 <h3>Seleção dos modos de operação e distribuição de baixa tensão</h3>
-<p>Definida a função da chave A/D da GCP, com proposta de três posições A–0–D. Na posição A, somente a GAR Frateschi será habilitada para fornecer tração analógica. Na posição D, somente a GAR Digital será habilitada para operação DCC. Na posição 0, a tração ficará desenergizada, mantendo-se a automação alimentada. As duas fontes de tração não poderão ser interligadas simultaneamente. A chave de segurança geral é independente dessa seleção.</p>
-<p>As gavetas de controle e a fonte do barramento geral serão alimentadas pela distribuição de corrente alternada. As fontes locais fornecerão as tensões contínuas da eletrônica de cada gaveta. Após os ensaios da fonte de 24 V e do conversor buck, ficou decidido utilizar uma fonte dedicada de 5 V CC para o barramento geral. O conjunto de 24 V e buck poderá ser aproveitado na GES. Consultar <a href="teste-fonte-24v-buck.html">Teste da fonte de 24 V com buck</a>.</p>
-<p>Os barramentos de L1, L2, +5 V e GND foram instalados e organizados. O barramento geral de 5 V sob a mesa destina-se aos sensores e à iluminação compatível. Os servos não serão alimentados diretamente por esse barramento. Receberão alimentação das fontes das respectivas gavetas, comandada pelo contato NO do relé de cada uma delas. A distribuição da GA3 com duas fontes está descrita em <a href="#ga3-fontes">GA3 — Alimentação com duas fontes</a>.</p>
-<p>Permanece em estudo a distribuição em anel dos barramentos de 5 V/GND e dos condutores de L1 e L2, visando reduzir quedas de tensão. As duas linhas de tração devem permanecer eletricamente independentes.</p>
+<p>Chave A–0–D: A habilita apenas a GAR Frateschi, 0 desenergiza a tração e D habilita apenas a GAR Digital. A automação permanece ativa. Intertravamento impede a ligação simultânea das GARs. A chave de segurança geral é independente.</p>
+<p>Após ensaio da fonte de 24 V e buck, adotada fonte dedicada de 5 Vcc para o barramento geral. O conjunto 24 V/buck poderá ser aproveitado na GES. Consultar <a href="teste-fonte-24v-buck.html">Teste da fonte de 24 V com Buck</a>.</p>
+<p>Instalados os barramentos de L1, L2, +5 V e GND. O barramento de 5 V atende sensores e iluminação. Servos recebem alimentação das fontes locais por meio do relé. Consultar <a href="#ga3-fontes">GA3 — Alimentação com duas fontes</a>.</p>
+<p>Admitido o fechamento dos barramentos em anel, a validar na instalação. Preservar a independência das linhas de tração e das fontes distintas.</p>
 <h3>Histórico da proteção e alimentação da GA3</h3>
-<p>Adotada a sigla PIP para identificar o Protetor de Inversão de Polaridade. O módulo foi instalado na GA3. Sua função é a proteção contra inversão de polaridade. A proteção contra curto e sobrecorrente deverá ser tratada separadamente no projeto elétrico.</p>
+<p>Instalado o PIP (Protetor de Inversão de Polaridade) na GA3. Proteção contra curto e sobrecorrente será definida separadamente.</p>
 
-<p>Foi registrada a instalação de uma barra de cobre na GA3, identificada como GND, para reunir as conexões de negativo comum. Ficou adotado o padrão de fios pretos para GND e vermelhos para +5 V. Os jumpers de sinal não seguem obrigatoriamente essas cores, mas os jumpers de GND também serão pretos.</p>
-<p>Os fios de GND dos MOSFETs foram identificados como brancos malhados de preto. A distribuição de 5 V da gaveta está descrita em <a href="#ga3-fontes">GA3 — Alimentação com duas fontes</a>.</p>
-<p>Na bancada, a ESP32 permanece alimentada por USB, sem jumper no VIN. A alimentação definitiva pelo VIN ficou pendente para a instalação da gaveta e deverá partir de um ponto de 5 V antes do contato NO, mantendo a ESP32 ligada quando os servos forem desligados. A utilização simultânea de USB e VIN deverá ser conferida para a placa específica antes da ligação definitiva.</p>
+<p>Instalada barra de cobre GND na GA3. Padrão dos condutores: vermelho para +5 V e preto para GND, incluindo os jumpers de GND.</p>
+<p>GND dos MOSFETs identificado por fio branco malhado de preto. Consultar <a href="#ga3-fontes">GA3 — Alimentação com duas fontes</a>.</p>
+<p>ESP32 alimentada por USB na bancada. Validar a alimentação definitiva pelo VIN antes do contato NO, mantendo o controle ativo com servos desligados. Conferir compatibilidade do uso simultâneo de VIN e USB.</p>
 <h3>GAR Frateschi e leitura do sentido de circulação</h3>
-<p>Foram estudadas alternativas de leitura do comando de sentido por contato auxiliar da GAR eletrônica e por detecção da polaridade na saída do controlador Frateschi. A associação entre polaridade e sentido geográfico L→O ou O→L dependerá da orientação inicial da composição e da rota indicada no tablet. Uma inversão durante a manobra não altera automaticamente a rota selecionada. A leitura do comando, por si só, não confirma movimento.</p>
-<p>Concluída a montagem da GAR Frateschi e de seu suporte, com um controlador independente para L1 e outro para L2. Essa gaveta será utilizada nos primeiros testes reais da GA3. O registro dos ensaios encontra-se em <a href="GA3-Teste-com-o-controlador-Frateschi.html">Teste da GA3 com o controlador Frateschi</a>.</p>
-<p>Ficou definida a utilização de optoacopladores (OA) para informar à ESP32 da GCP a polaridade das duas linhas, mantendo isolamento galvânico entre a tração e o controle. Estão previstos quatro canais de detecção, dois por linha, um para cada polaridade. O estudo anterior com quatro PC817 individuais pode ser consultado no <a href="frateschi-opt.png">desenho de referência</a>. O circuito definitivo e a seleção dos módulos OA dependerão da confirmação das características das saídas e dos testes em bancada. Com tensão de tração nula, a leitura de polaridade poderá ficar indisponível.</p>
-<p>Os sinais dos OA serão analisados pela GCP para auxiliar a indicação do sentido comandado no painel. A transferência de locomotivas entre L1 e L2 dependerá de solução elétrica compatível com a independência das duas linhas. Os OA apenas informam a polaridade e não realizam essa comutação.</p>
+<p>Estudada leitura do sentido comandado por contato auxiliar da GAR eletrônica ou polaridade do Frateschi. A indicação não confirma movimento e a inversão em manobra não altera automaticamente a rota.</p>
+<p>Concluída a montagem da GAR Frateschi e seu suporte, com controladores independentes para L1 e L2. Consultar <a href="teste-ga3-frateschi.html">Teste da GA3 com o controlador Frateschi</a>.</p>
+<p>Previstos quatro canais OA (dois por linha) para detectar polaridades com isolamento galvânico. Sem tensão, o sentido poderá ficar indisponível. Validar os módulos e o circuito. Ver <a href="frateschi-opt.png">desenho de referência</a> com PC817.</p>
+<p>Os OA informarão o sentido comandado à GCP. A transferência L1/L2 exige solução própria, sem interligar indevidamente os controladores.</p>
 
 </article>
 
 <article id="gavetas">
 <h2>Gavetas de controle e eletrônica</h2>
-<p><strong>Filosofia adotada:</strong> as funções da ferrovia serão distribuídas em gavetas especializadas para facilitar organização, manutenção, testes e futuras alterações. Dimensões, tensões, fusíveis, conectores, módulos e disposição física registrados a seguir são características específicas da EFMN 74 e deverão ser consolidados nos projetos elétrico, eletrônico e mecânico correspondentes.</p>
-<p>As gavetas foram definidas e distribuídas de acordo com as áreas da maquete e são:</p>
+<p><strong>Filosofia adotada:</strong> distribuir as funções em gavetas especializadas, facilitando manutenção e testes. Dimensões, conexões e circuitos serão detalhados nos projetos técnicos.</p>
+<p>Gavetas definidas:</p>
 <ul>
-<li>GCP — Gaveta de Controle Principal: alimentação, proteção, distribuição de energia, seleção dos modos A–0–D, duas ESP32, comunicação com as gavetas das áreas e funções centrais de controle, incluindo a integração das interfaces de tablet, TV e sinótico. Inclui o módulo microSD destinado à Caixa-preta da EFMN 74.</li>
-<li>GA1 — Gaveta Área 1: atende a Área 1 — Serviços, incluindo Estação, pátio de cargas, manutenção e rotunda. Concentra a ESP32 da área, os sinais dos sensores, o acionamento dos desvios e as funções de iluminação correspondentes à Área 1.</li>
-<li>GA2 — Gaveta Área 2: atende a Área 2 — Túnel. Concentra a ESP32 da área, os sinais dos sensores, o acionamento dos desvios e as funções de iluminação correspondentes à Área 2.</li>
-<li>GA3 — Gaveta Área 3: atende a Área 3 — Armazéns. Concentra a ESP32 da área, os sinais dos sensores, o acionamento dos desvios e as funções de iluminação correspondentes à Área 3.</li>
-<li>GAR — Gaveta Analógica e Rotunda: conjunto de soluções de tração e funções relacionadas à Rotunda. Prevê-se que a GAR Frateschi para o modo analógico e a GAR Digital para o modo DCC, com seleção exclusiva pela GCP.</li>
-<li>GES (Gaveta de Efeitos Sonoros): gerenciamento dos efeitos sonoros de toda a ferrovia, com ESP32 própria e módulos de som. Será confeccionada por último. Sua posição física será definida futuramente, e suas dimensões ainda não foram definidas.</li>
+<li>GCP — Controle Principal: alimentação, segurança, modos A–0–D, duas ESP32, comunicação, tablet, TV e Caixa-preta.</li>
+<li>GA1 — Área 1: serviços, Estação, pátio, manutenção e rotunda. Sensores, desvios e iluminação.</li>
+<li>GA2 — Área 2: Túnel. Sensores, desvios e iluminação.</li>
+<li>GA3 — Área 3: Armazéns. Sensores, desvios e iluminação.</li>
+<li>GAR — Analógica e Rotunda: tração Frateschi e Digital/DCC selecionadas exclusivamente pela GCP, além das funções da rotunda.</li>
+<li>GES — Efeitos Sonoros: ESP32 e módulos de som. Será confeccionada por último. Definir posição e dimensões.</li>
 </ul>
 
-<p>Após a revisão do layout da GA3 a ESP32 passou a ser montada fora da protoboard. Esta ESP32 foi novamente reposicionada, passando à protoboard inferior.</p>
-<p>Nesta revisão foi definido um único módulo relé para ligar e desligar em conjunto a alimentação de +5 V dos cinco servos da GA3. Os módulos Mosfet ficam destinados à iluminação e a outras cargas.</p>
-<p>A antiga GIS/GCI — Gaveta de Iluminação e Som foi cancelada. A iluminação permanece distribuída entre GA1, GA2 e GA3 conforme a área correspondente. Com a criação da GES as funções de reprodução e gerenciamento dos efeitos sonoros foram retiradas das demais gavetas e concentradas na GES. O buzzer de avisos locais da GA3 permanece independente desse sistema.</p>
+<p>Reorganizado o layout da GA3. A ESP32 foi reposicionada na protoboard inferior.</p>
+<p>Adotado um relé para comandar em conjunto a alimentação dos cinco servos. MOSFETs destinados à iluminação e a outras cargas.</p>
+<p>Cancelada a GIS/GCI. Iluminação distribuída pelas gavetas de área e efeitos sonoros concentrados na GES. Buzzer local independente.</p>
 
-<p>A montagem da GAR Frateschi e de seu suporte foi concluída. A gaveta possui um controlador para L1 e outro para L2, eletricamente independentes, e será utilizada nos primeiros ensaios reais da GA3.</p>
 
-<p>O layout da GA3 foi reorganizado para facilitar as conexões, a conferência e a manutenção.
-</p>
-<p>Os detalhes da montagem e da conferência da GA3 são tratados nos documentos técnicos específicos da gaveta. As decisões e os resultados de testes permanecem registrados neste Diário, com referências aos procedimentos disponíveis na Biblioteca.</p>
+<p>A montagem, o cabeamento e os testes detalhados da GA3 serão mantidos no Guia de instalação e na documentação técnica.</p>
 
-<p>Revisada a identificação dos conectores Sindal da GA3. O antigo borne X2 dos servos foi posteriormente reaproveitado para iluminação. Os cinco sinais de controle permanecem individuais. Atualizada a numeração dos servos: D5 → GPIO13, laranja. D6 → GPIO18, azul. D8 → GPIO19, amarelo. D9 → GPIO21, branco. D10 → GPIO22, marrom. As identificações dos demais conectores deverão ser conferidas na relação específica antes de sua transcrição para este Diário.</p>
+<p>Mapa de comandos dos servos registrado na GA3: D5/GPIO13, D6/GPIO18, D8/GPIO19, D9/GPIO21 e D10/GPIO22. Conferir a instalação definitiva no mapa de ligações.</p>
 
-<p>Após as conferências preliminares os testes da GA3 avançaram para continuidade, medições de tensão e acionamento do relé. Foram aprovados, nas condições de bancada, os comandos individuais dos cinco servos sem carga mecânica, pares aleatórios, dez ciclos automáticos, interrupção manual, buzzer e a sequência de falha simulada com bloqueio e liberação manual. Os ensaios utilizaram fonte de 5 V e 2 A para os servos e USB para a ESP32. Permanecem pendentes a instalação mecânica, os ajustes individuais e a validação operacional.</p>
-<p>O buzzer da GA3 foi testado com VCC em 3V3, sinal no GPIO25 e GND em V0− do PIP. Após correção do ponto de GND, foram medidos 3,24 V e confirmados três bipes, silêncio ao término e acionamento por nível baixo. Sua função de avisos locais permanece independente dos efeitos sonoros ambientais previstos para a GES.</p>
-<p>As conexões revisadas da GA3 incluem IN1 do relé no GPIO23, DC− no GND comum, DC+ ligado à alimentação positiva do módulo. O mapa detalhado deve acompanhar a montagem atual e os testes antes da energização. Os jumpers entre os resistores foram substituídos por jumpers curtos roxos, e o jumper de 3V3 até H35 passou de branco para vermelho.</p>
-<p>Dispensado o antigo X2 destinado ao GND dos servos. O antigo X5 passou a se chamar X2, destinado às saídas de alimentação dos LEDs pelos MOSFETs. A identificação atual é: X0 — Entrada de 5 V CC e GND. X1 — Positivo dos servos após o relé. X2 — Saídas para os LEDs. X3 — Saídas dos sinais de controle dos servos. X4 — Entradas dos sinais dos sensores Hall. As referências anteriores a X2 como GND dos servos representam a montagem antiga.</p>
-<p>Confirmadas as ligações GPIO23 → IN1 do relé, com fio amarelo, e NO do relé → X1, com fio vermelho. Para o Mosfet 1, GPIO26 → PWM utiliza fio amarelo, GND → barra GND comum utiliza fio branco malhado de preto e VIN+ está ligado a X0+, sem cor registrada. O destino físico e a cor do fio VIN− ainda precisam ser registrados, mantendo sua ligação ao negativo da fonte.</p>
-<p>Concluídos e aprovados em bancada os testes de acionamento dos quatro módulos Mosfet da GA3. Foram verificadas as alternâncias de tensão de saída, com leituras próximas de 0 V (desligado) e 4,9 V (ligado), após correção da referência GND comum. A aprovação corresponde ao funcionamento elétrico ensaiado. Ainda será necessária a validação das cargas de iluminação na instalação definitiva. O procedimento e os programas de teste estão relacionados na <a href="biblioteca.html">Biblioteca</a>, incluindo <a href="GA3-Testes-dos-4-modulos-Mosfets.html">GA3 — Testes dos 4 módulos Mosfets</a>.</p>
+<p>Aprovados em bancada cinco servos sem carga, pares aleatórios, dez ciclos, interrupção manual, buzzer e falha simulada com bloqueio e reconhecimento. Instalação mecânica e validação na via pendentes.</p>
+<p>Buzzer da GA3 aprovado: 3,24 V, três bipes, acionamento por nível baixo e silêncio ao término. Comando no GPIO25.</p>
+<p>Revisadas as conexões do relé (IN1/GPIO23) e os jumpers da GA3. Conferir o mapa atualizado antes da energização.</p>
+<p>Identificação atual dos conectores: X0 — 5 V/GND. X1 — +5 V dos servos pelo relé. X2 — LEDs. X3 — sinais dos servos. X4 — sinais Hall/IV. O antigo X2 de GND dos servos foi desativado.</p>
+<p>Confirmados GPIO23 → IN1, NO → X1 e MOSFET 1 PWM → GPIO26. Registrar o destino físico e a cor de VIN− no mapa de ligações.</p>
+<p>Aprovados os quatro MOSFETs em bancada (0 V desligado e aproximadamente 4,9 V ligado). Falta validar as cargas reais. Consultar <a href="biblioteca.html">Biblioteca</a> / <a href="GA3-Testes-dos-4-modulos-Mosfets.html">GA3 — Testes dos 4 módulos Mosfets</a>.</p>
 <h3 id="ga3-fontes">GA3 — Alimentação com duas fontes</h3>
-<p>Conforme a definição, a Fonte 1 de 5 V CC alimenta os sensores e os LEDs pelo barramento sob a mesa. A Fonte 2 de 5 V CC, própria da GA3, alimenta a eletrônica da GA3 e os cinco servos por X0. Os negativos se encontram na barra GND comum. Os positivos das fontes permanecem separados.</p>
-<p>Provisoriamente, até a conclusão da GCP, uma fonte de 5 V e 10 A da GA3 alimentará o barramento geral de +5 V e GND sob a mesa. A alimentação dos servos continuará subordinada ao relé da respectiva gaveta.</p>
+<p>Duas fontes de 5 Vcc: uma para sensores e LEDs pelo barramento geral e outra para a eletrônica e os servos da GA3 por X0. Positivos separados e GND comum.</p>
+<p>Provisoriamente, a fonte de 5 V/10 A da GA3 alimenta o barramento geral até a conclusão da GCP. Os servos permanecem subordinados ao relé.</p>
 <figure class="figura-ga3"><img src="GA3-duas-fontes.png" alt="Distribuição dos dois circuitos de 5 V da GA3"></figure>
-<p>Da Fonte 2, o positivo entra por X0, passa pelo fusível e chega a V1+ do PIP. A saída V0+ segue ao COM do relé. Quando o contato NO fecha, X1 recebe os 5 V para os servos. O negativo da Fonte 2 chega também a X0−, e V0− integra o GND comum à ESP32.</p>
-<p>Antes da energização definitiva, ficam pendentes a confirmação da isolação das saídas em relação à rede, a conferência da capacidade da Fonte 2 para a eletrônica e a partida de dois servos juntos e a verificação, nos MOSFETs, da separação entre os positivos das cargas e da gaveta.</p>
-<p>Os desvios D5, D6, D8, D9 e D10 compartilham a alimentação. Cada servo conserva seu próprio fio de sinal em X3.</p>
+<p>O circuito de alimentação dos servos está indicado no desenho, com X0, fusível, PIP, relé e X1.</p>
+<p>Validar isolação em relação à rede, capacidade da fonte sob carga de dois servos e separação dos positivos dos MOSFETs.</p>
+<p>Os cinco servos compartilham alimentação e mantêm sinal individual em X3.</p>
 <div class="fotos-ga3">
 <figure class="figura-ga3">
 <img src="ga3-servos-x1.png" alt="Ligação dos cinco fios vermelhos ao borne X1" loading="lazy">
-<figcaption>Sob a mesa, unir os cinco fios vermelhos dos servos e levar um único fio vermelho de 1,5 mm² ao borne X1. Do outro, o borne recebe o positivo do contato NO do relé.</figcaption>
+<figcaption>Sob a mesa, unir os cinco fios vermelhos (+5 V). Da junção, levar um único fio vermelho de 1,5 mm² ao borne X1. O outro lado de X1 recebe o positivo do contato NO do relé.</figcaption>
 </figure>
 <figure class="figura-ga3">
 <img src="ga3-servos-gnd.png" alt="Ligação dos cinco retornos à barra GND sob a mesa" loading="lazy">
@@ -269,12 +260,12 @@ loading="lazy">
 <img src="esp32-entre-protoboards.jpg" alt="ESP32 de 30 pinos entre duas protoboards" loading="lazy">
 </figure>
 <ol style="list-style-position:inside;padding-left:0;">
-<li>Usar duas protoboards de 830 pontos, afastadas o suficiente para instalar a ESP32 entre elas e manter os pinos dos dois lados acessíveis aos jumpers.</li>
-<li>Fixar as protoboards na vertical, próximas à borda inferior da placa de MDF. Orientar o conector USB da ESP32 para essa borda e deixar espaço para conectar o cabo ao notebook durante as atualizações do software.</li>
+<li>Utilizar duas protoboards de 830 pontos, com ESP32 entre elas e acesso aos pinos.</li>
+<li>Fixar as protoboards na vertical, com acesso ao USB da ESP32 pela borda inferior do MDF.</li>
 </ol>
-<p> Durante a montagem, prender cada Sindal de baixa tensão ao MDF com uma gota de Tekbond 125 para facilitar o reposicionamento. Parafusar a base do Sindal somente quando a gaveta estiver concluída e for instalada para operação.</p>
-<p>Na imagem ao lado, as setas verdes indicam os furos livres para jumpers nos dois lados da ESP32. O conector USB fica voltado para a borda inferior do MDF.</p>
-<p>Essas recomendações se aplicam às próximas gavetas. A GA3 mantém a disposição atual.</p>
+<p>Fixar provisoriamente os Sindais de baixa tensão com Tekbond 125. Parafusar após concluir a gaveta.</p>
+<p>As setas do desenho identificam os furos disponíveis para os jumpers.</p>
+<p>Aplicar esta solução às próximas gavetas. Manter a disposição atual da GA3.</p>
 <div style="clear:both;"></div>
 
 </article>
@@ -282,75 +273,69 @@ loading="lazy">
 
 <article id="esp32">
 <h2>ESP32, Arduino e programação</h2>
-<p><strong>Filosofia adotada:</strong> a lógica de controle será desenvolvida de forma modular, com responsabilidades claramente distribuídas entre as ESP32 e firmware próprio para cada placa. Informações de bancada, portas de comunicação, testes e procedimentos de gravação permanecem no Diário como histórico de desenvolvimento. A estrutura definitiva do programa será descrita na documentação de software.</p>
-<p>Adotada a plataforma Arduino como ambiente de desenvolvimento para a programação das ESP32 utilizadas na automação da ferrovia.</p>
-<p>A programação será desenvolvida em C++, linguagem utilizada no ambiente Arduino para a criação das rotinas de controle, leitura dos sensores, acionamento dos desvios, controle das locomotivas, áudio e demais funções do sistema.</p>
-<p>O estudo da linguagem C, pelo ferromodelista, contribui para a compreensão dos conceitos fundamentais de programação, como variáveis, condições, comandos, funções e estruturas de controle, facilitando posteriormente o entendimento da programação em C++ aplicada à plataforma Arduino. Neste site está disponível um curso de C++ elaborado especialmente para o ferromodelistas.  </p>
+<p><strong>Filosofia adotada:</strong> software modular, responsabilidades distribuídas e firmware próprio para cada ESP32.</p>
+<p>Adotados Arduino IDE e C++ como plataforma de desenvolvimento.</p>
+<p>Disponibilizado curso de C++ voltado ao ferromodelismo.</p>
 <p>Desenvolvido o conceito do testador TTD-01 para motores e sensores.</p>
-<p>Realizados testes da ESP32 em protoboard, com reconhecimento pelo computador e verificação da saída digital pelo GPIO 25.</p>
-<p>O computador reconheceu a ESP32 como “USB-Enhanced-SERIAL CH9102 (COM3)”.</p>
-<p>Definidas as ligações do servo SG90 de três fios, distinguindo alimentação, GND e sinal de comando proveniente da ESP32. O acionamento do servo não utiliza módulo DRV8871.</p>
-<p>Definido o procedimento de atualização do firmware: salvar as alterações, compilar na IDE Arduino, fazer o upload na ESP32 correspondente, confirmar a gravação sem erros e executar teste funcional.</p>
-<p>Cada ESP32 terá seu próprio firmware e será gravada individualmente. Alterações que afetem apenas uma placa não exigem regravação das demais.</p>
-<p>Na arquitetura distribuída, a GCP terá duas ESP32 com firmware próprio para as funções centrais. A distribuição das responsabilidades entre as duas placas e sua interligação ainda serão definidas. GA1, GA2, GA3 e GES terão programas C++ próprios. A ESP32 da GES executará o gerenciamento e a reprodução dos efeitos sonoros, recebendo comandos coordenados pela GCP. As ESP32 das áreas permanecem responsáveis pelos sensores, desvios e iluminação local. A GCP coordenará as informações globais e as interfaces de operação.</p>
-<p>Planejada, para etapa futura, a automação do processo de compilação, upload, abertura opcional do monitor serial e teste inicial por meio de ferramenta como Arduino CLI ou PlatformIO.</p>
+<p>ESP32 reconhecida pelo computador (USB-Enhanced-SERIAL CH9102/COM3) e GPIO25 testado.</p>
+<p>Servo SG90: três fios para alimentação, GND e comando direto pela ESP32, sem DRV8871.</p>
+<p>Atualizações: salvar, compilar, gravar a placa correspondente e realizar teste funcional.</p>
+<p>Cada ESP32 terá firmware próprio e será gravada individualmente. Alterações locais não exigem regravar as demais.</p>
+<p>Estudar futuramente a automação de compilação, gravação, monitor serial e testes com Arduino CLI ou PlatformIO.</p>
 
-<p>Prosseguiram os testes de bancada da ESP32 e dos componentes associados, incluindo a identificação das ligações do servo SG90 e do seu conector padrão de três vias.</p>
 
-<p>Realizado teste individual dos 19 motores dos desvios com rotina carregada pela Arduino IDE, sendo todos aprovados no teste de acionamento.</p>
-<p>Cada desvio deverá ser calibrado individualmente após a instalação, porque o curso necessário depende da geometria da haste de acionamento, da distância entre servo e desvio e da posição/orientação do braço acoplado ao eixo. Ficou definido que o valor de 97° foi lembrado como possível correção do registro de 67°. Esses valores não constituem um par de posições confirmado. O código original do ensaio não está disponível. Os testes de bancada já aprovados permanecem válidos nas condições ensaiadas e não precisam ser repetidos apenas para completar o registro.</p>
+<p>Aprovados os 19 servos dos desvios no teste individual em bancada.</p>
+<p>Calibrar cada desvio após instalação. Os valores lembrados de 67° e 97° não são posições confirmadas. O código original não está disponível. Os testes já aprovados permanecem válidos nas condições ensaiadas.</p>
 
 
 
-<p>Os códigos-fonte utilizados nos ensaios da GA3 estão organizados na <a href="biblioteca.html">Biblioteca / Programas da ESP32</a>, em páginas próprias.</p>
+<p>Programas publicados na <a href="biblioteca.html">Biblioteca / Programas da ESP32</a>: <a href="GA3-Testes-dos-servos-SG90.html">GA3 — Testes dos servos SG90</a>, <a href="GA3-Testes-dos-sensores-Hall.html">GA3 — Testes dos sensores Hall S10–S14</a> e <a href="GA3-Testes-dos-4-modulos-Mosfets.html">GA3 — Testes dos 4 módulos Mosfets</a>. Publicação do código não equivale à aprovação dos sensores na via.</p>
 <h3>Organização do software e revisão das rotinas</h3>
-<p>Ficou definido que o software será organizado, sempre que possível, em pequenas funções ou subrotinas. Cada rotina terá uma tarefa definida, com registro dos dados que recebe e do resultado que fornece. O padrão se aplica à leitura dos sensores Hall, infravermelhos e RFID, aos desvios, às rotas, à iluminação, aos alarmes e às mensagens no tablet.</p>
-<p>Se as entradas, as saídas e o comportamento esperado forem preservados, a alteração poderá ficar restrita à rotina afetada. Por exemplo, ao ajustar a filtragem de pulsos repetidos do Hall, será revista a rotina de leitura e testada também a contagem de passagens que depende dela.</p>
-<p>Quando mudar o valor, o formato ou o significado de uma saída, serão identificadas todas as rotinas que a utilizam. As que precisarem de ajuste serão revistas em conjunto. O aviso de revisão informará qual saída mudou, as rotinas dependentes, as alterações realizadas, os resultados dos testes e as verificações pendentes.</p>
-<p>Cada código-fonte será acompanhado de um documento explicativo em PDF, itemizado em ordem lógica, com indicação das linhas ou blocos reais de código e descrição concisa das respectivas funções. Em caso de falha, o software identificará qual falha ocorreu, onde ocorreu e o que fazer para saná-la, incluindo os procedimentos de TESTE e REARME antes da liberação da operação.</p>
-<p>O autodiagnóstico previsto verificará as ESP32, a comunicação Wi-Fi, os sensores Hall e IV, os servos SG90, as alimentações e as condições de curto-circuito e sobrecorrente na tração.</p>
-<p>Para ligar a TV do painel, está em estudo o uso de emissor infravermelho de 940 nm comandado pela ESP32 da GCP, tanto na inicialização quanto pelo tablet, sem depender da internet.</p>
+<p>Organizar o software em funções com tarefas, entradas e saídas definidas.</p>
+<p>Se os dados de entrada e saída forem preservados, revisar apenas a rotina afetada e testar suas dependências.</p>
+<p>Se uma saída mudar, identificar e ajustar as rotinas dependentes. Registrar alterações, testes e pendências.</p>
+<p>Cada código terá PDF itemizado, explicando linhas ou blocos reais. Em caso de falha, indicar qual, onde, o que fazer e procedimentos de TESTE/REARME antes da liberação segura.</p>
+<p>Autodiagnóstico previsto: ESP32, Wi-Fi, Hall/IV, servos SG90, alimentações, curto e sobrecorrente, conforme dispositivos instalados.</p>
+<p>Em estudo emissor IV de 940 nm pela ESP32 da GCP para ligar a TV na inicialização ou pelo tablet, sem internet.</p>
 <h3>Caixa-preta da EFMN 74</h3>
-<p>Foi definida a instalação de um módulo leitor e gravador de cartões microSD na GCP, ligado à ESP32 principal. O módulo já foi recebido e sua instalação e seus testes ainda serão realizados.</p>
-<p>Os eventos e os resultados dos testes operacionais serão gravados automaticamente em arquivos CSV. Esses registros permitirão a análise posterior e a elaboração de relatórios em Word (DOC ou DOCX) ou PDF. O sistema de registro recebeu a denominação oficial de Caixa-preta da EFMN 74.</p>
+<p>Recebido o módulo microSD para a ESP32 principal da GCP. Instalação e testes pendentes.</p>
+<p>A Caixa-preta da EFMN 74 gravará automaticamente eventos e testes em CSV. Análises e relatórios em Word (DOC/DOCX) ou PDF.</p>
 <p>Consultar <a href="registro-e-analise-dos-testes-operacionais.html">Registro e análise dos testes operacionais</a>.</p>
 
 </article>
 <article id="sensores">
 <h2>Sensores de presença</h2>
-<p><strong>Filosofia adotada:</strong> este item preserva o histórico das decisões, aquisições, instalação, cabeamento e testes dos sensores de presença. O detalhamento técnico e operacional está reunido no <a href="estudo-preliminar-sensores.html">Estudo preliminar dos sensores</a>. O item “Sequências operacionais por sensores e desvios” mantém um resumo das decisões e da evolução desse estudo.</p>
-<p>Definido o padrão de identificação dos sensores como Sx, indicando o número do sensor.</p>
-  <p>Adotados sensores Hall A3144 para detecção, com vermelho para alimentação, preto para GND e verde para o sinal individual enviado à ESP32.</p>
-<p>Reavaliado o posicionamento dos sensores no layout para reduzir pontos desnecessários sem comprometer segurança e automação.</p>
+<p><strong>Filosofia adotada:</strong> registrar as decisões, instalações e resultados dos sensores. Consultar o <a href="estudo-preliminar-sensores.html">Estudo preliminar dos sensores</a> e as sequências operacionais no dB2.</p>
+<p>Adotado o padrão Sx para identificar os sensores de presença.</p>
+  <p>Adotados inicialmente sensores Hall A3144, com vermelho para alimentação, preto para GND e verde para sinal.</p>
+<p>Revisado o posicionamento dos sensores e a numeração para reduzir pontos desnecessários sem comprometer a segurança.</p>
 
-<p>Após revisão da numeração, foi reorganizada a sequência prevista para instalação.</p>
-<p>Dos 40 sensores Hall disponíveis, 19 foram destinados à instalação inicial e os demais permanecerão como reserva técnica e para futuras melhorias da detecção.</p>
-<p>Foram adquiridos 100 m de fio verde de 0,50 mm² para os sinais individuais dos sensores até a respectiva gaveta de controle.</p>
-<p>Também marcadas diretamente na maquete, com etiquetas, todas as posições previstas para instalação dos sensores, preparando o início da montagem física.</p>
-<p>Foram lançados os fios verdes de controle de todos os sensores.</p>
-<p>A definição definitiva de cores, bitolas e transições dos condutores dos sensores deverá constar do projeto de cabeamento, evitando tratar alternativas de montagem ainda em avaliação como requisito do software.</p>
-<p>Estudada a instalação física do sensor Hall entre os dormentes, preferencialmente deitado e próximo da parte inferior da locomotiva, para garantir detecção segura da passagem.</p>
-<p>Para detalhes sobre a instalação física e a interligação de sensores Hall às gavetas de controle, consultar <a href="instalacao-hall.html">Como instalar e interligar um sensor Hall</a>, em Técnicas de Construção. Os programas de teste específicos da GA3 são relacionados em <a href="biblioteca.html">Biblioteca / Programas da ESP32</a>.</p>
-<p>Os cinco sinais de X4, correspondentes a S10–S14, foram aprovados no teste de continuidade até os respectivos resistores e até os pinos da ESP32. O mapa registrado é S10 → GPIO36, verde. S11 → GPIO39, laranja. S12 → GPIO34, cinza em X4, com jumper roxo até a ESP32. S13 → GPIO35, vermelho. S14 → GPIO32, azul. Essa verificação confirma a continuidade da fiação, mas não substitui o teste funcional dos sensores instalados na maquete.</p>
+<p>Disponíveis 40 sensores Hall. Destinados 19 à instalação inicial e os demais à reserva.</p>
+<p>Adquiridos 100 m de fio verde de 0,50 mm² para os sinais individuais.</p>
+<p>Marcadas todas as posições dos sensores na maquete.</p>
+<p>Concluído o lançamento dos fios verdes de controle.</p>
+<p>Consolidar cores, bitolas e transições no Projeto de Cabeamento.</p>
+<p>Preferência pelo Hall deitado entre os dormentes, próximo à parte inferior da locomotiva.</p>
+<p>Consultar <a href="instalacao-hall.html">Como instalar e interligar um sensor Hall</a> e os programas na <a href="biblioteca.html">Biblioteca / Programas da ESP32</a>.</p>
+<p>Aprovada a continuidade dos cinco sinais X4 (S10 a S14). O mapa foi posteriormente atualizado no teste das entradas. Consultar o mapa mais recente na <a href="diario-de-bordo-2.html#inicializacao">Parte 2/2 — Inicialização, testes e liberação</a>.</p>
 
 
-<p>Foi definido que os sensores Hall receberão +5 V e GND pelos barramentos sob a mesa, com negativo comum à ESP32. Cada sinal entra por X4 e segue para o GPIO correspondente, com resistor de pull-up de 4,7 kΩ ligado a 3,3 V, sem aplicação direta de 5 V ao GPIO.</p>
-<p>Foram confirmadas as conexões internas B35 → VP/GPIO36 e B29 → D34/GPIO34, ambas com fio laranja. Para S13, X4 → C26 utiliza fio vermelho e B26 → D35/GPIO35 utiliza fio laranja. Para S14, X4 → C23 utiliza fio azul e B23 → D32/GPIO32 utiliza fio laranja. Essas cores identificam os trechos internos da gaveta, distinguindo-os dos fios de sinal lançados sob a mesa.</p>
-<p>O teste funcional de S10 a S14 na maquete continuava pendente. Ficou definido que os próximos ensaios começarão com ímã e sensor Hall. O teste de RFID na linha de carga virá depois.</p>
-<p>Será avaliada a fixação de um ímã em cada vagão, além do ímã da locomotiva, para permitir qualquer ordem de montagem da composição. Antes de liberar o trecho ou desvio, o programa poderá conferir a passagem de todos os veículos a partir da quantidade de vagões informada no tablet. Será verificado o espaço sob cada modelo e testará a leitura antes da fixação definitiva.</p>
-<p>No teste de bancada de S10, o multímetro indicou cerca de 3,2 V no borne de sinal de X4 com o ímã afastado. O primeiro ímã não acionou o sensor. Com um ímã mais forte, a leitura caiu para 0,05 a 0,06 V. A leitura pela ESP32 e a passagem da composição em velocidade ainda precisam ser verificadas. S11 a S14 aguardam teste funcional.</p>
-<p>Foram aprovadas, em bancada, as cinco entradas X4 da GA3 (S10 a S14), mediante a simulação de acionamento em cada borne e a indicação livre/acionado no Monitor Serial. A aprovação das entradas não equivale à validação dos sensores na via. O teste real permanece pendente.</p>
-<p>Nos ensaios de S10 a S14, registrar individualmente o local, o borne de X4, as tensões com o ímã afastado, próximo e novamente afastado, o resultado e as correções de ligação. Registrar separadamente a medição em X4, a leitura pela ESP32 e a detecção com o trem em movimento.</p>
+<p>Sensores Hall: barramento +5 V/GND, sinal individual em X4 e pull-up de 4,7 kΩ a 3,3 V. Não aplicar 5 V diretamente ao GPIO.</p>
+<p>Testar S10 a S14 na via, inicialmente com ímã e Hall. RFID será ensaiado depois na linha de carga.</p>
+<p>Avaliar um ímã por vagão para conferência da composição e da cauda. O bloqueio permanece até confirmação de todas as passagens e da saída completa.</p>
+<p>S10 ensaiado em bancada: 3,2 V com ímã afastado e 0,05–0,06 V com ímã mais forte. Detecção pela ESP32 e em movimento ainda pendente.</p>
+<p>Aprovadas as cinco entradas X4 em bancada, na simulação LIVRE/ACIONADO pelo Monitor Serial. Falta teste conjunto e na via.</p>
+<p>Registrar separadamente os ensaios individuais de tensão em X4, leitura pela ESP32 e passagem da composição.</p>
 <h3>Ensaio da barreira infravermelha</h3>
-<p>Foram adquiridos quatro pares de emissor e receptor infravermelho. A escolha entre Hall e barreira infravermelha em cada ponto dependerá da facilidade de instalação e da confiabilidade obtida nos ensaios. O objetivo é detectar a chegada da locomotiva e a passagem do último veículo da composição, inclusive em trens de comprimentos diferentes.</p>
-<p><strong>Montagem e ligação.</strong> Instalar o emissor de um lado da via e o receptor do outro. Alinhar o feixe acima dos engates, numa faixa opaca comum aos veículos, verificando janelas, vãos e o vagão mais baixo. O emissor permanece ligado. O Adafruit 2167 foi a referência pesquisada. Nos pares comprados, confirmar modelo, pinagem, alimentação de 5 V e tipo de saída. Usar o +5 V e o GND comum do barramento quando compatíveis. Antes de ligar ao X4, medir o sinal com feixe livre e interrompido. A entrada da ESP32 deve receber de 0 a 3,3 V. Se a saída for de coletor aberto compatível, usar o pull-up de 4,7 kΩ ao 3V3 da entrada escolhida.</p>
-<p><strong>Comparação com o Hall.</strong> A proposta inicial era ensaiar a barreira no S2. Ficou definido iniciar pelo S10, da GA3, com leitura pelo Monitor Serial e sem depender da GCP. Com a chegada dos quatro pares IV, foi definido testar primeiramente os pares em bancada. Depois, no primeiro teste real em L2, serão utilizados o Hall S10 e o IV1 na mesma seção da via, em entradas independentes da ESP32. Os resultados deverão permitir comparar a detecção nos dois sensores, antes de definir a solução definitiva para cada ponto.</p>
-<p>O IV1 foi instalado no ponto S10, em L2, com emissor e receptor fixados em lados opostos da via por suportes em L. O emissor ficou embutido na montanha, com a lente aparente, e o receptor na vegetação. Foram realizados ensaios em bancada, registrados em <a href="teste-bancada-iv1.html">Teste em bancada do sensor infravermelho IV1</a>.</p>
-<p>No ensaio de adaptação do sinal, foram utilizados dois resistores de 4,7 kΩ em série no fio branco do IV1, com leituras registradas de 3,20 a 3,22 V. Antes de conectar o sinal à ESP32, serão verificadas as tensões no Sindal da GA3 com o feixe livre e interrompido, inclusive durante o acionamento dos servos. A validação funcional na via permanece pendente.</p>
+<p>Adquiridos quatro pares IV. Escolher Hall ou IV em cada ponto conforme instalação e confiabilidade. Objetivo: detectar a chegada e a saída do último veículo.</p>
+<p><strong>Montagem e ligação:</strong> feixe alinhado transversalmente à via, acima dos engates. Confirmar pinagem, alimentação e tipo de saída de cada IV. Validar o sinal de 0 a 3,3 V antes de ligar à ESP32.</p>
+<p><strong>Comparação com o Hall:</strong> primeiro ensaio na L2, em S10, com Hall e IV1 em entradas independentes da ESP32. A redundância S2 será avaliada depois.</p>
+<p>IV1 instalado fisicamente em S10/L2 com suportes em L, emissor na montanha e receptor na vegetação. Consultar <a href="teste-bancada-iv1.html">Teste em bancada do sensor infravermelho IV1</a>.</p>
+<p>Dois resistores de 4,7 kΩ em série entre si, na associação entre sinal e GND, apresentaram 3,20 a 3,22 V. Validar o sinal no Sindal da GA3 com feixe livre/interrompido e servos em funcionamento, sem conectar à ESP32.</p>
 <h3>Posição dos sensores na fronteira S2</h3>
 <img class="registro-foto" src="s2-hall-opt.png" alt="Hall e barreira infravermelha alinhados entre D18 e D6">
-<p><strong>Fronteira S2 entre D18 e D6.</strong> O Hall fica entre os trilhos. O emissor e o receptor ficam em lados opostos da via, com o feixe cruzando o trilho no mesmo alinhamento do Hall. Os dois sensores monitoram a mesma fronteira. O instante de acionamento pode variar conforme a posição do ímã na locomotiva.</p>
-<p>Decidido que a disposição D18 → S2 (Hall e infravermelho alinhados) → D6, conforme o desenho s2-hall-opt.png. Foi esclarecido que S2 pertence à GA1. O ensaio de redundância Hall e infravermelho fica para uma etapa posterior, com entradas independentes. Eventual leitura pela GA3 será provisória. Verificar como o programa sinalizará divergência ou perda de comunicação antes de usar essa divisão como redundância entre gavetas.</p>
+<p><strong>Fronteira S2 entre D18 e D6:</strong> Hall e feixe IV alinhados na mesma seção da via, com possível diferença no instante de detecção.</p>
+<p>S2 pertence à GA1. Testar a redundância em entradas independentes, incluindo divergências e perda de comunicação. Eventual leitura pela GA3 será provisória.</p>
 
 </article>
 <p class="voltar-final"><a href="index.html">← Voltar</a></p>
