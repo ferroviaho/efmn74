@@ -150,7 +150,7 @@ article::after { content: ""; display: block; clear: both; }
 <p>A1 — Serviços: Estação, pátio de cargas, manutenção e rotunda. A2 — Túnel. A3 — Armazéns. S1 delimita A1 ↔ A2 e S2 delimita A1 ↔ A3.</p>
 <p>GA1, GA2 e GA3 serão instaladas próximas aos componentes de suas áreas, reduzindo os cabos de sinal e facilitando testes e manutenção.</p>
 
-  <p>Adotada arquitetura distribuída: duas ESP32 na GCP para supervisão e comunicação, e uma em cada gaveta de área para os comandos e leituras locais. Definir a divisão das funções da GCP.</p>
+  <p>Adotada arquitetura distribuída: duas ESP32 na GCP para supervisão e comunicação, e uma em cada gaveta de área para os comandos e leituras locais.</p>
 <p>As ESP32 das áreas comunicarão seus dados à GCP e terão software C++ próprio.</p>
 <p>A GES concentrará os efeitos sonoros com ESP32 e módulos próprios. As gavetas das áreas manterão sensores, desvios e iluminação. Buzzers locais independentes.</p>
 <p>Adotados os modos Analógico e Digital/DCC, preservando o uso das locomotivas existentes e possibilitando operação analógica simples por visitantes. Tablet e TV formarão as interfaces de operação e visualização.</p>
@@ -204,33 +204,33 @@ loading="lazy">
 <p>ESP32 alimentada por USB na bancada. Validar a alimentação definitiva pelo VIN antes do contato NO, mantendo o controle ativo com servos desligados. Conferir compatibilidade do uso simultâneo de VIN e USB.</p>
 <h3>Leitura do sentido de circulação</h3>
 <p>Estudadas as alternativas para identificar automaticamente o sentido selecionado na GAR Frateschi, utilizando o contato auxiliar da GAR eletrônica ou um circuito com optoacoplador PC817 para detectar a polaridade da saída de tração.Ver desenho de referência com PC817.</p>
+<p>Os OA informarão o sentido comandado à GCP. A transferência L1/L2 exige solução própria, sem interligar indevidamente os controladores.</p>
 <p>Concluída a montagem da GAR Frateschi e seu suporte, com controladores independentes para L1 e L2. Consultar <a href="teste-ga3-frateschi.html">Teste da GA3 com o controlador Frateschi</a>.</p>
 
-<p>Os OA informarão o sentido comandado à GCP. A transferência L1/L2 exige solução própria, sem interligar indevidamente os controladores.</p>
 
 </article>
 
 <article id="gavetas">
 <h2>Gavetas de controle e eletrônica</h2>
-<p><strong>Filosofia adotada:</strong> distribuir as funções em gavetas especializadas, facilitando manutenção e testes. Dimensões, conexões e circuitos serão detalhados nos projetos técnicos.</p>
+<p><strong>Filosofia adotada:</strong> distribuir as funções em gavetas, facilitando manutenção e testes. Dimensões, conexões e circuitos serão detalhados nos projetos técnicos.</p>
 <p>Gavetas definidas:</p>
 <ul>
-<li>GCP — Controle Principal: alimentação, segurança, modos A–0–D, duas ESP32, comunicação, tablet, TV e Caixa-preta.</li>
-<li>GA1 — Área 1: serviços, Estação, pátio, manutenção e rotunda. Sensores, desvios e iluminação.</li>
+<li>GCP — Controle Principal: alimentação, segurança, modos A–0–D, duas ESP32, comunicação, tablet, TV e caixa-preta.</li>
+<li>GA1 — Área 1: serviços, Estação, pátio, manutenção, sensores, desvios e iluminação.</li>
 <li>GA2 — Área 2: Túnel. Sensores, desvios e iluminação.</li>
 <li>GA3 — Área 3: Armazéns. Sensores, desvios e iluminação.</li>
-<li>GAR — Analógica e Rotunda: tração Frateschi e Digital/DCC selecionadas exclusivamente pela GCP, além das funções da rotunda.</li>
-<li>GES — Efeitos Sonoros: ESP32 e módulos de som. Será confeccionada por último. Definir posição e dimensões.</li>
+<li>GAR — Analógica e Rotunda: tração Frateschi ou Digital/DCC selecionadas exclusivamente pela GCP, além das funções da rotunda.</li>
+<li>GES — Efeitos Sonoros: será confeccionada por último. Definir posição e dimensões.</li>
 </ul>
 
-<p>Reorganizado o layout da GA3. A ESP32 foi reposicionada na protoboard inferior.</p>
+
 <p>Adotado um relé para comandar em conjunto a alimentação dos cinco servos. MOSFETs destinados à iluminação e a outras cargas.</p>
-<p>Cancelada a GIS/GCI. Iluminação distribuída pelas gavetas de área e efeitos sonoros concentrados na GES. Buzzer local independente.</p>
+
 
 
 <p>A montagem, o cabeamento e os testes detalhados da GA3 serão mantidos no Guia de instalação e na documentação técnica.</p>
 
-<p>Mapa de comandos dos servos registrado na GA3: D5/GPIO13, D6/GPIO18, D8/GPIO19, D9/GPIO21 e D10/GPIO22. Conferir a instalação definitiva no mapa de ligações.</p>
+<p>Mapa de comandos dos servos registrado na GA3: D5/GPIO13, D6/GPIO18, D8/GPIO19, D9/GPIO21 e D10/GPIO22. </p>
 
 <p>Aprovados em bancada cinco servos sem carga, pares aleatórios, dez ciclos, interrupção manual, buzzer e falha simulada com bloqueio e reconhecimento. Instalação mecânica e validação na via pendentes.</p>
 <p>Buzzer da GA3 aprovado: 3,24 V, três bipes, acionamento por nível baixo e silêncio ao término. Comando no GPIO25.</p>
@@ -243,7 +243,7 @@ loading="lazy">
 <p>Provisoriamente, a fonte de 5 V/10 A da GA3 alimenta o barramento geral até a conclusão da GCP. Os servos permanecem subordinados ao relé.</p>
 <figure class="figura-ga3"><img src="GA3-duas-fontes.png" alt="Distribuição dos dois circuitos de 5 V da GA3"></figure>
 <p>O circuito de alimentação dos servos está indicado no desenho, com X0, fusível, PIP, relé e X1.</p>
-<p>Validar isolação em relação à rede, capacidade da fonte sob carga de dois servos e separação dos positivos dos MOSFETs.</p>
+
 <p>Os cinco servos compartilham alimentação e mantêm sinal individual em X3.</p>
 <div class="fotos-ga3">
 <figure class="figura-ga3">
@@ -275,10 +275,10 @@ loading="lazy">
 <h2>ESP32, Arduino e programação</h2>
 <p><strong>Filosofia adotada:</strong> software modular, responsabilidades distribuídas e firmware próprio para cada ESP32.</p>
 <p>Adotados Arduino IDE e C++ como plataforma de desenvolvimento.</p>
-<p>Disponibilizado curso de C++ voltado ao ferromodelismo.</p>
+<p>Disponibilizado no site curso de C++ voltado ao ferromodelismo.</p>
 <p>Desenvolvido o conceito do testador TTD-01 para motores e sensores.</p>
 <p>ESP32 reconhecida pelo computador (USB-Enhanced-SERIAL CH9102/COM3) e GPIO25 testado.</p>
-<p>Servo SG90: três fios para alimentação, GND e comando direto pela ESP32, sem DRV8871.</p>
+
 <p>Atualizações: salvar, compilar, gravar a placa correspondente e realizar teste funcional.</p>
 <p>Cada ESP32 terá firmware próprio e será gravada individualmente. Alterações locais não exigem regravar as demais.</p>
 <p>Estudar futuramente a automação de compilação, gravação, monitor serial e testes com Arduino CLI ou PlatformIO.</p>
@@ -299,7 +299,7 @@ loading="lazy">
 <p>Em estudo emissor IV de 940 nm pela ESP32 da GCP para ligar a TV na inicialização ou pelo tablet, sem internet.</p>
 <h3>Caixa-preta da EFMN 74</h3>
 <p>Recebido o módulo microSD para a ESP32 principal da GCP. Instalação e testes pendentes.</p>
-<p>A Caixa-preta da EFMN 74 gravará automaticamente eventos e testes em CSV. Análises e relatórios em Word (DOC/DOCX) ou PDF.</p>
+<p>A caixa-preta da EFMN 74 gravará automaticamente eventos e testes em CSV. Análises e relatórios em Word (DOC/DOCX) ou PDF.</p>
 <p>Consultar <a href="registro-e-analise-dos-testes-operacionais.html">Registro e análise dos testes operacionais</a>.</p>
 
 </article>
