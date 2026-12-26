@@ -177,8 +177,8 @@ loading="lazy">
 
 <article id="energia">
 <h2>Alimentação elétrica e proteção</h2>
-<figure class="figura-energia">
-<a href="gcp-alimentacao-eletrica-115v.png"><img src="gcp-alimentacao-eletrica-115v.png" alt="Diagrama de blocos da alimentação geral da GCP, com rede medida de 115 V, disjuntor, DPS, nobreak, chave de segurança, K1 e distribuição geral"></a>
+<figure class="figura-energia" style="width:28%; max-width:260px;">
+<a href="gcp-alimentacao-eletrica-115v.png"><img style="max-height:230px; width:auto; max-width:100%; object-fit:contain;" src="gcp-alimentacao-eletrica-115v.png" alt="Diagrama de blocos da alimentação geral da GCP, com rede medida de 115 V, disjuntor, DPS, nobreak, chave de segurança, K1 e distribuição geral"></a>
 <figcaption>Sugestão de diagrama de blocos da alimentação geral da GCP. Clique no desenho para ampliá-lo.</figcaption>
 </figure>
 <p><strong>Filosofia adotada:</strong> alimentação protegida, setorizada e de fácil manutenção. Circuitos, proteções, terminais e bitolas serão detalhados nos projetos Elétrico e de Cabeamento.</p>
@@ -194,13 +194,13 @@ loading="lazy">
 <h3>Seleção dos modos de operação e distribuição de baixa tensão</h3>
 <p>Chave A–0–D: A habilita apenas a GAR Frateschi, 0 desenergiza a tração e D habilita o sistema digital</p>
 <p>Após ensaio da fonte de 24 V e buck, adotada fonte dedicada de 5 Vcc para o barramento geral. O conjunto 24 V/buck poderá ser aproveitado na GES. Consultar <a href="teste-fonte-24v-buck.html">Teste da fonte de 24 V com Buck</a>.</p>
-<p>Instalados os barramentos de L1, L2, +5 V e GND. O barramento de 5 V atende sensores e iluminação. Servos recebem alimentação das fontes locais por meio do relé. Consultar <a href="#ga3-fontes">GA3 — Alimentação com duas fontes</a>.</p>
+<p>Instalados os barramentos de L1, L2, +5 V e GND. O barramento de 5 V atende sensores e iluminação. Servos recebem alimentação das fontes locais por meio do relé. Consultar <a href="#ga3-fontes">GA3 — Alimentação elétrica</a>.</p>
 <p>O barramentos sob a mesa foi fechado em anel.</p>
 <h3>Histórico da proteção e alimentação da GA3</h3>
 <p>Instalado o PIP (Protetor de Inversão de Polaridade) na GA3. Proteção contra curto e sobrecorrente foi definida no item acima Alimentação elétrica e proteção.</p>
 
 <p>Instalada barra de cobre GND na GA3. Padrão dos condutores: vermelho para +5 V e preto para GND, incluindo os jumpers de GND.</p>
-<p>GND dos MOSFETs identificado por fio branco malhado de preto. Consultar <a href="#ga3-fontes">GA3 — Alimentação com duas fontes</a>.</p>
+<p>GND dos MOSFETs identificado por fio branco malhado de preto. Consultar <a href="#ga3-fontes">GA3 — Alimentação elétrica</a>.</p>
 <p>ESP32 alimentada por USB na bancada. Validar a alimentação definitiva pelo VIN antes do contato NO, mantendo o controle ativo com servos desligados. Conferir compatibilidade do uso simultâneo de VIN e USB.</p>
 <h3>Leitura do sentido de circulação</h3>
 <p>Estudadas as alternativas para identificar automaticamente o sentido selecionado na GAR Frateschi, utilizando o contato auxiliar da GAR eletrônica ou um circuito com optoacoplador PC817 para detectar a polaridade da saída de tração.Ver desenho de referência com PC817.</p>
@@ -238,11 +238,9 @@ loading="lazy">
 <p>Identificação atual dos conectores: X0 — 5 V/GND. X1 — +5 V dos servos pelo relé. X2 — LEDs. X3 — sinais dos servos. X4 — sinais Hall/IV. O antigo X2 de GND dos servos foi desativado.</p>
 <p>Confirmados GPIO23 → IN1, NO → X1 e MOSFET 1 PWM → GPIO26. Registrar o destino físico e a cor de VIN− no mapa de ligações.</p>
 <p>Aprovados os quatro MOSFETs em bancada (0 V desligado e aproximadamente 4,9 V ligado). Falta validar as cargas reais. Consultar <a href="biblioteca.html">Biblioteca</a> / <a href="GA3-Testes-dos-4-modulos-Mosfets.html">GA3 — Testes dos 4 módulos Mosfets</a>.</p>
-<h3 id="ga3-fontes">GA3 — Alimentação com duas fontes</h3>
-<p>Duas fontes de 5 Vcc: uma para sensores e LEDs pelo barramento geral e outra para a eletrônica e os servos da GA3 por X0. Positivos separados e GND comum.</p>
-<p>Provisoriamente, a fonte de 5 V/10 A da GA3 alimenta o barramento geral até a conclusão da GCP. Os servos permanecem subordinados ao relé.</p>
-<figure class="figura-ga3"><img src="GA3-duas-fontes.png" alt="Distribuição dos dois circuitos de 5 V da GA3"></figure>
-<p>O circuito de alimentação dos servos está indicado no desenho, com X0, fusível, PIP, relé e X1.</p>
+<h3 id="ga3-fontes">GA3 — Alimentação elétrica</h3>
+<p>A fonte de 5 V/10 A da GA3 alimenta a própria gaveta por X0 e, provisoriamente, o barramento geral de +5 V/GND até a conclusão da GCP. Os servos permanecem subordinados ao relé.</p>
+<p>O circuito de alimentação dos servos utiliza X0, fusível, PIP, relé e X1.</p>
 
 <p>Os cinco servos compartilham alimentação e mantêm sinal individual em X3.</p>
 <div class="fotos-ga3">
@@ -256,8 +254,8 @@ loading="lazy">
 </figure>
 </div>
 <h3>Montagem das próximas gavetas </h3>
-<figure class="figura-ga3" style="float:left;width:30%;margin:0 1em .5em 0;">
-<img src="esp32-entre-protoboards.jpg" alt="ESP32 de 30 pinos entre duas protoboards" loading="lazy">
+<figure class="figura-ga3" style="float:left;width:20%;max-width:180px;margin:0 1em .5em 0;">
+<img style="max-height:140px; width:auto; max-width:100%; object-fit:contain;" src="esp32-entre-protoboards.jpg" alt="ESP32 de 30 pinos entre duas protoboards" loading="lazy">
 </figure>
 <ol style="list-style-position:inside;padding-left:0;">
 <li>Utilizar duas protoboards de 830 pontos, com ESP32 entre elas e acesso aos pinos.</li>
