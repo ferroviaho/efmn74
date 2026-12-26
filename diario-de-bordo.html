@@ -179,7 +179,7 @@ loading="lazy">
 <h2>Alimentação elétrica e proteção</h2>
 <figure class="figura-energia">
 <a href="gcp-alimentacao-eletrica-115v.png"><img src="gcp-alimentacao-eletrica-115v.png" alt="Diagrama de blocos da alimentação geral da GCP, com rede medida de 115 V, disjuntor, DPS, nobreak, chave de segurança, K1 e distribuição geral"></a>
-<figcaption>GCP — Diagrama de blocos da alimentação geral. Clique no desenho para ampliá-lo.</figcaption>
+<figcaption>Sugestão de diagrama de blocos da alimentação geral da GCP. Clique no desenho para ampliá-lo.</figcaption>
 </figure>
 <p><strong>Filosofia adotada:</strong> alimentação protegida, setorizada e de fácil manutenção. Circuitos, proteções, terminais e bitolas serão detalhados nos projetos Elétrico e de Cabeamento.</p>
 <p><strong>Rede elétrica:</strong> medida de 115 Vca, em substituição à referência anterior de 127 V. Conferir a compatibilidade dos equipamentos antes da montagem definitiva.</p>
@@ -202,8 +202,8 @@ loading="lazy">
 <p>Instalada barra de cobre GND na GA3. Padrão dos condutores: vermelho para +5 V e preto para GND, incluindo os jumpers de GND.</p>
 <p>GND dos MOSFETs identificado por fio branco malhado de preto. Consultar <a href="#ga3-fontes">GA3 — Alimentação com duas fontes</a>.</p>
 <p>ESP32 alimentada por USB na bancada. Validar a alimentação definitiva pelo VIN antes do contato NO, mantendo o controle ativo com servos desligados. Conferir compatibilidade do uso simultâneo de VIN e USB.</p>
-<h3>GAR Frateschi e leitura do sentido de circulação</h3>
-<p>Estudada leitura do sentido comandado por contato auxiliar da GAR eletrônica ou polaridade do Frateschi. A indicação não confirma movimento e a inversão em manobra não altera automaticamente a rota.</p>
+<h3>Leitura do sentido de circulação</h3>
+<p>Estudar uma forma de identificar automaticamente o sentido de circulação selecionado na GAR Frateschi, utilizando o contato auxiliar da GAR eletrônica ou a polaridade elétrica aplicada à saída de tração.</p>
 <p>Concluída a montagem da GAR Frateschi e seu suporte, com controladores independentes para L1 e L2. Consultar <a href="teste-ga3-frateschi.html">Teste da GA3 com o controlador Frateschi</a>.</p>
 <p>Previstos quatro canais OA (dois por linha) para detectar polaridades com isolamento galvânico. Sem tensão, o sentido poderá ficar indisponível. Validar os módulos e o circuito. Ver <a href="frateschi-opt.png">desenho de referência</a> com PC817.</p>
 <p>Os OA informarão o sentido comandado à GCP. A transferência L1/L2 exige solução própria, sem interligar indevidamente os controladores.</p>
