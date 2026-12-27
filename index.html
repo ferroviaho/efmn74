@@ -464,7 +464,7 @@ color: #68635a;
 <video id="video-capa" class="hero-video" autoplay muted loop playsinline preload="auto" poster="capa.png" aria-label="Ferrovia EFMN 74 com água em movimento">
 <source src="videos/capa-agua-som.MP4" type="video/mp4">
 </video>
-<button id="alternar-som" class="hero-sound-button" type="button" aria-controls="video-capa" aria-pressed="false">🔊 Ativar som</button>
+<button id="alternar-som" class="hero-sound-button" type="button" aria-controls="video-capa" aria-pressed="false">🔊 Ativar sino</button>
 <audio id="audio-sino" preload="none" loop playsinline><source src="videos/sino-igreja.mp3" type="audio/mpeg"></audio>
 <div class="hero-inner">
 <h1>EFMN 74</h1>
@@ -643,7 +643,7 @@ if (noIPhone) {
   // Computador e outros aparelhos: preservar a função anterior.
   function atualizarBotaoSom() {
     const comSom = !videoCapa.muted;
-    botaoSom.textContent = comSom ? '🔇 Silenciar' : '🔊 Ativar som';
+    botaoSom.textContent = comSom ? '🔇 Silenciar' : '🔊 Ativar sino';
     botaoSom.setAttribute('aria-pressed', String(comSom));
   }
   botaoSom.addEventListener('click', () => {
