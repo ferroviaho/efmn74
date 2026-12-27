@@ -89,7 +89,7 @@ fetch('cabecalho.html')
 </p>
 
 <h1>Diário de Bordo - Parte 2/2</h1>
-<p>(Atualizado em 18/12/26)</p>
+<p>(Atualizado em 23/12/26)</p>
 
 <div class="indice">
 <h2>Assuntos</h2>
@@ -111,176 +111,160 @@ fetch('cabecalho.html')
 
 <article id="sequencias">
 <h2>Sequências operacionais por sensores e desvios</h2>
-<p>Definido que a detecção de uma composição deverá atualizar sua posição na maquete e as verificações de sentido, rota, desvios pertinentes e segurança antes da continuidade da circulação.</p>
-<p>Mantida a decisão de utilizar inicialmente a posição comandada dos desvios, em conjunto com a passagem pelos sensores de presença, sem confirmação física individual de DI ou AC por sensores Hall ou Infrevermelhos (IV) em todos os desvios.</p>
-<p>As sequências de processamento, o tratamento dos sensores de fronteira S1 e S2, as verificações de sequência, as respostas às inconsistências e o detalhamento preliminar de S1 a S19 foram reunidos no <a href="estudo-preliminar-sensores.html">Estudo preliminar dos sensores</a>, disponível em Documentação.</p>
-<p>Este estudo servirá de base para a futura Especificação Operacional e para a programação em C++. O mapeamento definitivo por rota e sentido, os tempos, as distâncias e as ações de cada sensor continuam sujeitos à conferência do layout e aos testes reais da ferrovia.</p>
+<p>A passagem pelos sensores atualiza a posição da composição e desencadeia a conferência de sentido, rota, desvios à frente e segurança.</p>
+<p>Inicialmente serão usadas as posições comandadas dos desvios e os sensores de presença, sem confirmação física individual em todos os desvios.</p>
+<p>O <a href="estudo-preliminar-sensores.html">Estudo preliminar dos sensores</a> reúne as rotinas de S1 a S19 e servirá de base à Especificação Operacional e ao software C++.</p>
 <h3>Prioridade para a revisão das rotinas</h3>
-<p>S1 marca a divisa A1 ↔ A2 e S2 marca A1 ↔ A3. Com o sentido de marcha conhecido, a passagem da locomotiva identifica a área em que ela entrou. A composição pode ocupar as duas áreas ao mesmo tempo. Por isto é importante manter o trecho anterior e os desvios envolvidos protegidos até confirmar a saída do último veículo. No ensaio, a confirmação é visual, inclusive para as composições longas de minério e combustível.</p>
+<p>S1 delimita A1 ↔ A2 e S2 delimita A1 ↔ A3. O trecho anterior permanece protegido até a saída da cauda, inicialmente confirmada visualmente.</p>
 <table class="registro-tabela">
 <tr><th>Ordem</th><th>Sensores</th><th>Função a conferir na via</th></tr>
-<tr><td>1</td><td>S1 e S2</td><td>Registrar as travessias de fronteira. Avaliar Hall ou infravermelho (IV) nos dois locais para comparar leituras e identificar passagens perdidas. A primeira comparação experimental de Hall ou IV será feita no S10, da GA3. O ensaio de redundância de fronteira começará pelo S2, da GA1.</td></tr>
-<tr><td>2</td><td>S3 e S4</td><td>Antecipar a conferência de D1 e D7, respectivamente, no sentido em que o sensor precede o desvio da estação.</td></tr>
-<tr><td>3</td><td>S7, S8, S9 e S14</td><td>Antecipar a conferência dos desvios nas regiões de D2/D3, D10, D9 e D8, conforme a rota e o sentido.</td></tr>
-<tr><td>4</td><td>S15 a S19</td><td>Acompanhar linhas e manobras do pátio. Dar prioridade ao sensor que protege o desvio usado na manobra.</td></tr>
-<tr><td>5</td><td>S5, S6 e S10 a S13</td><td>Acompanhar o avanço nas linhas externas e identificar atrasos nos túneis, viadutos e pontes.</td></tr>
+<tr><td>1</td><td>S1 e S2</td><td>Validar travessias de fronteira. Primeiro ensaio Hall/IV em S10 e depois redundância em S2.</td></tr>
+<tr><td>2</td><td>S3 e S4</td><td>Conferir D1 e D7, respectivamente, na aproximação.</td></tr>
+<tr><td>3</td><td>S7, S8, S9 e S14</td><td>Conferir os desvios nas regiões de D2/D3, D10, D9 e D8.</td></tr>
+<tr><td>4</td><td>S15 a S19</td><td>Acompanhar as linhas e manobras do pátio.</td></tr>
+<tr><td>5</td><td>S5, S6 e S10 a S13</td><td>Acompanhar a circulação nas linhas externas e identificar atrasos.</td></tr>
 </table>
-<p>A ordem é uma proposta operacional. Validar em cada rota o sentido de aproximação, a distância disponível para parar e a regra para liberar a cauda.</p>
+<p>A prioridade é preliminar. Validar por rota e sentido as distâncias de parada, a sequência dos sensores e a liberação da cauda.</p>
 </article>
 <article id="desvios">
 <h2>Desvios e segurança de rotas</h2>
-<p><strong>Filosofia adotada:</strong> o operador define a intenção de movimento, enquanto o sistema protege a circulação verificando somente os desvios pertinentes ao trecho imediato da rota. A posição do desvio DI/AC (posição DIreta ou ACionada) registrada pelo sistema é inicialmente uma posição comandada e atua como informação complementar de segurança, sem substituir a detecção física da composição pelos sensores. Numeração, posição normal de cada desvio e combinações específicas de cada rota são parâmetros da EFMN 74 e serão consolidados na Especificação Operacional.</p>
-<p>Definido o padrão de identificação dos desvios como Dx, indicando o número do desvio.</p>
+<p><strong>Filosofia adotada:</strong> o operador comanda a movimentação. O sistema prepara e protege automaticamente apenas os desvios necessários ao trecho imediato da rota.</p>
+<p>Os desvios serão identificados como Dx. DI significa posição direta e AC, posição acionada.</p>
   
 
-<p>Após aprovação dos testes de inicialização, a configuração automática prevista é D1 a D9 em DI, D10 em AC e D11 a D20 em DI.</p>
-<p>Estabelecido que o operador escolhe e comanda a movimentação, enquanto o sistema executa automaticamente o posicionamento e a proteção de segurança dos desvios necessários.</p>
-<p>Na Estação, D1 e D7 podem ser reposicionados automaticamente com a composição parada, inclusive para encaminhamento de trens de carga à L6.</p>
-<p>Regra central de segurança: sempre que uma locomotiva ou composição se aproximar de um trecho que envolva desvios, o sistema deverá conferir a rota prevista e a posição dos desvios pertinentes antes de permitir a passagem. A verificação abrange somente os desvios relacionados à rota imediata da composição, e não todos os desvios da ferrovia.</p>
-<p>A composição somente pode prosseguir normalmente quando os desvios necessários à rota estiverem na posição comandada compatível. Caso algum esteja em posição comandada incompatível ou indefinida, o sistema deve comandar seu posicionamento e reduzir ou impedir a alimentação da locomotiva até que a condição prevista seja atendida.</p>
-<p>Inicialmente, a segurança de rota utilizará a posição comandada dos desvios em conjunto com os sensores de presença. A confirmação física individual de DI ou AC não será exigida em todos os desvios. Quando um desvio apresentar comportamento problemático, poderá receber confirmação específica posteriormente.</p>
+<p>Configuração inicial, após aprovação dos testes: D1 a D9 em DI, D10 em AC e D11 a D20 em DI.</p>
+<p>Na Estação, D1 e D7 poderão ser reposicionados com a composição parada, inclusive para acesso à L6.</p>
+<p>Antes de liberar a circulação, conferir os desvios pertinentes. Posição incompatível ou indefinida exige correção e redução ou bloqueio da tração até condição segura.</p>
 
-<p>Revisada a estratégia de confirmação de posição dos desvios: inicialmente, os desvios operarão sem sensores Hall dedicados para confirmar DI ou AC. A ESP32 comandará o servo, aguardará o movimento e registrará a posição como “comandada”, e não como “confirmada”.</p>
-<p>Caso algum desvio apresente comportamento problemático durante a operação real, poderá ser instalada posteriormente confirmação específica próxima à entrada e/ou à saída desse desvio, evitando a instrumentação de todos os desvios desde o início.</p>
-<p>A posição DI ou AC dos desvios será utilizada como informação complementar de segurança da rota, sem substituir os sensores de presença. Quando uma composição for detectada por um sensor, o sistema deverá verificar os desvios relevantes à frente e, se algum estiver em posição incompatível com a rota prevista, comandar sua correção ou impedir o prosseguimento até que a condição de segurança seja atendida.</p>
-<p>Na proposta da R8 configurável, um desvio só poderá mudar de posição entre percursos depois que a cauda da composição tiver liberado por completo o trecho protegido. A passagem da locomotiva pela referência de contagem das voltas, por si só, não libera o desvio.</p>
+<p>A ESP32 comandará o servo e registrará a posição como comandada, não confirmada. Confirmação física será instalada apenas nos desvios que apresentarem problemas.</p>
+<p>Nenhum desvio protegido poderá mudar de posição antes da liberação completa da cauda, inclusive na futura R8.</p>
 <h3>Detecção da cauda e trava de ré</h3>
-<p><strong>Chegada e cauda.</strong> Em circulação normal, com a locomotiva à frente da composição e a deteção de chegada habilitada pelo software, a primeira interupção do feixe infravermelho indica a chegada da composição. Quando o feixe volta ao receptor, iniciar o temporizador X, em milissegundos. Cada novo bloqueio antes de X zera o tempo. Após X contínuos de feixe livre, registrar uma única indicação de provável passagem da cauda. A contagem individual de vagões é opcional. Para verificá-la, testar uma locomotiva seguida de três vagões e descontar a locomotiva.</p>
-<p><strong>Ajuste de X e travamento.</strong> Medir o maior intervalo de feixe livre entre veículos na menor velocidade prevista, acrescentar margem e validar com composições curtas e longas. Incluir uma parada com o vão entre vagões sobre a barreira. Nessa situação o tempo pode vencer com o trem ainda no trecho. Onde houver possibilidade de parada, manter o desvio travado até confirmação independente da saída da cauda. O valor de X e o método de confirmação ficam pendentes dos testes.</p>
-<p><strong>Sentido e manobra de ré.</strong> O operador seleciona L→O ou O→L no tablet. A detecção funciona em ambos os sentidos quando a locomotiva segue à frente. Guardar separadamente o sentido da rota e o estado de manobra. Ao entrar em ré, cancelar a sequência e zerar X. Durante a ré, manter as leituras físicas para diagnóstico e inibir a contagem, os eventos de chegada e cauda e qualquer liberação de desvio baseada nesses eventos. Aplicar a mesma inibição se o sentido for desconhecido. Ao retomar a marcha à frente com o trem sobre o ponto de leitura, aguardar uma nova aproximação válida antes de rearmar.</p>
-<p><strong>Teste da trava.</strong> Ao detectar ré, neutro ou sentido indeterminado, cancelar o temporizador X, inibir a contagem e manter os desvios travados. Testar em ambas as GARs a parada com o feixe entre vagões, a inversão com velocidade em zero e a retomada. O retorno do sinal de avanço, sozinho, não rearma a detecção da locomotiva com a composição ainda sobre o sensor.</p>
+<p><strong>Chegada e cauda:</strong> em marcha à frente habilitada, a primeira interrupção do feixe IV indica chegada. Após a última interrupção e X milissegundos contínuos de feixe livre, registrar uma provável passagem da cauda. A contagem de vagões é opcional.</p>
+<p><strong>Travamento:</strong> ajustar X pela menor velocidade e maior vão entre veículos. Se a composição puder parar sobre o sensor, exigir confirmação independente da cauda antes de liberar o desvio.</p>
+<p><strong>Trava de ré:</strong> distinguir sentido L→O/O→L do estado de manobra. Em ré, neutro ou sentido desconhecido, cancelar X e inibir chegada, contagem, cauda e liberação baseada nesses eventos. Preservar as leituras para diagnóstico.</p>
+<p>O rearme exige nova aproximação válida. Validar a trava nas duas GARs, inclusive com parada entre vagões e inversão com velocidade zero.</p>
 </article>
 
 
 <article id="velocidade">
 <h2>Locomotivas, composições e velocidade</h2>
-<p><strong>Filosofia adotada:</strong> a velocidade permitida deverá resultar sempre da condição mais restritiva aplicável entre locomotiva, composição/carga, trecho e situação operacional. Valores individuais e tabelas de limites serão tratados como dados de cadastro e parâmetros específicos da EFMN 74, e não como regras gerais do Diário.</p>
-<p>Definidos critérios para o futuro controle de velocidade considerando simultaneamente os limites da locomotiva, da composição ou carga e do trecho percorrido.</p>
-<p>A velocidade efetiva deverá respeitar sempre o menor limite aplicável, inclusive em Estação, pátios, desvios e demais trechos especiais.</p>
-<p>O cadastro de cada locomotiva deverá conter identificação, tipo de tração, limites de velocidade, sons e outros parâmetros operacionais, associados também ao tipo de composição utilizada.</p>
-<p>Foram informados os comprimentos máximos de 20 cm para carros de passageiros e 15 cm para vagões de carga, com distância de 2,5 cm entre vagões. Os vagões de minério e os vagões de óleo medem 10 cm cada. Esses valores serão considerados no cálculo do comprimento das composições e nos <a href="testes-de-ajustes-operacionais.html">Testes de ajustes operacionais</a>. Os comprimentos informados são máximos, não médios. O comprimento da locomotiva e as demais separações aplicáveis deverão ser considerados para obter o comprimento total.</p>
+<p><strong>Filosofia adotada:</strong> a velocidade será sempre limitada pela condição mais restritiva da locomotiva, composição/carga, trecho e situação operacional.</p>
+<p>Cadastrar identificação, tipo de tração, limites de velocidade, sons e parâmetros de cada locomotiva e composição.</p>
+<p>Carros de passageiros: até 20 cm. Vagões de carga: até 15 cm. Minério e óleo: 10 cm. Distância entre vagões: 2,5 cm. Considerar a locomotiva no comprimento total, conforme <a href="testes-de-ajustes-operacionais.html">Testes de ajustes operacionais</a>.</p>
 </article>
 
 <article id="audio">
 <h2>Áudio e efeitos sonoros</h2>
-<p><strong>Filosofia adotada:</strong> os sons deverão acompanhar a situação operacional de cada composição sem interferir indevidamente nas demais. A regra funcional pertence ao Diário. Escolha de mixers, amplificadores, módulos, caixas e arquitetura física de áudio será definida na documentação técnica do sistema de som.</p>
-<p>Definido que buzina, apito, sino e demais efeitos sonoros poderão ser reproduzidos pelos alto-falantes das regiões de acordo com o tipo de locomotiva e a situação operacional.</p>
-<p>Na partida da Estação, o sino deve ser acionado e, após 5 segundos, a locomotiva pode ser energizada.</p>
-<p>Regra de operação simultânea de áudio: cada comando de áudio deve ser associado à composição, à linha e ao AF que o acionou.</p>
-<p>Ao terminar um som, o sistema deve desligar somente o AF ou o som correspondente àquela composição. Não deve ser utilizado o comando “desligar todos os AF” como rotina normal, pois isso poderia interromper o áudio de outra composição em operação simultânea.</p>
-<p>O comando geral de desligamento de todos os AF fica reservado para emergência, reinicialização do sistema ou falha detectada.</p>
-<p>Para permitir sons simultâneos de composições diferentes pela mesma caixa acústica AF, ficou registrado para estudo futuro o uso de mixagem dos sinais de áudio antes da amplificação.</p>
-<p>Permanece em estudo a reprodução simultânea e a mixagem dos sons. Com a definição da GES, a escolha dos módulos, amplificadores, eventual mixer e distribuição dos sinais aos alto-falantes deverá ser detalhada no projeto de áudio antes da compra definitiva dos componentes.</p>
-<p>O repertório inicialmente previsto inclui apitos, buzinas, animais, música nas residências, ruídos de oficina, sons de estação, sinos de igreja, veículos, tratores, pássaros e outros efeitos. A combinação de sons permanece como requisito em estudo, sem arquitetura de mixagem definida.</p>
-<p>Foram registradas as características do módulo buzzer da GA3, conforme a descrição do anúncio do fornecedor: tipo ativo, alimentação de 3,3 a 5 V, três pinos identificados como +B, GND e Sinal, dimensões de 38 × 13 mm, peso anunciado de 6 g, marca genérica e furo para fixação. A tabela do anúncio indica 5 V como tensão recomendada e 5,5 V como limite informado pelo vendedor. Estes dados são especificações anunciadas, ainda não validadas em teste.</p>
-<p>O buzzer ativo produz um tom fixo. O programa da ESP32 poderá controlar a duração, as pausas e a quantidade de bipes para diferenciar avisos. Sua função na GA3 será sinalizar testes e eventos locais, independentemente dos efeitos sonoros reproduzidos pelo sistema de áudio da ferrovia.</p>
-<p>Foi também confirmado o aviso de três bipes no teste isolado do buzzer e na sequência integrada de falha simulada. O aviso indica o término da sequência programada, e a aprovação depende das verificações e do resultado registrado. No teste integrado, o bloqueio impediu novos movimentos e o reconhecimento manual liberou novos comandos sem partida automática. Essa simulação não detecta fisicamente travamento, fio solto ou posição real do desvio.</p>
-<p>Foi criado também o arquivo <code>GES-sino-igreja-distante.wav</code> para reproduzir na Gaveta de Efeitos Sonoros (GES) o sino de uma igreja ao longe.</p>
+<p><strong>Filosofia adotada:</strong> os sons deverão acompanhar cada composição sem interferir nas demais. O projeto da GES definirá os equipamentos e a distribuição.</p>
+<p>Buzina, apito, sino e efeitos serão reproduzidos pelos AF das regiões segundo o tipo de locomotiva e a operação.</p>
+<p>Na partida da Estação, acionar o sino e energizar a locomotiva após 5 segundos.</p>
+<p>Associar cada comando sonoro à composição, linha e AF. Encerrar apenas o som correspondente. Desligar todos os AF somente em emergência, reinicialização ou falha.</p>
+<p>Avaliar a mixagem antes da amplificação para reprodução simultânea de sons no mesmo AF.</p>
+<p>Repertório previsto: locomotivas, estação, oficinas, residências, igreja, animais, veículos e demais efeitos ambientais.</p>
+<p>O buzzer ativo de 3,3 a 5 V da GA3 será usado para avisos locais de testes e falhas. Especificações anunciadas ainda sujeitas a validação.</p>
+<p>Os avisos serão diferenciados por duração, pausas e quantidade de bipes.</p>
+<p>Aprovado o aviso de três bipes e o bloqueio na falha simulada, sem partida automática após reconhecimento. O ensaio não confirma falha mecânica nem posição real do desvio.</p>
+<p>Criado o arquivo <code>GES-sino-igreja-distante.wav</code> para a GES.</p>
 </article>
 
 <article id="identificacao">
 <h2>Identificação das locomotivas e dos vagões</h2>
-<p><strong>Filosofia adotada:</strong> antes de uma operação que dependa de características individuais, o sistema deverá conhecer qual locomotiva está sendo controlada e carregar seu perfil operacional. RFID/NFC, seleção manual ou outra tecnologia são meios de implementação e poderão evoluir sem alterar essa regra central.</p>
-<p>Desenvolvido o conceito de cadastro individual das locomotivas com seus parâmetros de operação.</p>
-<p>As locomotivas poderão ter um ímã ou dois fixado na parte inferior para permitir sua detecção pelos sensores de presença, se for usados sendores Hall,  durante a circulação. O ímã informa a passagem ou presença da composição, mas não identifica sozinho qual locomotiva foi detectada.</p>
-<p>Estudada a identificação automática por tag eletrônica RFID/NFC passiva com UID próprio, associando a leitura ao cadastro da locomotiva no software.</p>
-<p>Mantida também a possibilidade de identificação ou seleção manual da locomotiva pelo tablet antes do início da operação.</p>
-<p>Os dois métodos deverão utilizar o mesmo cadastro e permitir o carregamento do perfil operacional da locomotiva.</p>
+<p><strong>Filosofia adotada:</strong> identificar a locomotiva e carregar seu perfil operacional antes da partida, por RFID/NFC ou seleção manual no tablet, usando o mesmo cadastro.</p>
+<p>Se utilizados sensores Hall, instalar um ou dois ímãs sob a locomotiva para detecção de presença. O ímã não identifica individualmente o veículo.</p>
+<p>A identificação automática utilizará etiqueta RFID/NFC passiva com UID próprio.</p>
 <h3>Teste de RFID na linha de carga</h3>
-<p>Foi proposta a instalação experimental de uma leitora em uma das saídas da linha de carga, onde é possível testar uma composição mista com cinco ou seis tipos de vagão. Da Estação partem apenas trens de passageiros. A instalação de leitoras nas saídas leste e oeste da Estação será avaliada depois.</p>
-<p>Também foi definida a composição para o ensaio: uma locomotiva e seis vagões de modelos diferentes, cada veículo com uma etiqueta de UID fixo e único. A identificação dos sete veículos em movimento será conferida antes da instalação definitiva. Com o modelo e o comprimento cadastrados uma vez por veículo, o software poderá registrar a ordem de passagem, contar os vagões e estimar o comprimento do trem. O reconhecimento do fim da composição ainda será avaliado.</p>
-<p>Para o ensaio será avaliada a <a href="https://www.mercadolivre.com.br/nfc-tags-babiqt-ntag215-fpc-stickers-10mm-round-10pcs/p/MLB2074614020">etiqueta RFID/NFC BABIQT NTAG215 FPC</a>, redonda, flexível e autoadesiva, com 10 mm de diâmetro, em pacote de dez unidades. A fixação sob o vagão e a leitura em movimento com o RC522 ainda serão testadas.</p>
-<p>A quantidade e a posição definitivas das leitoras dependerão dos percursos dos trens de carga e de passageiros. Serão estudadas a alternativa de quatro leitoras e a de duas, uma após D1 e outra após D7.</p>
+<p>Primeiro ensaio RFID previsto em uma saída da linha de carga, com uma locomotiva e seis vagões de modelos diferentes. Depois avaliar as saídas da Estação.</p>
+<p>Cada veículo terá UID único e cadastro de modelo e comprimento, permitindo conferir a ordem, contar os vagões e estimar o comprimento. A detecção da cauda será validada.</p>
+<p>Avaliar a <a href="https://www.mercadolivre.com.br/nfc-tags-babiqt-ntag215-fpc-stickers-10mm-round-10pcs/p/MLB2074614020">etiqueta RFID/NFC BABIQT NTAG215 FPC</a> de 10 mm com o leitor RC522, inclusive leitura em movimento.</p>
+<p>Avaliar duas leitoras, após D1 e D7, ou quatro, de acordo com os percursos de carga e passageiros.</p>
 <h3>Rotinas de segurança a avaliar com RFID</h3>
 <ul>
-<li><strong>Conferir a composição.</strong> Comparar os veículos lidos com a lista da viagem. Cada etiqueta contará uma única vez por passagem, mesmo que o veículo pare sobre a antena. O tablet indicará o veículo sem confirmação ou fora da lista.</li>
-<li><strong>Conferir a contagem do Hall.</strong> Se for adotado um ímã por veículo, comparar as passagens detectadas pelo Hall com os veículos identificados pelo RFID no mesmo trecho. Uma divergência manterá a liberação pendente.</li>
-<li><strong>Proteger o desvio até a passagem da cauda.</strong> Manter o desvio travado e a rota conflitante bloqueada até confirmar todos os veículos e a saída completa do último vagão. A posição da antena será testada considerando a distância entre a etiqueta e a extremidade do vagão nos dois sentidos de circulação.</li>
-<li><strong>Conferir o percurso.</strong> Com leitoras em saídas distintas, comparar o ponto de leitura com a rota autorizada. Se a locomotiva aparecer em uma saída inesperada, acionar o buzzer, identificar a saída no tablet e manter a rota conflitante bloqueada.</li>
+<li><strong>Composição:</strong> conferir os UIDs previstos, sem contagem duplicada, e indicar veículos não confirmados ou fora da lista.</li>
+<li><strong>Hall:</strong> se houver ímã por veículo, comparar as detecções com o RFID. Divergências mantêm o bloqueio.</li>
+<li><strong>Cauda:</strong> proteger os desvios e as rotas conflitantes até confirmar todos os veículos e a saída completa do último vagão.</li>
+<li><strong>Percurso:</strong> comparar o ponto de leitura com a rota autorizada. Leitura inesperada exige aviso e bloqueio.</li>
 </ul>
-<p><strong>Exemplo na linha de carga.</strong> São esperados uma locomotiva e os vagões V1 a V6. A leitora registra a locomotiva, V1, V2, V3, V5 e V6. Mesmo após a passagem de V6, falta confirmar V4. O programa mantém o desvio travado, aciona o buzzer e exibe no tablet “Linha de carga — V4 sem confirmação. Verificar o vagão e a etiqueta.” O operador verifica se V4 ficou no trecho ou se passou sem leitura. A liberação depende da conferência da composição e da saída completa da cauda da área do desvio.</p>
+<p>A ausência de leitura de um vagão manterá o desvio bloqueado até a conferência e a confirmação da saída completa da composição.</p>
 <h3>Sentido de circulação por RFID</h3>
-<p><strong>RFID futuro.</strong> Prever a determinação automática de L→O ou O→L pela ordem em que dois leitores de posições conhecidas identificarem a mesma etiqueta. Manter a seleção manual no tablet como alternativa. Uma inversão entre leitores deve ser informada pelo comando de manobra ou pelo controle de tração.</p>
+<p><strong>RFID futuro:</strong> determinar o sentido pela ordem de leitura do mesmo UID em dois pontos conhecidos. Manter a seleção manual e reconhecer inversões pelo comando de manobra ou tração.</p>
 </article>
 
 <article id="operacao">
 <h2>Operação da Estação e rotas</h2>
-<p><strong>Filosofia adotada.</strong> O operador escolhe no tablet a operação desejada. Quando o sistema identifica a locomotiva por RFID ou outra tecnologia, a rota escolhida determina o sentido autorizado de saída. O tablet exibe esse sentido e só permite ao operador defini-lo no comando manual. Em ambos os casos, o sistema só libera a circulação após confirmar que a posição da composição e o sentido de saída são compatíveis com a rota, verificar as condições de segurança e preparar os desvios necessários. As rotas R1 a R7, os desvios, os sensores, as distâncias e os pontos de parada citados a seguir são parâmetros específicos da EFMN 74 e serão consolidados na Especificação Operacional.</p>
+<p><strong>Filosofia adotada:</strong> o operador escolhe a operação no tablet. O sistema só autoriza a partida com posição, sentido, rota e desvios compatíveis e condições de segurança aprovadas.</p>
 <h3>Opção de alimentação em anel</h3>
-<p>Em cada trecho elétrico de L1 ou L2, dois condutores sob os trilhos alimentam a via por derivações curtas. A e B identificam os fios mesmo quando o Frateschi inverte a polaridade. Para fechar o anel, as duas pontas de A retornam ao borne A da mesma saída de tração e as duas de B ao borne B. A montagem deve preservar as seções isoladas e a independência das saídas dos controladores.</p>
-<p>Nos acessórios, o fio vermelho pode formar um anel com as duas pontas no +5 V da fonte dedicada ao barramento de sensores e LEDs. O preto pode formar outro com as duas pontas no negativo dessa mesma fonte. Os positivos da fonte da GA3 e da fonte do barramento ficam separados. Os anéis dos acessórios são independentes dos trilhos e não alimentam os servos da GA3, que recebem o positivo pelo relé da própria gaveta.</p>
-<p>Foi confirmada a possibilidade de fechar em anel tanto o +5 V quanto o GND do barramento de acessórios, sempre retornando à mesma fonte. A alimentação dos servos permanece condicionada ao relé da respectiva gaveta. O fechamento efetivo dos anéis e a estabilidade das alimentações serão conferidos na instalação.</p>
+<p>A alimentação de L1 e L2 poderá formar anéis independentes, com cada condutor retornando ao mesmo borne do respectivo controlador, preservando o seccionamento.</p>
+<p>O barramento de acessórios +5 V/GND poderá formar anéis retornando à mesma fonte, sem unir positivos de fontes distintas. Os servos permanecem alimentados pelos relés das gavetas.</p>
 <h3>GAR Frateschi e alimentação das linhas L1 e L2</h3>
-<p>Concluída a alimentação dos trilhos de L1 e L2 foram conectados aos respectivos condutores sob a mesa, para reduzir maus contatos e quedas de tensão.</p>
-<p>Também concluída a montagem da GAR Frateschi, com um controlador independente para L1 e outro para L2. As duas linhas permanecem eletricamente independentes. A GAR Frateschi será utilizada nos primeiros testes reais da GA3. Os ensaios de funcionamento e a integração com a GCP ainda serão realizados.</p>
-<p><strong>Optoacopladores (OA).</strong> Foi definido o uso de OA para informar à ESP32 da GCP a polaridade presente nos trilhos de L1 e L2, preservando o isolamento galvânico entre a tração e a eletrônica de controle. O painel poderá indicar, por linha, o sentido comandado L→O ou O→L. A polaridade indica o comando de tração, não comprova o movimento efetivo da locomotiva. Na ausência de tensão ou com leitura incoerente, o sentido deverá ser considerado indeterminado.</p>
-<p>O OA não realiza a transferência de uma locomotiva entre L1 e L2. Essa passagem exige solução própria de seccionamento e comando de tração, sem interligação indevida das saídas dos dois controladores. O procedimento e a proteção elétrica serão definidos e testados antes de autorizar a transferência.</p>
+<p>Concluída a alimentação dos trilhos de L1 e L2 por condutores sob a mesa.</p>
+<p>Concluída a montagem da GAR Frateschi, com controladores independentes para L1 e L2. Será usada nos primeiros testes da GA3.</p>
+<p><strong>Optoacopladores (OA):</strong> indicarão à GCP a polaridade e o sentido comandado de cada linha, com isolamento galvânico. Sem tensão ou leitura coerente, o sentido é indeterminado. A polaridade não comprova movimento.</p>
+<p>A transferência entre L1 e L2 exigirá solução própria de seccionamento e tração, sem interligação indevida dos controladores. O OA não realiza essa transferência.</p>
 <h3>Rotas operacionais</h3>
-<p>Foram oficializadas sete rotas operacionais, R1 a R7. R1 e R2 operam no sentido Leste → Oeste, R4 e R5 no sentido Oeste → Leste, R3 executa R1 seguida de R2 e R6 executa R4 seguida de R5.</p>
-<p>A R7 foi definida como Modo Aleatório Inteligente, em execução contínua até o comando FINALIZAR.</p>
-<p>As rotas R1 a R7 executam continuamente e somente encerram após FINALIZAR, concluindo antes o percurso em andamento.</p>
-<p>Na finalização, trem de passageiros estaciona na Estação e trem de carga na Linha L6, situada entre D1 e D7.</p>
-<p>Para estacionamento de carga no sentido LO, D7 encaminha a composição à L6. No sentido OL, D1 executa esse encaminhamento. Em ambos os casos, a locomotiva passa pelo S18 e para 40 cm depois dele.</p>
-<p>O modo manual mantém a decisão de movimentação nas mãos do operador, enquanto o sistema continua controlando automaticamente desvios, sensores, alarmes e segurança.</p>
-<p>A composição poderá ser posicionada manualmente em qualquer ponto da ferrovia, que passa a ser considerado o ponto inicial válido. O operador deverá identificar a posição, determinar o sentido, apresentar somente rotas compatíveis e bloquear as incompatíveis.</p>
-<p>Após confirmação da rota, o sistema posicionará automaticamente os desvios, executará a verificação final de segurança e somente então iniciará a circulação.</p>
-<p>Ficou decidido que novas rotas somente serão estudadas após a construção completa da ferrovia e os testes operacionais das rotas R1 a R7.</p>
+<p>Oficializadas as rotas R1 e R2 (Leste→Oeste), R4 e R5 (Oeste→Leste), R3 (R1 + R2) e R6 (R4 + R5).</p>
+<p>R7: Modo Aleatório Inteligente.</p>
+<p>R1 a R7 serão contínuas. FINALIZAR encerra a rota após concluir o percurso em andamento.</p>
+<p>Após FINALIZAR, passageiros estacionam na Estação e cargas na L6, entre D1 e D7.</p>
+<p>O trem de carga acessará L6 por D7 no sentido LO e por D1 no sentido OL. Parada a 40 cm após S18.</p>
+<p>No modo manual, a movimentação é comandada pelo operador e a automação preserva as funções de proteção.</p>
+<p>A composição poderá iniciar em qualquer ponto identificado. O sistema apresentará somente as rotas compatíveis com a posição e o sentido.</p>
+<p>Após confirmação da rota, posicionar os desvios e verificar a segurança antes da partida.</p>
+<p>Novas rotas somente serão estudadas após concluir a construção e os testes de R1 a R7.</p>
 <h3>Seleção A/0/D na GCP</h3>
-<p>Foi proposta a adoção de uma chave de três posições para selecionar o modo de tração. Posição A: habilita exclusivamente a GAR Frateschi (analógica). Posição 0: desenergiza a tração, mantendo a automação ativa. Posição D: habilita exclusivamente a GAR Digital (DCC). As ESP32, os sensores, os servos e os demais circuitos de controle continuam independentes da seleção da tração. O intertravamento e a comutação deverão ser validados de modo a impedir a ligação simultânea das duas GARs aos trilhos.</p>
-<p>Definida a regra de transição do modo Analógico para o modo Digital: desenergizar a tração na passagem pela posição 0, conferir o desligamento da saída analógica e confirmar a seleção do sistema Digital/DCC antes de liberar a tração. Retirar o travamento especial dos desvios imposto pelo modo Analógico somente após a confirmação do modo selecionado.</p>
-<p>Na mudança para o modo Digital, os desvios deverão permanecer fisicamente na posição em que se encontravam, sem retorno automático às posições normais. Após a confirmação do modo Digital, ficam liberados para operação normal conforme as regras de segurança vigentes.</p>
-<p>No modo Digital/DCC, deverá existir um travamento de segurança que impeça a partida até que estejam definidos a locomotiva, sua posição inicial e o sentido de movimento. Somente depois dessa identificação o sistema poderá carregar o perfil operacional da locomotiva e avaliar as condições para movimentação.</p>
-<p>Se a composição estiver fora da Estação, o sistema deverá preparar seu retorno automático ao local determinado pelo operador, verificando sensores, sentido, desvios pertinentes e demais condições de segurança. Ao chegar ao local determinado, a composição permanecerá parada enquanto o sistema executa as verificações necessárias. Somente então serão apresentadas ao operador as rotas compatíveis para escolha e posterior comando de partida.</p>
-<p>Essa regra representa a filosofia de liberação de uma composição no modo DCC. O percurso exato de retorno, sensores envolvidos, desvios e posições DI/AC serão definidos na Especificação Operacional da EFMN 74.</p>
+<p>Chave A/0/D: A habilita apenas a GAR Frateschi, 0 desenergiza a tração e D habilita apenas a GAR Digital (DCC). A automação permanece ativa.</p>
+<p>A passagem de A para D exige desenergizar a tração em 0, confirmar a desconexão analógica e o intertravamento antes da liberação digital.</p>
+<p>Os desvios mantêm sua posição física durante a mudança de modo. Retirar o travamento especial analógico somente após confirmar D.</p>
+<p>No modo DCC, bloquear a partida até identificar a locomotiva, sua posição inicial e o sentido.</p>
+<p>Se estiver fora da Estação, retornar automaticamente ao local determinado pelo operador, após verificar sensores, sentido e desvios. Na chegada, parar para verificações e apresentar somente rotas compatíveis.</p>
+<p>Os percursos, sensores e posições DI/AC serão consolidados na Especificação Operacional.</p>
 <h3>Dados de partida no tablet</h3>
-<p>Na primeira versão digital, o operador identificará a locomotiva e informará a posição inicial e o sentido de saída. O software verificará os dados e apresentará as rotas compatíveis após as verificações de segurança e, quando aplicável, o retorno ao local determinado pelo operador. Quando utilizada, a quantidade de vagões será informada uma única vez para estimar o comprimento da composição e, se for adotado um ímã por vagão, conferir a contagem pelos sensores Hall.</p>
-<p>Após a validação do RFID para leitura antes da partida, a identificação automática da locomotiva será o padrão. Com a locomotiva identificada por RFID, a rota escolhida determinará o sentido autorizado de saída. O tablet exibirá esse sentido. Em caso de falha de leitura, o tablet avisará o operador e habilitará automaticamente a entrada manual dos dados afetados, inclusive o sentido, quando necessário. A partida continuará sujeita às verificações de segurança da rota.</p>
-<p>Após o início do movimento, será testada a confirmação do sentido pela ordem de duas leituras da mesma locomotiva. Com o Hall (ou IV) a oeste e a leitora RFID a leste, Hall (ou IV) → RFID indica circulação de oeste para leste. RFID → Hall (ou IV) indica o sentido inverso. O programa comparará o sentido detectado com o autorizado pela rota. A associação das leituras será testada nos dois sentidos.</p>
+<p>Na primeira versão DCC, informar manualmente locomotiva, posição e sentido. Quando necessário, informar a quantidade de vagões uma única vez para estimar comprimento e conferir a contagem.</p>
+<p>Após validação do RFID, a rota escolhida determinará o sentido autorizado, exibido no tablet. Falha na identificação habilitará a entrada manual com aviso e verificações de segurança.</p>
+<p>Validar o sentido pela sequência Hall/IV e RFID da mesma locomotiva, comparando-o ao autorizado pela rota.</p>
 <h3>R8 configurável — proposta para o pátio de cargas</h3>
-<p>Para uma futura oitava rota, o operador deverá configurar no tablet a quantidade de voltas, o percurso de cada volta e o ponto de parada final antes da saída do pátio de cargas. Exemplo com três voltas:</p>
+<p>Na proposta R8, o operador configurará no tablet a quantidade de voltas, o percurso de cada volta e a parada final. Exemplo:</p>
 <ol><li>Primeira volta pela L2.</li><li>Segunda volta pela L1.</li><li>Terceira volta com início na L1 e passagem para a L2 durante a mesma volta.</li></ol>
-<p>Na proposta, a primeira passagem da locomotiva pelo ponto de referência inicia a contagem. Cada retorno a esse ponto após cumprir o percurso previsto encerra uma volta. A Especificação Operacional deverá definir a referência, os percursos e sentidos possíveis, os desvios, a sequência de sensores e a manobra de encerramento. O ponto de parada final deverá ser determinado na configuração da R8.</p>
-<p>O software deverá verificar a sequência completa antes da partida. Os testes de ajustes operacionais deverão conferir a contagem desde a saída, a transição L1 → L2 dentro da terceira volta, o bloqueio dos desvios até a passagem da cauda e o encerramento no ponto de parada configurado após a última volta. O Manual do Operador será atualizado quando o procedimento estiver definido. A R8 aguarda validação do traçado e dos pontos de detecção.</p>
+<p>Contar as voltas pela passagem em um ponto de referência, após cumprir cada percurso. Definir os parâmetros na Especificação Operacional.</p>
+<p>Validar toda a sequência antes da partida, as transições entre linhas, o bloqueio até a cauda e o ponto de parada final. A R8 permanece em estudo.</p>
 </article>
 
 <article id="interfaces">
 <h2>Tablets, TV e sinótico</h2>
-<p><strong>Filosofia adotada:</strong> as interfaces deverão apresentar ao operador somente comandos e informações coerentes com o estado real da ferrovia, mantendo separadas as funções de operação, visualização, diagnóstico e segurança. Quantidade de telas, distribuição de botões e desenho final pertencem à Especificação da Interface e poderão evoluir durante o desenvolvimento.</p>
-<p>A interface do Tablet de Controle de Mão será composta por duas telas.</p>
-<p>A Tela 1 exibirá o desenho da ferrovia, LEDs indicadores e os comandos D1 a D20 para acionamento manual dos desvios, seguindo a identificação visual simplificada adotada no layout.</p>
-<p>A Tela 2 concentrará seleção de rotas, Emergência, Teste/Rearme, Silenciar Alarme, Finalizar, seleção Passageiros/Carga, comandos manuais futuros, diagnósticos, configurações e histórico de eventos. A navegação entre as telas será feita por ← e →.</p>
-<p>Os comandos e a comunicação com o Tablet de Controle de Mão e com a TV permanecem centralizados na GCP, que terá duas ESP32. A divisão das funções e as interligações entre as placas serão definidas no projeto da GCP.</p>
+<p><strong>Filosofia adotada:</strong> apresentar ações coerentes com o estado da ferrovia, separando operação, visualização, diagnóstico e segurança.</p>
+<p>O Tablet de Controle de Mão terá duas telas:</p>
+<p><strong>Tela 1:</strong> sinótico, LEDs e comandos manuais D1 a D20.</p>
+<p><strong>Tela 2:</strong> rotas, EMERGÊNCIA, TESTE/REARME, SILENCIAR ALARME, FINALIZAR, Passageiros/Carga, comandos, diagnósticos, configurações e histórico. Navegação por ← e →.</p>
+<p>Tablet e TV serão atendidos pela GCP, que terá duas ESP32. Definir a divisão de funções e comunicação.</p>
 <h3>Comunicação entre a GA3 e a GCP</h3>
-<p>O primeiro ensaio usará a rede Wi-Fi dedicada da ferrovia. O rádio integrado dispensa GPIO, USB e condutor de comunicação. Os sensores Hall oi IV continuam nas entradas digitais. No ESP32 clássico, o Wi-Fi restringe as leituras analógicas pelo ADC2 (Conversoe Analógico-Digital 2).</p>
-<p>A gaveta responsável pelo sensor registrará localmente cada passagem. O primeiro ensaio de comunicação poderá utilizar S10, da GA3. S2 pertence à GA1. Quando for implantado o controle de fronteira, a GCP manterá a rota bloqueada até receber a confirmação da passagem esperada da gaveta responsável. Reservar espaço na GA3 para um sindal caso os testes indiquem a necessidade de comunicação por cabo. Nesse caso, avaliar RS-485 com a mesma regra de bloqueio.</p>
-<p id="padrao-mensagens"><strong>Padrão de avisos e mensagens ao operador:</strong> o buzzer da GA3 poderá emitir o mesmo sinal sonoro para diferentes falhas. A identificação do problema será apresentada no tablet. A ESP32 da área comunicará a ocorrência à GCP, responsável por encaminhar a mensagem ao tablet. Esse procedimento será adotado como padrão das mensagens de falha do sistema.</p>
-<p>Cada mensagem deverá apresentar a área e o equipamento envolvidos, o problema efetivamente detectado, as possíveis causas, as verificações ou ações sugeridas e o procedimento para novo teste e eventual liberação. O texto deverá ser claro e separar o fato detectado das hipóteses de causa. Não deverá afirmar uma falha física que o sistema não tenha meios de confirmar, como fio de servo solto ou posição real de um desvio sem confirmação física.</p>
-<p><strong>Exemplo de mensagem prevista:</strong> “GA3 — Passagem esperada não detectada no S12. Possíveis causas: trem parado antes do sensor, ímã fora de posição ou falha na conexão do sensor. O que fazer: verificar a posição do trem. Se ele passou pelo S12, conferir o ímã e, com a alimentação desligada, as conexões do sensor. Depois: executar TESTE/REARME. A circulação somente será liberada se as verificações de segurança forem aprovadas.” Esse exemplo depende da implementação e validação da lógica de sequência e dos critérios de detecção. Não representa uma função já testada.</p>
-<p>A TV poderá ser ligada a qualquer momento. O sistema deverá identificá-la, testar a comunicação e enviar automaticamente o painel sinótico. Falha de comunicação com a TV será registrada e informada ao operador, mas não impedirá a operação.</p>
-<p>O desenho do sinótico será preparado em SVG, com elementos identificáveis para linhas, desvios, sensores, regiões, indicadores e botões, permitindo alteração dinâmica de estados e destaque da rota selecionada.</p>
-<p>O tablet Apple que seria utilizado no projeto está danificado e foi descartado. A escolha de um substituto de menor custo, adequado ao painel de operação, permanece pendente.</p>
+<p>Utilizar a rede Wi-Fi dedicada no primeiro ensaio. As entradas Hall/IV são digitais. No ESP32 clássico, considerar a restrição do ADC2 com Wi-Fi ativo.</p>
+<p>Registrar passagens localmente. A GCP bloqueará a rota enquanto não receber a confirmação esperada. Primeiro ensaio em S10. Avaliar RS-485 e reserva de sindal se o Wi-Fi não atender.</p>
+<p id="padrao-mensagens"><strong>Padrão de avisos e mensagens ao operador:</strong> a ESP32 da área comunica a falha à GCP, que a apresenta no tablet. Um mesmo aviso sonoro poderá sinalizar falhas diferentes.</p>
+<p>Informar qual falha foi detectada, onde ocorreu, possíveis causas, ações corretivas e TESTE/REARME. Distinguir fatos confirmados de hipóteses.</p>
+<p><strong>Exemplo:</strong> GA3 — Passagem não detectada em S12. Verificar a composição, o ímã e, com alimentação desligada, as conexões. Executar TESTE/REARME após correção. Exemplo ainda não validado.</p>
+<p>A TV receberá automaticamente o sinótico após identificação e teste de comunicação. Falha de comunicação será informada, sem bloquear a operação.</p>
+<p>Preparar o sinótico em SVG com linhas, desvios, sensores, indicadores e rotas com estados dinâmicos.</p>
+<p>Descartado o tablet Apple danificado. Permanece pendente a escolha do substituto.</p>
 </article>
 
 <article id="sinaleiros">
 <h2>Sinaleiros e iluminação</h2>
-<p><strong>Filosofia adotada:</strong> a sinalização deverá refletir as condições de rota e segurança, enquanto a iluminação deverá ser controlável de forma setorizada e independente das funções críticas de circulação. Quantidades de sinais, resistores, módulos e ligações registradas permanecem como detalhes específicos do projeto eletrônico da EFMN 74.</p>
-<p>Adotada a sigla SI para identificação dos sinaleiros, com identificação vinculada à região, como SI01ES, SI02AG e SI01TU.</p>
-<p>Os AMVs de transição entre L1 e L2, nos sentidos LO e OL, utilizarão inicialmente quatro sinais por AMV, totalizando oito sinais principais no trecho do Túnel.</p>
+<p><strong>Filosofia adotada:</strong> sinaleiros refletem rota e segurança. A iluminação será setorizada, independente das funções críticas de circulação.</p>
+<p>Sinaleiros identificados pela sigla SI e região, como SI01ES, SI02AG e SI01TU.</p>
+<p>Previstos quatro sinais por AMV de transição L1/L2, totalizando oito sinais principais no Túnel.</p>
 <div style="display:flow-root;">
 <figure style="float:left;clear:left;width:40%;max-width:380px;margin:0 1em .6em 0;">
 <img src="iluminacao-leds-natal.png" alt="Barramento e ligações dos LEDs dos sinaleiros e dos LEDs de Natal reaproveitados" style="display:block;width:100%;height:auto;">
 <figcaption>Barramento e ligações dos LEDs dos sinaleiros e de Natal. O resistor dos LEDs reaproveitados ainda deverá ser definido.</figcaption>
 </figure>
-<p>Para os LEDs dos sinaleiros, foi previsto barramento local de +5 V e GND, resistor de 330 Ω em série e um fio individual de comando. Essa previsão não define o resistor dos LEDs de Natal a serem reaproveitados, cujo valor permanece pendente.</p>
+<p>Sinaleiros: barramento +5 V/GND, resistor de 330 Ω e comando individual. O resistor para LEDs de Natal será definido separadamente.</p>
 </div>
 <div style="display:flow-root;">
 <figure style="float:left;clear:left;width:40%;max-width:380px;margin:0 1em .6em 0;">
 <img src="controle-iluminacao-pwm.png" alt="Exemplo de controle de brilho de LED por PWM com Arduino Uno e potenciômetro" style="display:block;width:100%;height:auto;">
 <figcaption>Exemplo ilustrativo de controle de brilho por PWM com Arduino Uno. Não corresponde ao esquema elétrico definitivo da EFMN 74.</figcaption>
 </figure>
-<p>Previsto o uso do módulo PCA9685 para iluminação de casas, galpões, postes, efeitos de iluminação e controle de brilho por PWM. Com o cancelamento da gaveta dedicada de Iluminação e Som, os componentes de iluminação serão distribuídos entre GA1, GA2 e GA3 conforme a área física correspondente.</p>
+<p>Previsto PCA9685 para iluminação e PWM. Cancelada a gaveta de Iluminação e Som. Distribuir os componentes de iluminação entre GA1, GA2 e GA3.</p>
 </div>
-<p>Foram recebidos dez módulos anunciados como Dual MOSFET, destinados ao comando da iluminação. A etiqueta informa alimentação de 5 a 36 V.</p>
 <div style="display:flow-root;overflow:hidden">
 <img alt="Conexões do módulo MOSFET da GA3" data-arquivo="conexoes-mosfet.png" style="float:left;width:46%;max-width:460px;height:auto;margin:0 1.2rem 0.7rem 0" src="data:image/jpeg;base64,
 /9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQCAwMDAgQDAwMEBAQEBQkGBQUFBQsICAYJDQsNDQ0LDAwOEBQRDg8TDwwMEhgSExUWFxcXDhEZGxkWGhQWFxb/2wBDAQQEBAUFBQoGBgoWDwwPFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhb/wAARCAPoBdwDASIAAhEBAxEB/8QAHQABAAEEAwEAAAAAAAAAAAAAAAECBwgJAwUGBP/EAHYQAAECBAMEBAYHDQobCAECBwEAAgMEBREGByEIEjFBE1FhcQkUIoGR0RUyUpWhsdIWFxgjM0JikpSys8HTNlZXcoKTlqK04RkkJSY0NTdDREVGU1RVY2RzdHV2g4SFo6TC4icoR2VmhsPwOPHE1Cml40hnpv/EABwBAQABBQEBAAAAAAAAAAAAAAABAgMEBQYHCP/EAEsRAAIBAgIDCQ0FBgYCAwEBAAABAgME
@@ -848,59 +832,56 @@ t7YqLH3RU63Q3QEWI+uKa+6Kk6ogIsb+2KkjX2xS3MoLFARY39sUseTip7EGiAix90UsfdFSU5aICCHW
 RLlAQeKq8yp0CqHegKTopuiIBdNERAE0REAPHRRoiIAnciICbiyi/aiICSQgPciIAVHoREA0U37URAAbBQOPFEQDRNERAS3ggNkRARx4lTpZEQC4UHzIiAedToCiIBwREQAKERANFN+5EQEcU4c0RATeyEoiAcBqo86IgJ0siIgHYhNkRALpwNgiIAU5cURACUBREBHNSiIAl9ERAAdEREA0TREQEedTdEQC6EglEQEHipuiICDZTdEQEDTgh1REBJ0QIiAaXS+nFEQEBSiIBdQURASNE0uiIBpdL6oiAaJdEQEa9am+iIgJvoouLoiAHvTSyIgAKm44IiAjzqTa3FEQEA9akFEQEGyX6kRADYlToiICL6ILAIiAHRBqERAQU86IgCquOCIgIvqhKIgF9EGiIgCjgiICeKIiAgqQQiIATZERAOIREQEDrU3REBGiXREA160HHiiIAb34qW6IiAjnxUkoiAaWQWsiIBpZLoiAXUedEQDil0RAOSk8ERAR
 yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXREAFkuiICOSkHREQEaXU6HgiIBdLoiAgeZSesIiAC3NRfXiiICbjmhtZEQEBERATdAiIAbIURAQD1qbj/6URAf/9k=
 ">
-<p><strong>Conexões do módulo MOSFET da GA3.</strong> O desenho identifica as ligações de alimentação, de saída para a carga e de comando da ESP32. Na gaveta, os fios que seguem para a iluminação passam pelo conector X2.</p>
-<p>Foram instalados quatro módulos Mosfet na base de MDF da GA3, com fixação suspensa e organização das conexões. As lâmpadas ainda não estavam disponíveis. Permanecem pendentes os ensaios de acionamento e funcionamento na maquete com as cargas reais.</p>
-<p>O Mosfet 1 foi aprovado no teste com resistor de 4,7 kΩ entre OUT+ e OUT−. O programa no GPIO26 alternou três segundos ligado e três segundos desligado. Foram medidos 4,91 V na entrada, 4,91 V na saída ligada e 0 V na saída desligada, com o indicador do módulo piscando conforme o programa. Essa aprovação se limita ao ensaio com resistor. </p>
-<p>Foi decidido reaproveitar individualmente LEDs de um cordão de Natal, separados da placa original e deixando aproximadamente 5 cm de fio em cada terminal. A placa original, ligada diretamente à tomada, não será utilizada na GA3. A polaridade deverá ser identificada e cada LED testado com resistor em série, cujo valor definitivo ainda não foi estabelecido. As saídas dos Mosfets para os LEDs passam pelo conector identificado como X2.</p>
-<p>Os quatro módulos Mosfet foram aprovados nos testes de acionamento em bancada. As medições verificaram aproximadamente 4,9 V na saída ligada e 0 V na saída desligada, depois da correção da ligação GND comum. O registro completo dos procedimentos e do código está disponível em <a href="GA3-Testes-dos-4-modulos-Mosfets.html">GA3 — Testes dos 4 módulos Mosfets</a>, na Biblioteca / Programas da ESP32. A aprovação não dispensa os testes posteriores com as cargas reais de iluminação.</p>
+<p><strong>Conexões do módulo MOSFET da GA3.</strong> Os fios de saída para a iluminação passam pelo conector X2.</p>
+<p>Instalados os quatro módulos MOSFET na GA3, com fixação suspensa.</p>
+<p>Decidido reaproveitar os LEDs do cordão de Natal individualmente, sem utilizar a placa original ligada à rede. Identificar polaridade e dimensionar resistores.</p>
+<p>Os quatro módulos MOSFET foram aprovados em bancada (saída ligada ≈ 4,9 V e desligada 0 V). Falta validar as cargas reais. Consultar <a href="GA3-Testes-dos-4-modulos-Mosfets.html">GA3 — Testes dos 4 módulos Mosfets</a>.</p>
 </div>
 </article>
 
 
 <article id="inicializacao">
 <h2>Inicialização, testes e liberação</h2>
-<p><strong>Filosofia adotada:</strong> energizar o sistema de controle não significa liberar imediatamente a circulação. Antes da liberação da via, o sistema deverá executar verificações de segurança, distinguir falhas bloqueantes das não bloqueantes e somente permitir a operação quando as condições necessárias estiverem atendidas. A lista exata de testes, limites e critérios será consolidada no Procedimento de Inicialização e Operação e no Plano de Testes da EFMN 74.</p>
-<p>Na inicialização, a alimentação geral disponibilizará energia ao sistema conforme o projeto da GCP. A tração permanecerá bloqueada até a aprovação das verificações aplicáveis ao modo de operação. A energização geral não equivale à autorização de partida de locomotivas.</p>
+<p><strong>Filosofia adotada:</strong> energizar o controle não libera a tração. Somente testes de segurança aprovados autorizam a circulação.</p>
 <h3>Alimentação geral, segurança e rearme</h3>
-<p>Foi definida a proposta de alimentação geral com proteção de entrada, DPS e nobreak SMS de 600 VA, seguida do conjunto de desligamento de segurança e distribuição. Foi medida a tensão da rede residencial: 115 V. Foi revisto o diagrama de alimentação geral para registrar a sequência proposta: rede de 115 V, conjunto de sobrepor com disjuntor de 10 A e tomada incorporada, DPS de encaixe nessa tomada, nobreak SMS, chave mecânica de segurança NF e conjunto de comando e distribuição com proteções individuais para GCP, GA1, GA2, GA3, GAR e GES. A chave de segurança fica eletricamente após o nobreak. Sua atuação deverá desligar os circuitos a jusante também durante a falta da rede. A montagem definitiva e as especificações dos dispositivos dependem de conferência no Projeto Elétrico. Prever, se necessária, outra chave de segurança em série no circuito de comando, sem alterar a exigência de rearme manual.</p>
-<p>Ficou definido que o rearme mecânico da chave de segurança não deverá religar a maquete automaticamente. Um botão LIGA, com comando de retenção (selo), será necessário para nova energização. O LED verde indicará a maquete energizada. Após a atuação da proteção ou a interrupção da alimentação, a próxima partida deverá obedecer à mesma sequência de inicialização e testes de segurança do início do dia, sem retomada automática da circulação. O circuito de comando, os contatos e as características nominais do relé ou contator deverão ser verificados antes da instalação.</p>
-<p>Ao colocar o nobreak SMS em carga, observou-se inicialmente o LED vermelho fixo, sem bipe. Em ensaio posterior com uma lâmpada LED de 15 W, o nobreak emitiu bipes ao ser desligado da tomada e sustentou a carga por apenas 24 segundos, até o desligamento do LED. A autonomia não foi aprovada. Ficou decidido repetir o ensaio após 24 horas de recarga, registrando a carga utilizada, o tempo de autonomia, os bipes e os LEDs. O procedimento está em <a href="teste-bateria-nobreak-sms.html">Teste de autonomia da bateria do nobreak SMS</a>.</p>
+<p>Rede medida: 115 V. Projeto proposto: disjuntor de 10 A, DPS, SMA (nobreak SMS de 600 VA), chave NF de segurança após o nobreak, atuante inclusive na falta da rede, e proteções individuais para GCP, GA1, GA2, GA3, GAR e GES.</p>
+<p>O rearme da chave não religará a maquete. Botão LIGA com selo e LED verde indicarão nova energização. Repetir a inicialização após falha ou interrupção. Validar o circuito e o relé de segurança.</p>
+<p>DPS aprovado. SMA SMS µST600Bi de 600 VA reprovado: autonomia de 24 s com lâmpada LED de 15 W e 22 s após recarga de 24 h. Encaminhar à assistência técnica. Consultar <a href="teste-bateria-nobreak-sms.html">Teste de autonomia da bateria do nobreak SMS</a>.</p>
 <h3>Alimentação provisória da GA3</h3>
-<p>Enquanto a GCP não estiver operacional, foi adotada uma solução provisória para permitir os testes da GA3 na maquete: utilizar a fonte de 5 V/10 A da GA3 para alimentar também os barramentos de +5 V e GND. Os servos continuam recebendo o positivo por meio do relé da própria gaveta, sem ligação direta ao barramento geral de acessórios. A solução destina-se aos testes desta etapa e não altera o projeto definitivo de alimentação. Na passagem à configuração definitiva, retirar a ligação provisória, manter separados os positivos das fontes independentes e conferir a alimentação, o GND comum de baixa tensão e as proteções antes da energização.</p>
-<p>As soluções provisórias adotadas para antecipar os testes deverão ser identificadas no registro de montagem, diferenciadas do projeto definitivo e revistas na integração das gavetas com a GCP.</p>
+<p>A fonte de 5 V/10 A da GA3 alimenta provisoriamente os barramentos de acessórios. Os servos permanecem pelo relé da gaveta. Retirar a ligação provisória na integração da GCP, preservando a separação dos positivos e o GND comum.</p>
 <h3>Fonte de 24 V, conversor buck e alimentação de 5 V</h3>
-<p>Foram testados, sem carga, uma fonte de 24 V/10 A e um conversor buck. A rede apresentou 124 V durante o ensaio. Após selecionar a entrada de 110 V, a fonte forneceu 23,6 Vcc ao buck, cuja saída apresentou valores próximos de 12 V durante os ajustes. Ainda falta validar a saída de 5 V, a limitação de corrente e o funcionamento sob carga.</p>
-<p>Para o barramento GND/+5 V, foi dada preferência a uma fonte dedicada de 5 Vcc, dimensionada para o consumo dos acessórios e compatível com a rede de 115 V. Essa solução dispensa o buck e o PWM para alimentação fixa. Os servos continuam alimentados pelos relés das gavetas. A compra do reostato foi adiada.</p>
-<p>O conjunto fonte de 24 V e buck poderá ser aproveitado na GES ou, após validação sob carga, no barramento de 5 V. A aplicação definitiva permanece em estudo. Os detalhes estão em <a href="teste-fonte-24v-buck.html">Teste em bancada da fonte de 24 V e do conversor buck</a>.</p>
+<p>Fonte de 24 V/10 A e buck ensaiados sem carga (23,6 V na entrada do buck). A validação sob carga ainda está pendente.</p>
+<p>Preferência por fonte dedicada de 5 V para o barramento de acessórios, sem buck ou PWM. Compra do reostato adiada.</p>
+<p>Avaliar a utilização do conjunto na GES ou no barramento, após validação. Consultar <a href="teste-fonte-24v-buck.html">Teste em bancada da fonte de 24 V e do conversor buck</a>.</p>
 
 <h3>Testes automáticos de inicialização e segurança</h3>
-<p>Está prevista uma rotina de autodiagnóstico na inicialização e nos testes automáticos. Ela verificará o funcionamento das ESP32, a comunicação Wi-Fi, os sensores Hall e IV, os comandos dos servos SG90, as alimentações e as condições de curto entre trilhos e sobrecorrente, de acordo com os dispositivos de monitoramento e proteção efetivamente instalados. A programação e a validação dessas verificações permanecem pendentes. A resposta ao comando do servo não comprova a posição física do desvio.</p>
-<p>Os testes específicos da GA3 passaram das conferências de montagem aos ensaios energizados e funcionais de bancada. O documento “<a href="GA3-guia-de-instalacao.html">GA3 — Guia de instalação</a>” reúne os testes fundamentais, os procedimentos de instalação na maquete e os registros necessários ao desenvolvimento do software. Os testes finais da GA3 serão realizados após a instalação dos componentes na maquete. A preparação dos roteiros não representa execução ou aprovação dos testes ainda pendentes.</p>
-<p>Cada desvio, identificado no padrão Dx, deverá ser comandado para DI e AC durante o teste, aguardando-se o tempo necessário ao movimento e registrando-se a posição como comandada. Não haverá, inicialmente, sensores Hall ou IV dedicados para confirmação física de DI ou AC em todos os desvios. Falhas bloqueantes impedirão a operação.</p>
-<p>Também serão testados painel, mensagens, alarmes, TESTE/REARME e EMERGÊNCIA. Falha do botão EMERGÊNCIA impede a operação. Falhas de LEDs, indicadores, alto-falantes e alarmes sonoros serão registradas, mas são classificadas como não críticas.</p>
-<p>Antes de energizar a via, o sistema verificará ausência de curto e sobrecorrente, o estado dos sensores disponíveis e a coerência das posições comandadas dos desvios com as condições de segurança conhecidas pelo sistema. Somente após aprovação completa os trilhos serão energizados e será apresentada a mensagem “FERROVIA LIBERADA PARA OPERAÇÃO”.</p>
-<p>No modo Digital/DCC, a aprovação dos testes gerais da ferrovia não elimina o travamento específico de partida da composição: locomotiva, posição inicial e sentido deverão estar definidos e, quando a composição estiver fora da Estação, deverá ser concluído o retorno seguro ao local determinado pelo operador antes da apresentação das rotas disponíveis.</p>
-<p>Todos os eventos relevantes serão registrados com data, hora, região, equipamento, descrição e resultado da operação.</p>
-<p>Foi preparado o documento <a href="registro-e-analise-dos-testes-operacionais.html">Registro e análise dos testes operacionais</a>, em Documentação / Testes e segurança. A ESP32 principal da GCP deverá gerar automaticamente os registros de eventos e os resultados dos testes em arquivos CSV, armazenados localmente em cartão microSD. O tablet deverá oferecer o botão “Exportar resultados”, para salvar os arquivos na pasta “EFMN 74 — Resultados dos testes”, com nomes como <code>teste-0001-GA3.csv</code>. O registro deverá permitir analisar os ensaios, identificar falhas, comparar resultados e verificar a eficácia das correções. A instalação do módulo microSD, a geração e a exportação dos arquivos ainda serão implementadas e testadas.</p>
-<p>Conforme o <a href="#padrao-mensagens">padrão de avisos e mensagens ao operador</a>, silenciar o buzzer não deverá apagar a mensagem nem retirar um bloqueio de segurança. O reconhecimento do aviso não comprova a correção do problema. Após as verificações e correções indicadas, o operador deverá executar TESTE/REARME. A liberação dependerá da aprovação das verificações de segurança aplicáveis, sem partida automática pelo simples reconhecimento ou rearme.</p>
-<p>Nos testes do software definitivo, deverão ser verificadas a correspondência entre a ocorrência detectada e a mensagem exibida, a apresentação das possíveis causas e ações sugeridas, a atuação do buzzer, o silenciamento sem perda do aviso ou do bloqueio e o resultado do TESTE/REARME. O histórico deverá registrar também as ações do operador, o resultado do novo teste e a situação final da ocorrência. Esse procedimento permanece como requisito para desenvolvimento e validação.</p>
+<p>Autodiagnóstico previsto: ESP32, Wi-Fi, Hall/IV, servos SG90, alimentações, curto entre trilhos e sobrecorrente, conforme os dispositivos efetivamente instalados.</p>
+<p>O <a href="GA3-guia-de-instalacao.html">GA3 — Guia de instalação</a> reúne os testes de montagem, procedimentos e resultados. A liberação integral depende dos ensaios na maquete.</p>
+<p>Testar DI e AC dos desvios, registrando posição comandada, sem presumir confirmação física. Falhas bloqueantes impedem a operação.</p>
+<p>Testar painel, alarmes, mensagens, TESTE/REARME e EMERGÊNCIA. Falha da EMERGÊNCIA bloqueia a operação. Falhas de LEDs, indicadores e áudio são registradas como não críticas.</p>
+<p>Somente energizar os trilhos após aprovação dos testes aplicáveis de curto, sobrecorrente, sensores e desvios. Exibir “FERROVIA LIBERADA PARA OPERAÇÃO”.</p>
+<p>No DCC, a liberação geral não dispensa o travamento de partida da composição e o retorno seguro, quando aplicável.</p>
+<p>Registrar eventos com data, hora, região, equipamento, ocorrência, resultado e ações do operador.</p>
+<p>Recebido o módulo microSD da GCP. Previsão de gravação automática de eventos e testes em CSV, com exportação pelo tablet. Consultar <a href="registro-e-analise-dos-testes-operacionais.html">Registro e análise dos testes operacionais</a>.</p>
+<p>Denominação adotada: <strong>Caixa-preta da EFMN 74</strong>. Analisar os registros CSV e preparar relatórios em Word (DOC/DOCX) ou PDF.</p>
+<p>Conforme o <a href="#padrao-mensagens">padrão de avisos e mensagens ao operador</a>, silenciar não apaga a mensagem nem libera o bloqueio. TESTE/REARME só permite liberação após correção e aprovação das verificações, sem partida automática.</p>
+<p>Validar o ciclo completo de falha, mensagem, alarme, silenciamento, correção, novo teste e registro do resultado. Reinício durante uma falha mantém o bloqueio.</p>
 
 
-<p>Foram reunidos o roteiro de testes e os resultados disponíveis no documento “GA3 — Sequência de testes e resultados”, organizado em tabela com item, descrição do teste, objetivo e critério esperado, resultado real e situação. O registro consolida 11 verificações concluídas, com fonte e USB desconectados. Foram conferidos a fixação dos fios de X1 e do antigo X2 dos servos, os trechos de continuidade da alimentação, os contatos do relé em repouso e o GND comum com a ESP32. Não foram registrados valores numéricos de resistência ou tensão.</p>
-<p>Após o registro preliminar, foram realizadas novas conferências de continuidade, medições energizadas e testes por programa na ESP32. A numeração dos itens pertence a cada versão do relatório e não deve ser usada isoladamente como indicação do avanço atual. As aprovações parciais não representam liberação completa da GA3.</p>
-<p>Foi também preparada a sequência de testes da GA3, abrangendo conferência sem alimentação, medições com fonte energizada e testes por programa na ESP32 antes da conexão dos servos e sensores.</p>
-<p>Adotado acompanhamento item a item: cada teste será apresentado ao montador, executado e respondido antes do seguinte. Se houver dúvida, o procedimento será detalhado antes de prosseguir. A conclusão será registrada após cada item.</p>
-<p>Os cinco servos livres responderam individualmente aos comandos, com todos conectados à ESP32. Foram confirmados pares aleatórios sem carga mecânica, dez ciclos automáticos e interrupção manual. Ficou adotado o limite de dois servos em movimento por vez, com comandos adicionais em espera no software definitivo. A previsão anterior de ensaiar três, quatro e cinco servos simultaneamente foi substituída por esse limite. Permanecem pendentes as fixações, hastes, ajustes de curso em cada desvio, ensaios com carga mecânica real, sensores Hall ou IV e integração operacional.</p>
-<p>O documento “<a href="GA3-guia-de-instalacao.html">GA3 — Guia de instalação</a>” preserva a distinção entre os ensaios de bancada aprovados e as verificações necessárias na maquete. Permanecem pendentes a conferência da alimentação definitiva, o desempenho com até dois servos sob carga mecânica, a compatibilidade nominal do módulo relé e o esclarecimento de eventual tensão nos servos com o relé comandado para desligar. No software definitivo, o reinício durante uma falha deverá manter a operação bloqueada até nova verificação. O reconhecimento manual de um alarme não confirma a correção da falha física nem libera, por si só, a circulação.</p>
-<p>Foi preparado o roteiro de <a href="testes-de-ajustes-operacionais.html">Testes de ajustes operacionais</a>, em Documentação / Testes e segurança, para validar as rotas 1 a 7 com uma locomotiva e, depois, combinações com duas locomotivas. Os resultados e ajustes de software serão registrados a cada etapa, repetindo os testes afetados pelas alterações. Após aprovação, será consolidado o documento final “Testes operacionais fundamentais” para a Biblioteca.</p>
-<p>Foi aprovado o teste do Mosfet 1 com resistor de 4,7 kΩ, conforme o registro em <a href="#sinaleiros">Sinaleiros e iluminação</a>. Na época do primeiro ensaio, permaneciam pendentes os testes com LEDs e a definição dos resistores em série. Posteriormente, os quatro módulos Mosfet foram aprovados nos testes de acionamento em bancada, conforme o registro em <a href="#sinaleiros">Sinaleiros e iluminação</a>. Ainda precisam ser validados com as cargas reais, assim como a alimentação definitiva da ESP32 na instalação da gaveta. A aprovação desse ensaio não representa validação com as cargas reais nem liberação integral da GA3.</p>
-<p>Ficou pendente a confirmação física de quais GPIOs comandam os MOSFETs 3 e 4. Ambos foram aprovados em bancada. A identificação definitiva deverá ser registrada na tabela de ligações da GA3.</p>
-<p>Após os ensaios de S10 a S14, atualizar os resultados individuais no Guia de instalação da GA3 e em “Sensores de presença” deste Diário. Registrar aqui as verificações ainda pendentes. Revisar o passo a passo “Como instalar e interligar um sensor Hall”, transferi-lo de Técnicas de Construção para a Biblioteca e atualizar os links. Se o programa de teste for usado, registrar na página “GA3 — Teste das entradas dos sensores S10 a S14” o comportamento observado na ESP32. Se houver mudança no código ou nos GPIOs, atualizar também o programa publicado.</p>
+<p>Concluídas 11 verificações de montagem da GA3 sem alimentação, registradas em “GA3 — Sequência de testes e resultados”.</p>
+<p>Realizadas conferências de continuidade, medições energizadas e ensaios por software. Aprovações parciais não equivalem à liberação da gaveta.</p>
+<p>Adotado acompanhamento dos ensaios item a item, com registro do resultado antes de avançar.</p>
+<p>Cinco servos aprovados em bancada, sem carga mecânica, inclusive pares aleatórios, dez ciclos e interrupção manual. Limite adotado: dois servos simultâneos, com os demais comandos em espera.</p>
+<p>Ainda validar instalação, alimentação definitiva, relé, tensão nos servos com relé aberto e desempenho sob carga, conforme o <a href="GA3-guia-de-instalacao.html">GA3 — Guia de instalação</a>.</p>
+<p>Preparado o roteiro de <a href="testes-de-ajustes-operacionais.html">Testes de ajustes operacionais</a> de R1 a R7, inicialmente com uma locomotiva e depois duas. Repetir ensaios afetados por ajustes e consolidar os resultados aprovados na Biblioteca.</p>
+<p>Ensaios dos MOSFETs: consultar <a href="#sinaleiros">Sinaleiros e iluminação</a>.</p>
+<p>Confirmar GPIOs dos MOSFETs 3 e 4 e atualizar o mapa de ligações.</p>
+<p>Atualizar o Guia da GA3 e os registros de S10 a S14 após os ensaios. Transferir o passo a passo de sensores Hall para a Biblioteca após validação e atualizar os programas quando necessário.</p>
 <h3>Ensaio da GA3 com o Frateschi</h3>
-<p>Antes da instalação da GCP e da GA1, o operador controlará a partida, a velocidade, a parada e a inversão pelo Frateschi. A ESP32 da GA3 comandará os desvios da Área 3 e registrará as leituras no Monitor Serial do notebook. A tração permanecerá eletricamente separada da GA3. O primeiro ensaio de presença será realizado no S10, da GA3. Na sequência, será testado S14 na aproximação de D8. Nos testes integrados, ativar Manobra antes de inverter o Frateschi e aplicar a trava de ré já descrita.</p>
-<p>O passo a passo está em <a href="teste-ga3-frateschi.html">Teste da GA3 com o controlador Frateschi</a>.</p>
+<p>Nos primeiros ensaios, o Frateschi controlará a tração e a GA3 comandará os desvios e registrará sensores no Monitor Serial, mantendo os circuitos separados. Começar por S10 e depois S14/D8.</p>
+<p>Consultar <a href="teste-ga3-frateschi.html">Teste da GA3 com o controlador Frateschi</a>.</p>
 <h3>Teste em bancada das entradas X4 da GA3</h3>
-<p>Com a ESP32 alimentada pela USB, as fontes externas desligadas e os sensores desconectados, foi testado um borne de X4 por vez. O Monitor Serial indicou LIVRE com o borne aberto, ACIONADO ao encostar o jumper de GND e LIVRE ao retirar o jumper. As cinco entradas foram aprovadas com programas individuais. O último programa gravado lê S14.</p>
+<p>Aprovadas individualmente as cinco entradas X4 da GA3, simulando LIVRE e ACIONADO com borne aberto e GND. Faltam os testes conjuntos e com os sensores reais.</p>
 <table><caption>Ligações utilizadas no teste</caption>
 <thead><tr><th>Borne X4</th><th>Fio de X4 na protoboard</th><th>Jumper da protoboard ao pino da ESP32</th></tr></thead><tbody>
 <tr><th scope="row">S10</th><td>C35</td><td>D35 → D32 (GPIO32). Ponte verde B35 → VP mantida.</td></tr>
@@ -909,10 +890,9 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <tr><th scope="row">S13</th><td>C26</td><td>B26 → D35 (GPIO35)</td></tr>
 <tr><th scope="row">S14</th><td>C23</td><td>B23 → RX2 (GPIO16)</td></tr>
 </tbody></table>
-<p>Transferimos a ponta do jumper de GPIO32 de B23 para D35 da protoboard e a de VN de B31 para B32. Instalamos o jumper de B23 a RX2 para S14.</p>
-<p>Usar esse mapa ao conferir o desenho da GA3, a tabela de ligações e os programas que leem X4. Conferir também as referências aos pinos no procedimento de instalação do Hall, no teste com o Frateschi e no roteiro de software.</p>
+<p>O mapa de ligações será a referência para documentos e software da GA3.</p>
 <h3>Sensores infravermelhos e primeiro ensaio S10 + IV1</h3>
-<p>Foram recebidos quatro pares de sensores infravermelhos (IV) por interrupção de feixe. Foi realizado o primeiro ensaio de bancada do IV1, sem conexão à ESP32. A alimentação do emissor e receptor foi de 5 Vcc, com fio vermelho no +5 V, preto no GND e branco destinado ao sinal do receptor.</p>
+<p>Primeiro ensaio de bancada do IV1 realizado com 5 V, sem conexão à ESP32.</p>
 <table class="registro-tabela">
 <caption>Medições de bancada do IV1</caption>
 <thead><tr><th>Condição ensaiada</th><th>Tensão medida no sinal</th></tr></thead>
@@ -925,101 +905,112 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <tr><td>Distância de 20 cm</td><td>1,78 V (reprovado)</td></tr>
 </tbody>
 </table>
-<p>A associação dos dois resistores de 4,7 kΩ em série (9,4 kΩ nominais) apresentou resultado satisfatório nas condições ensaiadas a 10 cm. A medição sem resistor evidenciou a necessidade de adequar o sinal antes de conectar a ESP32. Os resultados de bancada não representam aprovação da interface na instalação definitiva nem dos demais três pares. O registro completo está em <a href="teste-bancada-iv1.html">Teste em bancada do sensor infravermelho IV1</a>, disponível em Documentação / Sensores.</p>
+<p>IV1 satisfatório a 10 cm com dois resistores de 4,7 kΩ em série entre sinal e GND. A 20 cm, reprovado. Interface definitiva pendente. Consultar <a href="teste-bancada-iv1.html">Teste em bancada do sensor infravermelho IV1</a>.</p>
 <h3>Proteção dos resistores do IV1</h3>
 <figure style="float:left;clear:left;width:40%;max-width:380px;margin:0 1em .6em 0;">
 <img src="proteção-resistores-IV.png" alt="Ilustração da proteção mecânica dos dois resistores de 4,7 kΩ do sensor infravermelho" style="display:block;width:100%;height:auto;">
 <figcaption>Proposta de proteção mecânica dos resistores do IV1 com tubo termorretrátil sem contração.</figcaption>
 </figure>
-<p>Foi proposta a montagem compacta dos dois resistores de 4,7 kΩ soldados em série entre si junto à saída do fio branco do receptor e à conexão com o cabo verde de sinal que segue até o sindal da GA3. A associação deve reproduzir a ligação ensaiada, entre o sinal e o GND. A sugestão é proteger o conjunto com tubo termorretrátil sem aquecê-lo para contração, fixando as extremidades e assegurando alívio de tração. A proteção é mecânica e deve manter as soldas isoladas. Não foi prevista necessidade de ventilação adicional para essa montagem.</p>
-<p>Não serão acrescentados componentes preventivamente. A solução será avaliada nas condições reais antes da decisão definitiva.</p>
+<p>Prevista proteção da associação de resistores com tubo termorretrátil sem contração, preservando a isolação das soldas e o alívio de tração.</p>
+<p>Não acrescentar componentes preventivamente. Validar a solução nas condições reais.</p>
 <h3 style="clear:both;">Instalação física do IV1 na posição S10</h3>
-<p>O emissor e o receptor do IV1 foram instalados fisicamente na mesma seção do Hall S10, na L2, com suportes plásticos tipo L de 2 × 2 cm. A solução de fixação foi considerada satisfatória e foram adquiridos mais 20 pares de suportes, que podem ser colados com Tekbond 125 ou aparafusados.</p>
-<p>Em S10, o emissor ficará embutido na montanha de pedra, deixando somente a lente visível. O receptor ficará oculto na vegetação, assim como os suportes, sem obstrução do caminho óptico. Nas demais posições serão estudadas soluções de camuflagem compatíveis com o cenário. A instalação física foi concluída. A ligação à ESP32 e a validação elétrica e funcional estão pendentes.</p>
+<p>IV1 instalado fisicamente em S10, na L2, com suportes plásticos tipo L de 2 × 2 cm.</p>
+<p>Previsão de camuflar emissor na montanha, com lente visível, e receptor na vegetação, sem bloquear o feixe. Ligação elétrica e teste funcional pendentes.</p>
 <h3>Estabilidade do sinal na chegada à GA3</h3>
-<p>Os cabos verdes dos sensores da GA3 percorrem trajetos independentes dos barramentos +5 V, GND, L1 e L2. O S10 está na posição mais distante da respectiva gaveta, enquanto os demais sensores têm cabos independentes e distâncias menores às suas gavetas. Se a instalação do IV1 em S10 for aprovada nas condições reais, a expectativa é de que os demais pontos também apresentem desempenho satisfatório, sem dispensar as verificações individuais.</p>
-<p>Antes de conectar o sinal do IV1 à ESP32, medir no borne de chegada ao sindal da GA3 a tensão com feixe livre e interrompido, verificando a estabilidade inicialmente com os servos da GA3 em funcionamento e, posteriormente, com os servos das demais gavetas em funcionamento. Manter o sinal do IV1 desconectado da entrada da ESP32 durante essas medições. Registrar os valores e possíveis interferências. Somente após essa validação será avaliada a necessidade de alguma alteração na solução adotada.</p>
-<p>Com a GAR Frateschi concluída e o IV1 fisicamente instalado, o primeiro teste real será na L2, no ponto S10 da GA3. Após a validação da interface e do sinal na chegada ao sindal, usar o Hall S10 e o IV1 na mesma seção da via, com entradas independentes da ESP32, sem unir os sinais. Conferir previamente o GPIO do IV1 e o mapa definitivo de S10. Comparar as passagens da locomotiva e dos vagões em diferentes velocidades, mantendo o registro pelo Monitor Serial, a trava de ré e a confirmação visual da cauda. A redundância no S2, da GA1, será ensaiada posteriormente. O teste real S10 + IV1 permanece pendente.</p>
+<p>S10 é o ponto mais distante da GA3. Os cabos de sinal percorrem trajetos independentes dos barramentos +5 V, GND, L1 e L2.</p>
+<p>Medir o sinal do IV1 no sindal com feixe livre/interrompido, durante o funcionamento dos servos de todas as gavetas. Manter o sinal desconectado da ESP32 até validar a interface.</p>
+<p>Após validar o sinal, testar Hall S10 e IV1 na L2 em entradas independentes, com locomotiva e vagões, diferentes velocidades, trava de ré e confirmação visual da cauda. Depois ensaiar S2.</p>
 </article>
 
 <article id="site">
 <h2>Site, Manual e documentação</h2>
-<p><strong>Critério documental:</strong> o Diário de Bordo registra a evolução, as decisões e a filosofia do projeto — o que foi decidido e por quê. A Especificação Operacional da EFMN 74 deverá registrar exatamente como esta ferrovia deve se comportar. Os Projetos Elétrico, Eletrônico e de Cabeamento registrarão como está fisicamente ligada. E a documentação de software descreverá como as regras serão implementadas em C++.</p>
-<p>Implantado o movimento das águas e a alternância automática das imagens da capa, com tempo de exibição ajustado para 4 segundos.</p>
-<p>O site passou a ser acompanhado pelo Google Search Console. Foi discutido o uso do sitemap para facilitar a descoberta das páginas e planejada a revisão gradual das descrições de cada página para os resultados de busca. A descrição da página “Pintura com aerógrafo” foi revisada.</p>
-<p>Revisado o formulário de Contato e ajustado o envio das mensagens.</p>
-<p>Foram acrescentados à página inicial os links para Documentação e Downloads. Foi definida a substituição de Downloads por <a href="biblioteca.html">Biblioteca</a>, destinada aos documentos finais de consulta, mantendo Documentação para os registros técnicos e materiais em desenvolvimento.</p>
-<p>Configurado o domínio próprio ferroviaho.com.br para acesso ao site, incluindo a versão com www.</p>
-<p>O Diário de Bordo deixa de ter a data como estrutura principal e passa a reunir as informações por tema, permitindo que cada assunto seja consultado isoladamente.</p>
-<p>Foram desenvolvidos e gravados programas de teste da GA3 para relé, servos, buzzer e falha simulada. Esses programas são instrumentos de bancada. No desenvolvimento do software operacional definitivo, este Diário deverá ser utilizado como uma das fontes para separar as decisões registradas em requisitos, rotinas, regras de segurança e exceções operacionais.</p>
-<p>O software definitivo será estruturado em pequenas funções ou subrotinas com entradas, saídas e tarefas definidas. A revisão de uma rotina deverá incluir a conferência de todas as rotinas dependentes quando houver alteração no valor, no formato ou no significado de sua saída. Os testes afetados deverão ser repetidos e seus resultados registrados.</p>
-<p>Cada código-fonte em C++ deverá ser acompanhado de um PDF itemizado em ordem lógica, com indicação das linhas ou dos blocos reais do código e descrição concisa da função de cada item, preferencialmente em uma linha. Quando necessário, a descrição poderá ocupar mais linhas. Nas rotinas de falha, o código e sua documentação deverão indicar qual falha foi detectada, onde ocorreu (gaveta, componente, sensor ou outro equipamento), quais procedimentos o operador deve executar para saná-la e quais verificações e condições de segurança serão necessárias antes de liberar a operação. O TESTE/REARME não libera a circulação por si só.</p>
-<p>Definido um conjunto de documentos técnicos do projeto, incluindo a Especificação Operacional da Ferrovia EFMN 74, Especificação Funcional, Procedimento de Inicialização e Operação, Manuais do Operador, Manutenção e Instalação, Projetos Elétrico, Eletrônico e de Cabeamento, Tabela Mestre de Componentes, Lista de Materiais, Manuais de Software e Interface Web, Plano e Relatório de Testes, Registro de Decisões, Plano de Manutenção Preventiva, Plano de Recuperação de Falhas e Índice Geral da Documentação.</p>
-<p>O projeto será documentado de modo a permitir divulgação futura com site oficial, documentação técnica, vídeos, materiais para a comunidade e eventual disponibilização do software e dos esquemas.</p>
-<p>O banner da capa do site deverá também ser reproduzido fisicamente na maquete, na região entre Armazéns e Chiqueirinho.</p>
-<p>Elaborado o conteúdo “Pintura com aerógrafo”, com orientações para aplicação de primer, uso de luvas e máscara, trabalho em ambiente ventilado e pressão de 25 psi.</p>
-<p>Revisado o título “Manual de Construção” para “Técnicas de Construção”, pois o conteúdo passou a abranger também técnicas e procedimentos de utilização. Uma seção específica de operação será considerada quando a ferrovia estiver operacional.</p>
+<p><strong>Critério documental:</strong> o Diário de Bordo registra sucintamente decisões, evolução e resultados. Pendências registram apenas ações a executar. Especificações, esquemas, procedimentos e resultados detalhados ficam na Documentação. Materiais definitivos e programas ficam na Biblioteca, com links para consulta.</p>
+<p>Implantados movimento das águas e alternância de imagens da capa a cada 4 segundos.</p>
+<p>Site acompanhado pelo Google Search Console.</p>
+<p>Revisado o formulário de Contato.</p>
+<p>Substituída a seção Downloads pela <a href="biblioteca.html">Biblioteca</a>, mantendo Documentação para registros técnicos e materiais em desenvolvimento.</p>
+<p>Configurado o domínio ferroviaho.com.br, incluindo www.</p>
+<p>O Diário de Bordo passou a ser organizado por assunto, com data de atualização no título.</p>
+<p>Desenvolvidos programas de bancada da GA3 para relé, servos, buzzer e falha simulada. As decisões do Diário orientarão os requisitos do software definitivo.</p>
+<p>Organizar o software em subrotinas com entradas, saídas e funções definidas. Revisar dependências e repetir testes afetados após alterações.</p>
+<p>Cada código C++ terá PDF itemizado, explicando linhas ou blocos reais. Nas falhas, indicar qual, onde, o que fazer e como executar TESTE/REARME com segurança.</p>
+<p>Documentação prevista: especificações operacional e funcional, procedimentos, manuais, projetos elétrico/eletrônico/cabeamento, componentes, materiais, software, interface, testes, decisões, manutenção, recuperação de falhas e índice geral.</p>
+<p>Prever divulgação do projeto por site, vídeos, documentação, software e esquemas.</p>
+<p>O banner da capa será reproduzido fisicamente entre Armazéns e Chiqueirinho.</p>
+<p>Elaborado o conteúdo “Pintura com aerógrafo”.</p>
+<p>Renomeado “Manual de Construção” para “Técnicas de Construção”. Prever seção de operação quando a ferrovia estiver operacional.</p>
 
 
-<p>Estruturado o curso “Automação da Ferrovia com Arduino e C++”, dividido em três níveis: Básico, Intermediário e Avançado, com conteúdo direcionado à aplicação prática na própria ferrovia.</p>
-<p>Definido que cada capítulo do curso será disponibilizado em PDF, contendo introdução, objetivo, meta e exercício prático relacionado a situações da ferrovia. Os primeiros capítulos do nível Básico passaram a ser preparados no padrão visual adotado para o projeto.</p>
-<p>Na abertura do curso, adotada a proposta de aprendizado do tipo “faça você mesmo”, registrando que a automação foi desenvolvida passo a passo mesmo sem conhecimento inicial de Arduino e C++, com orientação da inteligência artificial GPT.</p>
-<p>Criada a conta de divulgação no Instagram, com identificação @efmn74, e incluído seu link no rodapé da página inicial. Foi adotada a proposta de divulgação simples, com fotografias e resumos das técnicas e dos avanços da construção, em intervalos de aproximadamente três a quatro dias.</p>
-<p>Criado o estudo preliminar dos sensores e incluído seu acesso na página Documentação. Também foi criada a página sobre piso de pedra tipo pé-de-moleque.</p>
-<p>Prosseguiram as revisões das páginas sobre posicionamento da cabine de sinalização, construção da cabine, saída do túnel, instalação dos sensores Hall e curso de automação, com ajustes de fotografias, legendas, disposição dos textos e navegação. Na ilustração da instalação Hall foi indicada a ressalva de que o trilho não deve ser cortado.</p>
-<p>Foi concluída a revisão dos metadados de todos os arquivos HTML do site, com descrições mais detalhadas e específicas para o conteúdo de cada página, visando melhorar sua apresentação nos resultados de busca. A automatização da atualização do sitemap permanece prevista para uma etapa futura.</p>
-<p>Prosseguiram os estudos do painel panorâmico para impressão atrás da maquete, com composição de fotografias, ajustes de montanhas e céu e divisão em três partes com continuidade visual. A proposta foi ampliada para aproximadamente 2,40 m de largura por 0,70 m de altura, com resolução prevista de 150 dpi.</p>
-<p>Foi decidido reescrever o documento de montagem da GA3 após a revisão de seu layout. O documento passou a ser identificado como “Um passo a passo para montar a GA3” e reunirá os detalhes de montagem e conferência. O Diário de Bordo mantém o registro da evolução e das decisões do projeto.</p>
-<p>O guia “Teste dos servos na bancada” foi preparado para a Biblioteca, preservando a aprovação dos 19 servos e reunindo os procedimentos de consulta para uso da ESP32 com Arduino IDE e do TTD-01. A revisão incluiu o passo a passo de conexões, preparação da IDE, solicitação de um novo código C++ ao GPT, gravação e teste, sem atribuir ao novo programa os parâmetros desconhecidos do ensaio original.</p>
-<p>Foi acrescentado às Técnicas de Construção o conteúdo “Como endurecer isopor”. A divulgação da EFMN 74 também passou a incluir uma publicação no Facebook, convidando os leitores a conhecer a ferrovia.</p>
-<p>A Biblioteca passou a organizar os códigos-fonte de teste da GA3 em páginas próprias na seção Programas da ESP32. As páginas técnicas e os relatos de ensaios devem apresentar o procedimento e os resultados, com links para os respectivos programas, evitando a repetição integral dos códigos. Foi também revisado o material de instalação e interligação dos sensores Hall, mantido em Técnicas de Construção até a conclusão dos testes funcionais.</p>
-<p>Foi definida a revisão dos documentos afetados pelas decisões de montagem da GA3: Guia de instalação, Material utilizado na GA3, Gavetas de controle e eletrônica, Diário de Bordo, Montagem dos módulos Mosfet e listas de ligações, esquemas e legendas. O registro de testes deverá incluir o ensaio do Mosfet 1 quando abranger esses novos testes. A revisão deve distinguir o antigo X2 dos servos do atual X2 dos LEDs, sem substituição automática das referências. Os dados de comprimento das composições também deverão ser incorporados aos Testes de ajustes operacionais.</p>
-<p>Foram ajustados o enquadramento da igreja na capa do site para iPhone, o menu e os sons da água e do sino. As fotografias mais pesadas estão sendo convertidas para JPEG XL (.jxl).</p>
-<p>A EFMN 74 passou a contar com uma página própria no Facebook para divulgar a construção da ferrovia. Foi preparado material sobre os testes dos servos em bancada antes da instalação nos desvios.</p>
-<p>Foi preparado o <a href="roteiro-para-programar.html">Roteiro para programar a EFMN 74</a>, que reúne em sete passos as referências para desenvolver e testar o software de controle.</p>
-<p>Foi criada no site a seção “Nossa História”, como primeiro item do índice, com a publicação da crônica “Uma paixão que atravessa gerações”, escrita por Eduardo Carvalhaes Nobre em 2024.</p>
-<p>Foi desenvolvido um novo rodapé de compartilhamento do site, destinado a permitir que leitores enviem o link do conteúdo por redes sociais e outros canais. A implantação e o funcionamento dos recursos nas páginas ainda precisam ser conferidos antes da disponibilização geral.</p>
-<p>Os arquivos comuns do rodapé de compartilhamento são <code>compartilhar.css</code> e <code>compartilhar.js</code>. Conferir as referências corretas nas páginas que receberem o rodapé e validar o funcionamento dos canais de compartilhamento.</p>
-<p>Foi padronizado o cabeçalho preto do site por meio do arquivo reutilizável <code>cabecalho.html</code>, situado na mesma pasta de <code>index.html</code>. O cabeçalho contém a logomarca vinculada à página inicial, o título “Ferrovia EFMN 74 - Escala HO” e o subtítulo “Construção, automação, memória e documentação”. As páginas revisadas ou novas deverão chamar a subrotina por JavaScript com <code>fetch()</code>, removendo o HTML e os estilos exclusivos do cabeçalho anterior, sem modificar o restante da página. Nesta revisão, o Diário de Bordo Parte 2/2 passou a utilizar esse padrão.</p>
+<p>Estruturado o curso “Automação da Ferrovia com Arduino e C++” nos níveis Básico, Intermediário e Avançado.</p>
+<p>Cada capítulo terá PDF com introdução, objetivo, meta e exercício aplicado à ferrovia.</p>
+<p>Adotada a filosofia “faça você mesmo”, com aprendizado passo a passo e orientação da inteligência artificial GPT.</p>
+<p>Criado o Instagram @efmn74, com divulgação de avanços e fotografias a cada três ou quatro dias.</p>
+<p>Publicados o estudo preliminar dos sensores e o piso de pedra pé-de-moleque.</p>
+<p>Revisadas as páginas da cabine de sinalização, túnel, sensores Hall e curso. A ilustração Hall ressalta que o trilho não deve ser cortado.</p>
+<p>Concluída a revisão dos metadados HTML. Automatização futura do sitemap.</p>
+<p>Painel panorâmico em estudo: 2,40 × 0,70 m, em três partes, com resolução prevista de 150 dpi.</p>
+<p>Definida a revisão do documento de montagem da GA3, denominado “Um passo a passo para montar a GA3”.</p>
+<p>Preparado o guia “Teste dos servos na bancada” para a Biblioteca. Os 19 servos foram aprovados.</p>
+<p>Publicado “Como endurecer isopor” em Técnicas de Construção.</p>
+<p>Organizados os códigos-fonte de teste da GA3 na seção Programas da ESP32 da Biblioteca. Documentos e procedimentos devem apontar para o código, sem repeti-lo.</p>
+<p>Atualizar documentos e esquemas da GA3 após alterações e ensaios. Distinguir o antigo X2 dos servos do atual X2 da iluminação. Incorporar comprimentos aos testes operacionais.</p>
+<p>Ajustados enquadramento da igreja no iPhone, menu e sons da capa. Fotografias pesadas em conversão para JPEG XL.</p>
+<p>Criada página da EFMN 74 no Facebook.</p>
+<p>Preparado o <a href="roteiro-para-programar.html">Roteiro para programar a EFMN 74</a>, estruturado em sete passos.</p>
+<p>Criada a seção “Nossa História” com a crônica “Uma paixão que atravessa gerações”, de Eduardo Carvalhaes Nobre (2024).</p>
+<p>Desenvolvido o rodapé de compartilhamento. Validar implantação nas páginas.</p>
+<p>Arquivos comuns do rodapé: <code>compartilhar.css</code> e <code>compartilhar.js</code>.</p>
+<p>Padronizado o cabeçalho preto em <code>cabecalho.html</code>, chamado por <code>fetch()</code> nas páginas novas e revisadas.</p>
 </article>
 
 <article id="materiais">
 <h2>Materiais, ambiente e fornecedores</h2>
-<p>Adquirido desumidificador para reduzir a umidade e auxiliar na proteção da maquete e dos componentes.</p>
-<p>Atualizada a página “Onde comprar” com novos fornecedores e realizadas pesquisas de desvios em escala HO, incluindo modelos Frateschi, Peco e Atlas.</p>
-<p>O ambiente onde está sendo montada a ferrovia possui 20 m² e o comprimento de trilhos instalado até o momento é de aproximadamente 47 metros lineares.</p>
-<p>Foi recebido o módulo relé de 3,3 V destinado à montagem da GA3. Também foram recebidos dez módulos Mosfet para os estudos e a implantação da iluminação setorizada.</p>
-<p>Foram adquiridos dois conversores Buck DC-DC ajustáveis, anunciados como 300 W e 15 A, com ajuste de tensão e limitação de corrente. O aproveitamento de cada módulo dependerá da aprovação em bancada. Os valores anunciados não constituem comprovação de capacidade contínua.</p>
-<p>Para a proteção geral foi adquirido um conjunto de sobrepor com disjuntor de 10 A e tomada destinada ao DPS de encaixe. A adequação dos componentes ao projeto e à instalação permanece pendente de conferência.</p>
-<p>Foram recebidos quatro pares de sensores IV. Foram adquiridos mais 20 pares de suportes plásticos tipo L de 2 × 2 cm, após a aprovação da solução de fixação física do IV1 na posição S10.</p>
+<p>Adquirido desumidificador para proteção da maquete e dos componentes.</p>
+<p>Atualizada a página “Onde comprar”, com pesquisas de desvios Frateschi, Peco e Atlas.</p>
+<p>Ambiente de 20 m² e aproximadamente 47 m de trilhos instalados.</p>
+<p>Recebidos o módulo relé de 3,3 V da GA3 e dez módulos Dual MOSFET para iluminação, anunciados para 5 a 36 V.</p>
+<p>Adquiridos dois conversores buck DC-DC ajustáveis. Capacidade anunciada de 300 W/15 A ainda não validada.</p>
+<p>Adquirida caixa de sobrepor com disjuntor de 10 A e tomada para o DPS.</p>
+<p>Recebidos quatro pares IV e adquiridos 20 pares de suportes L de 2 × 2 cm para sua instalação.</p>
 </article>
 
 <article id="pendencias-tecnicas">
 <h2>Pendências técnicas</h2>
-<p>O teste do DPS foi concluído e aprovado. O teste de autonomia do nobreak SMS deverá ser repetido após 24 horas de recarga, pois o ensaio com lâmpada LED de 15 W apresentou autonomia de apenas 24 segundos. Os ensaios da fonte de 24 V e do buck sem carga foram realizados, sem aprovação sob carga. A montagem da GAR Frateschi e de seu suporte está concluída. A tensão da rede residencial foi medida em 115 V. Os quatro MOSFETs e as cinco entradas individuais de X4 foram aprovados em bancada. O IV1 foi ensaiado em bancada e instalado fisicamente na posição S10. A validação elétrica na maquete, a conexão à ESP32 e o teste real permanecem pendentes.</p>
 <ol>
-<li><strong>Alimentação e proteção da GCP e da GA3.</strong> Consolidar e validar os três desenhos de referência: diagrama geral de blocos, esquema elétrico multifilar e diagrama de comando e interligações, considerando os 115 V já medidos e o DPS de encaixe na tomada da caixa do disjuntor. Conferir a integração do disjuntor de 10 A, do DPS e do nobreak (DPS aprovado e nova verificação da autonomia do SMS pendente), a chave de segurança NF após o nobreak, o contato de retenção, o botão LIGA, o LED verde e o relé ou contator de desligamento geral. Confirmar a tensão da bobina, os contatos NA/NF, a capacidade nominal e a ausência de religamento automático. Confirmar a seleção A/0/D e o intertravamento entre a GAR Frateschi e a GAR Digital, com a posição 0 bloqueando a tração sem desenergizar o controle. Verificar as fontes das gavetas e dimensionar a fonte dedicada de 5 V para o barramento de acessórios, a alimentação definitiva da ESP32, o GND comum dos circuitos de baixa tensão, a separação dos positivos e a isolação em relação à rede. Conferir a alimentação provisória de 5 V/10 A da GA3, o fechamento dos anéis de acessórios e a retirada da ligação provisória quando a GCP estiver operacional. Na GA3, medir a alimentação durante a partida de dois servos sob carga e verificar eventual tensão em X1 com o relé aberto.</li>
-<li><strong>Autonomia do nobreak SMS.</strong> Repetir o ensaio após 24 horas de recarga e registrar a carga, a autonomia, os bipes e os LEDs. Avaliar o estado da bateria a partir do resultado do novo ensaio.</li>
-<li><strong>Montagem das duas ESP32 da GCP.</strong> Avaliar se a protoboard de 1.660 furos pode ser separada em duas matrizes de 830 pontos, sem danos. Conferir a disposição longitudinal das duas placas, os furos livres para jumpers e acesso aos cabos USB antes da fixação no MDF. Definir a divisão de funções e a comunicação entre as ESP32 e as gavetas de área.</li>
-<li><strong>Registro de eventos e testes na GCP.</strong> Instalar o módulo leitor e gravador de cartão microSD ligado à ESP32 principal durante a montagem da GCP. Definir interface, pinagem, tensão de alimentação e níveis lógicos, capacidade do cartão e formato dos arquivos. Testar gravação, leitura, preservação dos registros após desligamento e a exportação em CSV pelo tablet, conforme <a href="registro-e-analise-dos-testes-operacionais.html">Registro e análise dos testes operacionais</a>.</li>
-<li><strong>Fonte de 24 V e conversores buck DC-DC.</strong> Ensaios preliminares sem carga realizados em um conjunto. Confirmar ajuste e estabilidade da saída de 5 V, limitação de corrente, capacidade contínua e aquecimento sob carga compatível. Ensaiar o segundo módulo conforme necessidade. Definir eventual aproveitamento na GES ou no barramento, priorizando fonte dedicada de 5 V para este último. Dispensada a compra de reostato por ora. Consultar <a href="teste-fonte-24v-buck.html">registro dos ensaios</a>.</li>
-<li><strong>Desvios da GA3.</strong> Instalar hastes e fixações, ajustar DI e AC em cada desvio e conferir o movimento real. Validar o limite de dois servos simultâneos e a fila dos demais. Identificar os desvios que precisarão de confirmação por Hall.</li>
-<li><strong>Leitura conjunta de X4.</strong> Testar os cinco bornes com um único programa e conferir no Monitor Serial a identificação de cada entrada.</li>
-<li><strong>Hall S10 a S14.</strong> Ensaiar cada sensor a partir de X4 com e sem ímã e depois com a composição em movimento. Repetir a medição de S12 nas duas condições para esclarecer a leitura de 0,47 V. Registrar posição, distância do ímã e velocidade em cada ensaio.</li>
-<li><strong>Testes de IV em bancada e proteção dos resistores.</strong> Registrar como concluído o primeiro ensaio de bancada do IV1, sem ESP32, com resultado satisfatório a 10 cm e reprovado a 20 cm. Conferir a montagem da proteção mecânica dos dois resistores de 4,7 kΩ em série entre si, ligados conforme o ensaio. Ensaiar os três pares restantes, identificar pinagem, tensão, tipo de saída e nível ativo e registrar o comportamento com feixe livre, interrompido e em caso de falha. Testar alinhamento, iluminação ambiente, passagem de vagões e interferência entre pares. Avaliar a eventual substituição de um Hall por IV somente após a validação.</li>
-<li><strong>Estabilidade do sinal IV1 no sindal da GA3.</strong> Medir e registrar a tensão na chegada do cabo verde ao sindal, com feixe livre e interrompido, inicialmente com os servos da GA3 em funcionamento e, posteriormente, com os servos das demais gavetas em funcionamento. Manter o sinal do IV1 desconectado da entrada da ESP32 durante todas essas medições. Avaliar interferências e registrar a estabilidade antes de decidir sobre a ligação definitiva ou eventuais alterações na solução.</li>
-<li><strong>Teste real S10 + IV1 na L2.</strong> A instalação física do IV1 está concluída. Após a aprovação da estabilidade do sinal e da interface elétrica, conferir a alimentação e o alinhamento do S10 e do IV1, o mapa de X4 e a entrada independente do IV1. Ensaiar primeiro com a via livre e depois com a locomotiva e vagões em ambos os sentidos, em diferentes velocidades, com a locomotiva à frente. Comparar as leituras, observar falhas, manter a trava de ré e confirmar visualmente a cauda. O teste real ainda não foi realizado.</li>
-<li><strong>Redundância nas fronteiras S1 e S2.</strong> Após o ensaio S10 + IV1, preparar a instalação de Hall e IV em entradas independentes no S2, pertencente à GA1. Registrar horários, perdas, pulsos extras e divergências nos dois sentidos e em três velocidades. Simular falhas de cada sensor. Avaliar a duplicação no S1 e testar as interligações e a perda de comunicação com a GCP, quando disponíveis.</li>
-<li><strong>Cauda e contagem.</strong> Medir o maior intervalo de feixe livre entre veículos em baixa velocidade e ajustar o temporizador X. Ensaiar uma locomotiva com três vagões e repetir com composições longas. Parar com o vão sobre o feixe e definir a confirmação independente para liberar o desvio. Até a validação, conferir a cauda visualmente.</li>
-<li><strong>GAR Frateschi, OA e GAR eletrônica.</strong> A montagem da GAR Frateschi está concluída. Confirmar em bancada e na via as características da saída de cada controlador, a polaridade e o funcionamento de L1 e L2. Validar os OA escolhidos e sua interface com as entradas de 3,3 V da ESP32, dimensionar os componentes necessários, reservar quatro entradas para a leitura das duas polaridades das duas linhas e testar a indicação de sentido no painel, inclusive na ausência de tensão. Definir e validar a solução elétrica para transferir locomotivas entre L1 e L2, preservando a independência dos controladores. Na GAR eletrônica, avaliar o terceiro polo independente da chave e a leitura de neutro.</li>
-<li><strong>Trava de ré.</strong> Nas duas GARs, testar avanço, parada, inversão em zero e retomada com a composição sobre o sensor. Conferir no registro que ré, neutro ou sentido desconhecido cancelam X e bloqueiam contagem, chegada, cauda e liberação. Verificar o rearme somente após nova aproximação válida.</li>
-<li><strong>Rotas e composições longas.</strong> Validar a prioridade S1/S2, a aproximação de D1 e D7 por S3 e S4 e a de D8 por S14. Conferir em cada rota a distância de parada e a proteção até a passagem da cauda. Medir os trens de minério e combustível e definir o comprimento a partir do qual a sequência de travamentos muda. Para a R8, definir a referência, os percursos permitidos e as manobras, e validar a configuração pelo tablet da quantidade de voltas, dos percursos individuais e do ponto de parada final. Testar também o retorno automático ao local determinado pelo operador, quando aplicável, com todas as verificações de segurança.</li>
-<li><strong>Cadastro das locomotivas.</strong> Medir e registrar o comprimento de cada locomotiva, associado à sua respectiva identificação, para utilização no cálculo do comprimento das composições e nos testes operacionais.</li>
-<li><strong>Ímãs e RFID.</strong> Verificar espaço para o ímã em cada modelo. Ensaiar a identificação da locomotiva e de seis vagões na linha de carga. Registrar leituras ausentes e repetidas, conferir a ordem e a cauda e decidir quantidade e posição das leitoras. Validar o sentido pela sequência de leituras e a entrada manual no tablet em caso de falha.</li>
-<li><strong>Iluminação e som.</strong> Confirmar quais GPIOs comandam os MOSFETs 3 e 4, completar o mapa de saídas PWM, conferir a separação dos positivos e dimensionar os resistores dos LEDs reaproveitados. Testar os quatro módulos com as cargas reais. Definir posição, dimensões e equipamentos da GES e testar a reprodução simultânea nos alto-falantes previstos.</li>
-<li><strong>Perda de comunicação.</strong> Quando a GCP estiver disponível, interromper o Wi-Fi durante um ensaio de passagem na GA3. Repetir no S2 quando a GA1 estiver disponível. Conferir o registro local da gaveta responsável e verificar se a GCP mantém o bloqueio até receber a confirmação correspondente àquela passagem.</li>
-<li><strong>Integração e painel.</strong> Validar o ensaio GA3–Frateschi com o Monitor Serial, inicialmente com a via livre. Implementar e validar a rotina de autodiagnóstico conforme os componentes instalados. Testar alarmes, bloqueio após reinício e liberação após correção e nova verificação da falha. Concluir a escolha do tablet e testar o painel. Atualizar o esquema, o mapa de pinos, o Guia da GA3 e os resultados individuais após os ensaios.</li>
-<li><strong>Documentação e site.</strong> Elaborar o PDF itemizado de cada código-fonte, conforme o padrão definido. Atualizar os documentos afetados pelos ensaios da GA3, pelo projeto da GCP e pela GAR Frateschi, incluindo o Diário de Bordo – Parte 1/2 quando aplicável. Aplicar a chamada a <code>cabecalho.html</code> às páginas novas e antigas quando forem revisadas e conferir a implantação e o funcionamento do rodapé de compartilhamento com <code>compartilhar.css</code> e <code>compartilhar.js</code>.</li>
+<li><strong>Projeto elétrico da GCP e GA3.</strong> Consolidar e validar os diagramas de blocos, multifilar e de comando e interligações.</li>
+<li><strong>SMA.</strong> Encaminhar o nobreak SMS de 600 VA à assistência técnica e conferir a autonomia após o reparo.</li>
+<li><strong>Comando de segurança da GCP.</strong> Testar o relé de desligamento geral, a chave de segurança, o botão LIGA, o selo e o LED verde.</li>
+<li><strong>Seleção A/0/D.</strong> Validar a comutação da tração e o intertravamento das GARs.</li>
+<li><strong>Alimentação das gavetas.</strong> Dimensionar e validar as fontes, barramentos em anel, alimentação das ESP32 e GND comum.</li>
+<li><strong>Alimentação provisória da GA3.</strong> Validar a alimentação dos servos sob carga e retirar a ligação provisória quando a GCP estiver pronta.</li>
+<li><strong>ESP32 da GCP.</strong> Definir a divisão de funções e a comunicação entre as ESP32 e as gavetas de área.</li>
+<li><strong>Caixa-preta da EFMN 74.</strong> Instalar o módulo microSD e validar o registro, a leitura, a preservação e a exportação dos arquivos CSV.</li>
+<li><strong>Fonte de 24 V e buck.</strong> Validar o funcionamento sob carga dos conversores e definir seu aproveitamento.</li>
+<li><strong>Desvios da GA3.</strong> Instalar e ajustar as hastes, validar os servos e identificar desvios que exigirão confirmação física.</li>
+<li><strong>Entradas X4.</strong> Testar conjuntamente as cinco entradas e conferir sua identificação no Monitor Serial.</li>
+<li><strong>Sensores Hall S10 a S14.</strong> Testar individualmente os sensores na via e esclarecer a leitura de tensão do S12.</li>
+<li><strong>Sensores IV.</strong> Testar os três pares restantes e conferir a proteção mecânica dos resistores do IV1.</li>
+<li><strong>Sinal IV1.</strong> Verificar a estabilidade do sinal no sindal da GA3 com os servos de todas as gavetas em funcionamento.</li>
+<li><strong>Teste real S10 + IV1.</strong> Validar as entradas independentes, comparar as detecções na L2 e verificar a cauda e a trava de ré.</li>
+<li><strong>Sensores de fronteira.</strong> Testar a redundância Hall/IV em S2 e avaliar sua implantação em S1.</li>
+<li><strong>Cauda e contagem.</strong> Definir o temporizador X e validar a confirmação da saída completa da composição.</li>
+<li><strong>GAR Frateschi e OA.</strong> Validar a tração de L1 e L2 e a leitura da polaridade por optoacopladores no painel.</li>
+<li><strong>Transferência L1/L2 e GAR eletrônica.</strong> Definir e validar a solução de transferência e a leitura de neutro da GAR eletrônica.</li>
+<li><strong>Trava de ré.</strong> Validar as rotinas de bloqueio e rearme nas duas GARs.</li>
+<li><strong>Rotas e composições longas.</strong> Validar a proteção dos desvios, as distâncias de parada e os comprimentos dos trens de minério e combustível.</li>
+<li><strong>R8 configurável.</strong> Definir os percursos e validar a configuração de voltas e do ponto de parada final pelo tablet.</li>
+<li><strong>Retorno automático.</strong> Validar o retorno da composição ao local determinado pelo operador.</li>
+<li><strong>Cadastro de locomotivas.</strong> Medir e registrar o comprimento de cada locomotiva, associado à sua identificação.</li>
+<li><strong>Ímãs e RFID.</strong> Testar a identificação, a contagem e o sentido de circulação e definir a quantidade e posição das leitoras.</li>
+<li><strong>Iluminação.</strong> Confirmar os GPIOs, completar o mapa PWM, definir resistores e testar os MOSFETs com as cargas reais.</li>
+<li><strong>Efeitos sonoros.</strong> Definir posição, dimensões e equipamentos da GES e testar a reprodução simultânea.</li>
+<li><strong>Comunicação.</strong> Testar a perda de Wi-Fi e os bloqueios de segurança entre a GCP e as gavetas de área.</li>
+<li><strong>Integração GA3–Frateschi.</strong> Validar o ensaio integrado com o Monitor Serial.</li>
+<li><strong>Autodiagnóstico.</strong> Implementar e validar as rotinas de inicialização, alarmes, bloqueio e TESTE/REARME.</li>
+<li><strong>Tablet e painel.</strong> Escolher o tablet e testar o painel de operação.</li>
+<li><strong>Documentação técnica.</strong> Atualizar esquemas, mapas de pinos, guias, registros dos testes e os Diários de Bordo.</li>
+<li><strong>Documentação dos programas.</strong> Elaborar o PDF itemizado de cada código-fonte, conforme o padrão adotado.</li>
+<li><strong>Site.</strong> Padronizar cabeçalhos e validar o rodapé de compartilhamento nas páginas revisadas.</li>
 </ol>
 </article>
 <!-- Diário atualizado -->
