@@ -177,15 +177,17 @@ loading="lazy">
 
 <article id="energia">
 <h2>Alimentação elétrica e proteção</h2>
-<figure class="figura-energia" style="float:none; width:28%; max-width:260px; margin:1em auto;">
-<a href="gcp-alimentacao-eletrica-115v.png"><img style="margin:0 auto; max-height:230px; width:auto; max-width:100%; object-fit:contain;" src="gcp-alimentacao-eletrica-115v.png" alt="Diagrama de blocos da alimentação geral da GCP, com rede medida de 115 V, disjuntor, DPS, nobreak, chave de segurança, K1 e distribuição geral"></a>
+<div style="display:flow-root;">
+<figure class="figura-energia" style="float:left; width:28%; max-width:260px; margin:.65em 1.25em .75em 0;">
+<a href="gcp-alimentacao-eletrica-115v.png"><img style="margin:0; max-height:230px; width:auto; max-width:100%; object-fit:contain;" src="gcp-alimentacao-eletrica-115v.png" alt="Diagrama de blocos da alimentação geral da GCP, com rede medida de 115 V, disjuntor, DPS, nobreak, chave de segurança, K1 e distribuição geral"></a>
 <figcaption>Sugestão de diagrama de blocos da alimentação geral da GCP. Clique no desenho para ampliá-lo.</figcaption>
 </figure>
-<p><strong>Filosofia adotada:</strong> alimentação protegida, setorizada e de fácil manutenção. Circuitos, proteções, terminais e bitolas serão detalhados nos projetos Elétrico e de Cabeamento.</p>
+<p style="margin-top:.65em;"><strong>Filosofia adotada:</strong> alimentação protegida, setorizada e de fácil manutenção. Circuitos, proteções, terminais e bitolas serão detalhados nos projetos Elétrico e de Cabeamento.</p>
 <p><strong>Rede elétrica:</strong> medida de 115 Vca, em substituição à referência anterior de 127 V. Conferir a compatibilidade dos equipamentos antes da montagem definitiva.</p>
 <p><strong>Proteção geral:</strong> disjuntor de 10 A, DPS, nobreak SMS de 600 VA (SMA), chave de segurança, K1 e distribuição às gavetas. DPS aprovado. SMA reprovado: 22 s com LED de 15 W após 24 h de recarga. Encaminhar à assistência técnica. Consultar <a href="teste-bateria-nobreak-sms.html">Teste de autonomia da bateria do nobreak SMS – 600 VA</a>.</p>
 <p><strong>Segurança e rearme:</strong> chave NF após o nobreak, desligamento por K1, novo acionamento pelo botão LIGA (NA) com selo e LED verde. Sem religamento automático após rearme.</p>
 <p>Os diagramas de blocos e multifilar são pré-projetos a validar. As pendências estão na <a href="diario-de-bordo-2.html">Parte 2/2</a>.</p>
+</div>
 <div style="clear:both;"></div>
 <figure style="width:100%; margin:1.25em auto; clear:both;">
 <a href="gcp-multifilar-115v-microsd.png"><img src="gcp-multifilar-115v-microsd.png" alt="Diagrama multifilar de força e comando da GCP, alimentação de 115 Vca, proteção, contator K1, distribuição geral e módulo microSD" style="display:block; margin:0 auto; width:100%; height:auto;"></a>
@@ -254,16 +256,18 @@ loading="lazy">
 </figure>
 </div>
 <h3>Montagem das próximas gavetas </h3>
-<figure class="figura-ga3" style="float:none;width:28%;max-width:252px;margin:1em auto;">
-<img style="margin:0 auto; max-height:196px; width:auto; max-width:100%; object-fit:contain;" src="esp32-entre-protoboards.jpg" alt="ESP32 de 30 pinos entre duas protoboards" loading="lazy">
+<div style="display:flow-root;">
+<figure class="figura-ga3" style="float:left;width:28%;max-width:252px;margin:0 1.25em .75em 0;">
+<img style="margin:0; max-height:196px; width:auto; max-width:100%; object-fit:contain;" src="esp32-entre-protoboards.jpg" alt="ESP32 de 30 pinos entre duas protoboards" loading="lazy">
 </figure>
-<ol style="list-style-position:inside;padding-left:0;">
+<ol style="list-style-position:inside;padding-left:0;margin-top:0;">
 <li>Utilizar duas protoboards de 830 pontos, com ESP32 entre elas e acesso aos pinos.</li>
 <li>Fixar as protoboards na vertical, com acesso ao USB da ESP32 pela borda inferior do MDF.</li>
 </ol>
 <p>Fixar provisoriamente os Sindais de baixa tensão com Tekbond 125. Parafusar após concluir a gaveta.</p>
 <p>As setas do desenho identificam os furos disponíveis para os jumpers.</p>
 <p>Aplicar esta solução às próximas gavetas. Manter a disposição atual da GA3.</p>
+</div>
 <div style="clear:both;"></div>
 
 </article>
