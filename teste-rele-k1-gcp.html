@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Testes em bancada e interligações do relé K1 da GCP.">
+  <title>Testes do relé K1 da GCP | Ferrovia EFMN 74</title>
+<style>
+    :root {
+      --bg: #f4f1ea;
+      --paper: #fffdf8;
+      --ink: #222;
+      --gold: #c89b2b;
+      --gold-dark: #8a6517;
+      --line: #ded7c8;
+      --blue: #0056b3;
+      --max: 1000px;
+    }
+ 
+    * { box-sizing: border-box; }
+ 
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+ 
+    .site-header {
+      width: 100%;
+      background: #000;
+      border-bottom: 3px solid var(--gold);
+      padding: 8px 16px;
+    }
+ 
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+ 
+    .header-logo { width: 72px; height: auto; display: block; }
+ 
+    .header-text {
+      color: #fff;
+      line-height: 1.25;
+      text-align: left;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+ 
+    .header-title { margin: 0; font-size: 1.05rem; font-weight: 700; }
+    .header-subtitle { margin: 2px 0 0; font-size: .88rem; }
+ 
+    main { max-width: var(--max); margin: 0 auto; padding: 34px 20px 56px; }
+ 
+    .voltar { margin: 0 0 22px; font-family: Arial, Helvetica, sans-serif; }
+    .voltar a, .card a { color: var(--blue); text-decoration: none; font-weight: 600; }
+    .voltar a:hover, .card a:hover { text-decoration: underline; }
+ 
+    h1 { margin: 0 0 14px; line-height: 1.2; font-size: 2.25rem; }
+    h2 { margin-top: 0; font-size: 1.35rem; }
+    .abertura { margin: 0 0 26px; font-size: 1.08rem; }
+ 
+    .aviso {
+      background: #fff7dc;
+      border-left: 5px solid var(--gold);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin: 0 0 28px;
+    }
+ 
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+ 
+    .card, .conteudo, .exemplo {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 22px 24px;
+    }
+ 
+    .card h2 { margin-bottom: 8px; }
+    .card p { margin: 0 0 12px; }
+    .conteudo { margin-bottom: 24px; }
+    .conteudo ul, .exemplo ul { margin-bottom: 0; padding-left: 24px; }
+    .conteudo li, .exemplo li { margin: 8px 0; }
+ 
+    .exemplo {
+      border-left: 5px solid var(--gold);
+      margin-bottom: 26px;
+    }
+ 
+    .exemplo .rotulo {
+      color: var(--gold-dark);
+      font: 700 .82rem Arial, Helvetica, sans-serif;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+ 
+    .convite {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+ 
+    .convite p { margin: 0; }
+ 
+    @media (max-width: 700px) {
+      .site-header { padding: 7px 10px; }
+      .header-inner { gap: 10px; }
+      .header-title { font-size: .98rem; }
+      .header-subtitle { font-size: .80rem; }
+      main { padding: 26px 16px 44px; }
+      h1 { font-size: 1.75rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    .conteudo h3 { margin: 20px 0 8px; font-size: 1.1rem; }
+    .conteudo p { margin: 8px 0 12px; }
+    a { color: var(--blue); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px; border: 1px solid var(--line); text-align: left; }
+    th { background: #fff7dc; }
+    .tabela { overflow-x: auto; }
+    .data { color: #555; margin: 0 0 18px; font-size: .95rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html"><img src="logo-efmn74.PNG" alt="Logomarca da Ferrovia EFMN 74" class="header-logo"></a>
+      <div class="header-text">
+        <p class="header-title">Ferrovia EFMN 74 - Escala HO</p>
+        <p class="header-subtitle">Construção, automação, memória e documentação</p>
+      </div>
+    </div>
+  </header>
+ 
+  <main>
+    <p class="voltar"><a href="biblioteca.html">← Voltar</a></p>
+    <h1>Testes em bancada e interligações do relé K1 da GCP</h1>
+    <p class="data">(Atualizado em 29/12/26)</p>
+    <p class="abertura">Registro dos testes realizados em 28/12/2026 e das interligações previstas para o comando da GCP da EFMN 74, com retenção elétrica (selo) e prevenção de religamento automático após a queda de K1.</p>
+    <div class="aviso"><strong>Segurança:</strong> circuito em tensão de rede (aproximadamente 115 Vca). Desconectar a rede e isolar a saída do nobreak antes de intervir, confirmando ausência de tensão. Instalação e testes energizados exigem profissional habilitado. K1 não é um relé de segurança certificado.</div>
+    <section class="conteudo">
+      <h2>1. Testes em bancada</h2>
+      <p>Bobina identificada como 110 Vca. Resistência medida: 2,80 kΩ. Foram observados o acionamento mecânico (estalo) e a sinalização do próprio relé ao ligar e desligar.</p>
+      <h3>Identificação dos bornes do soquete</h3>
+      <p>Numeração identificada nos testes, em vista superior do soquete. Confirmar a disposição física e a orientação no próprio componente antes das ligações.</p>
+      <div class="tabela">
+        <table>
+          <thead><tr><th>Bornes</th><th>Função</th></tr></thead>
+          <tbody>
+            <tr><td>1 e 2</td><td>Normalmente fechados (NF)</td></tr>
+            <tr><td>3 e 4</td><td>Normalmente abertos (NA)</td></tr>
+            <tr><td>5 e 6</td><td>Comuns (COM)</td></tr>
+            <tr><td>7 e 8</td><td>Bobina</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Resultados dos testes de continuidade</h3>
+      <div class="tabela">
+        <table>
+          <thead><tr><th>Contato</th><th>K1 desenergizado</th><th>K1 energizado</th></tr></thead>
+          <tbody>
+            <tr><td>1–5 (NF)</td><td>Com bipe</td><td>Sem bipe</td></tr>
+            <tr><td>2–6 (NF)</td><td>Com bipe</td><td>Sem bipe</td></tr>
+            <tr><td>3–5 (NA)</td><td>Sem bipe</td><td>Com bipe*</td></tr>
+            <tr><td>4–6 (NA)</td><td>Sem bipe</td><td>Com bipe</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>* A primeira leitura do contato 3–5 energizado não apresentou bipe. A repetição apresentou bipe. Repetir os ciclos para descartar intermitência.</p>
+      <p><strong>Conclusão:</strong> funcionamento básico confirmado em bancada, sem teste sob carga. O circuito de selo e a alimentação definitiva das gavetas ainda precisam ser validados.</p>
+    </section>
+    <section class="conteudo">
+      <h2>2. Interligações previstas</h2>
+      <p>O roteiro a seguir registra o projeto revisado. As funções dos contatos foram conferidas em bancada, mas o conjunto ainda não foi validado sob carga.</p>
+      <h3>1. Entrada da fase no botão DESLIGA (NF)</h3>
+      <p><strong>Origem:</strong> Saída de fase do disjuntor, após o nobreak, conforme o esquema da GCP</p>
+      <p><strong>Destino:</strong> Entrada do botão DESLIGA (NF)</p>
+      <p><strong>Cor do fio:</strong> Vermelho</p>
+      <p><strong>Função:</strong> Permitir a interrupção manual do comando.</p>
+      <p>O disjuntor secciona a fase e fornece proteção contra sobrecorrente conforme sua especificação. O botão DESLIGA, normalmente fechado, abre o circuito de comando quando pressionado. Verificar no esquema definitivo a posição física do disjuntor e sua coordenação com as proteções a montante.</p>
+      <h3>2. Fase para o borne 5 (COM)</h3>
+      <p><strong>Origem:</strong> Saída do botão DESLIGA</p>
+      <p><strong>Destino:</strong> Borne 5 (COM)</p>
+      <p><strong>Cor do fio:</strong> Vermelho</p>
+      <p><strong>Função:</strong> Alimentar o contato de selo.</p>
+      <p>O borne 5 é comum ao contato NF 1–5 e ao contato NA 3–5. Pode estar energizado mesmo com K1 desarmado, enquanto o disjuntor e o botão DESLIGA permitirem a passagem da fase.</p>
+      <h3>3. Ponte entre os bornes 5 e 6</h3>
+      <p><strong>Origem:</strong> Borne 5 (COM)</p>
+      <p><strong>Destino:</strong> Borne 6 (COM)</p>
+      <p><strong>Cor do fio:</strong> Vermelho</p>
+      <p><strong>Função:</strong> Alimentar o segundo polo do relé.</p>
+      <p>A ponte alimenta os dois contatos comuns. O contato 3–5 faz o selo. O contato 4–6 fornece a fase liberada à chave D–0–A. Conferir aperto do borne, bitola e capacidade de corrente dos contatos e da ponte.</p>
+      <h3>4. Alimentação do botão LIGA (NA)</h3>
+      <p><strong>Origem:</strong> Ponto de fase após o DESLIGA, interligado ao borne 5</p>
+      <p><strong>Destino:</strong> Entrada do botão LIGA (NA)</p>
+      <p><strong>Cor do fio:</strong> Vermelho</p>
+      <p><strong>Função:</strong> Permitir a partida manual de K1.</p>
+      <p>O LIGA é momentâneo, normalmente aberto. A alimentação deve vir de depois do DESLIGA, garantindo que o DESLIGA tenha prioridade sobre o comando LIGA.</p>
+      <h3>5. Saída do botão LIGA para a bobina</h3>
+      <p><strong>Origem:</strong> Saída do botão LIGA (NA)</p>
+      <p><strong>Destino:</strong> Borne 7 (bobina)</p>
+      <p><strong>Cor do fio:</strong> Vermelho</p>
+      <p><strong>Função:</strong> Energizar K1 ao pressionar LIGA.</p>
+      <p>A fase no borne 7 e o neutro no borne 8 energizam a bobina. Fecham os contatos 3–5 e 4–6. Abrem os contatos 1–5 e 2–6. A tensão real da alimentação deve estar dentro da faixa admissível da bobina.</p>
+      <h3>6. Neutro da bobina</h3>
+      <p><strong>Origem:</strong> Barramento de neutro proveniente da saída do nobreak</p>
+      <p><strong>Destino:</strong> Borne 8 (bobina)</p>
+      <p><strong>Cor do fio:</strong> Azul-claro</p>
+      <p><strong>Função:</strong> Fechar o circuito da bobina.</p>
+      <p>O neutro não atravessa os botões LIGA ou DESLIGA nem o disjuntor unipolar de fase. Não fazer ligação entre neutro e terra de proteção na gaveta e não conectar neutro ao borne 2.</p>
+      <h3>7. Retenção elétrica (selo)</h3>
+      <p><strong>Origem:</strong> Borne 3 (NA)</p>
+      <p><strong>Destino:</strong> Borne 7, mesmo nó da saída do botão LIGA</p>
+      <p><strong>Cor do fio:</strong> Amarelo, identificado como fase</p>
+      <p><strong>Função:</strong> Manter K1 energizado após soltar LIGA.</p>
+      <p>Ao energizar K1, o contato 5–3 fecha. A fase sai de 5, passa por 3 e chega a 7, em paralelo com o botão LIGA. O condutor amarelo também conduz tensão de rede e não é um fio de baixa tensão. Se o DESLIGA abrir, a alimentação tanto do LIGA quanto do selo será cortada.</p>
+      <h3>8. Fase liberada para a chave D–0–A</h3>
+      <p><strong>Origem:</strong> Borne 4 (NA), alimentado pelo COM 6 quando K1 está energizado</p>
+      <p><strong>Destino:</strong> Entrada de fase da chave D–0–A</p>
+      <p><strong>Cor do fio:</strong> Vermelho</p>
+      <p><strong>Função:</strong> Autorizar a alimentação do circuito selecionado.</p>
+      <p>Com o contato 6–4 fechado, a fase fica disponível para a chave D–0–A. A chave seleciona o modo analógico ou digital e não substitui proteção elétrica. Conferir a corrente total e de partida, a capacidade do contato 4–6 e as características da chave seletora. A distribuição de neutro e terra deve permanecer conforme o diagrama de alimentação da GCP.</p>
+      <h3>9. Contatos NF não utilizados</h3>
+      <p><strong>Origem:</strong> Bornes 1 e 2 (NF)</p>
+      <p><strong>Destino:</strong> Sem conexões externas</p>
+      <p><strong>Cor do fio:</strong> Não se aplica</p>
+      <p><strong>Função:</strong> Manter dois terminais sem uso.</p>
+      <p>Os contatos 1–5 e 2–6 fecham quando K1 está desenergizado. Portanto, os bornes livres 1 e 2 podem estar energizados caso os comuns 5 e 6 tenham fase. Utilizar soquete e barreiras apropriados, sem pontes nesses terminais.</p>
+    </section>
+    <section class="conteudo">
+      <h2>3. Desligamento e retorno da energia</h2>
+      <h3>10. Sequência de desligamento e retorno</h3>
+      <p>Ao pressionar DESLIGA ou abrir o disjuntor, K1 perde a fase da bobina, os contatos 3–5 e 4–6 abrem e o selo é desfeito. Quando a tensão reaparece, o K1 permanece desenergizado até que LIGA seja pressionado novamente, desde que o circuito esteja íntegro e não exista comando de LIGA permanentemente fechado.</p>
+      <p>Durante uma falta da concessionária, o nobreak pode manter a alimentação da bobina e K1 permanecer ligado até o fim de sua autonomia. Assim, o circuito não impede retorno automático da tração em interrupções breves que não provoquem queda de K1. Esta limitação deve constar da análise de segurança da maquete.</p>
+      <h3>11. Por que usar K1?</h3>
+      <p>K1 permite ligar por botão momentâneo, manter o circuito ativado por selo e exigir uma nova ordem manual depois de uma perda efetiva da tensão de comando. O contato de saída libera a fase para D–0–A. K1 não é relé de segurança certificado nem proteção autônoma contra curto-circuito ou sobrecarga.</p>
+    </section>
+    <section class="conteudo">
+      <h2>4. Verificações pendentes</h2>
+      <ul>
+        <li>Conferir no próprio relé e no soquete a disposição física dos oito bornes, distinguindo vista superior de vista inferior. Validar novamente a continuidade dos contatos e repetir os ciclos de acionamento para descartar a leitura inicialmente divergente em 3–5.</li>
+        <li>Confirmar que a bobina 110 Vca admite a tensão de saída medida do nobreak e eventuais variações. Conferir frequência e potência da bobina.</li>
+        <li>Conferir a capacidade nominal de cada contato para o tipo de carga, especialmente a corrente de partida das fontes. Dimensionar condutores, ponte 5–6, disjuntor, botões e proteção individual das saídas.</li>
+        <li>Antes de conectar gavetas, testar o comando e o selo em bancada com proteção adequada e depois o funcionamento com carga simulada, supervisionado. Verificar o comportamento durante a alimentação pelo nobreak.</li>
+        <li>Definir em desenho próprio os LEDs de sinalização (incluindo o LED verde “Maquete ligada”), com tensão nominal e pontos de ligação verificados. Este roteiro não apresenta ligações de LEDs como definitivas.</li>
+      </ul>
+    </section>
+    <p class="voltar"><a href="biblioteca.html">← Voltar</a></p>
+  </main>
+</body>
+</html>
