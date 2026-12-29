@@ -89,7 +89,7 @@ fetch('cabecalho.html')
 </p>
 
 <h1>Diário de Bordo - Parte 2/2</h1>
-<p>(Atualizado em 23/12/26)</p>
+<p>(Atualizado em 29/12/26)</p>
 
 <div class="indice">
 <h2>Assuntos</h2>
@@ -115,7 +115,7 @@ fetch('cabecalho.html')
 <p>Inicialmente serão usadas as posições comandadas dos desvios e os sensores de presença, sem confirmação física individual em todos os desvios.</p>
 <p>O <a href="estudo-preliminar-sensores.html">Estudo preliminar dos sensores</a> reúne as rotinas de S1 a S19 e servirá de base à Especificação Operacional e ao software C++.</p>
 <h3>Prioridade para a revisão das rotinas</h3>
-<p>S1 delimita A1 ↔ A2 e S2 delimita A1 ↔ A3. O trecho anterior permanece protegido até a saída da cauda, inicialmente confirmada visualmente.</p>
+<p>S1 delimita áreas A1 ↔ A2 e S2 delimita áreas A1 ↔ A3. O trecho anterior permanece protegido até a saída da cauda, inicialmente confirmada visualmente.</p>
 <table class="registro-tabela">
 <tr><th>Ordem</th><th>Sensores</th><th>Função a conferir na via</th></tr>
 <tr><td>1</td><td>S1 e S2</td><td>Validar travessias de fronteira. Primeiro ensaio Hall/IV em S10 e depois redundância em S2.</td></tr>
@@ -192,9 +192,9 @@ fetch('cabecalho.html')
 <article id="operacao">
 <h2>Operação da Estação e rotas</h2>
 <p><strong>Filosofia adotada:</strong> o operador escolhe a operação no tablet. O sistema só autoriza a partida com posição, sentido, rota e desvios compatíveis e condições de segurança aprovadas.</p>
-<h3>Opção de alimentação em anel</h3>
+<h3>Alimentação em anel</h3>
 <p>A alimentação de L1 e L2 poderá formar anéis independentes, com cada condutor retornando ao mesmo borne do respectivo controlador, preservando o seccionamento.</p>
-<p>O barramento de acessórios +5 V/GND poderá formar anéis retornando à mesma fonte, sem unir positivos de fontes distintas. Os servos permanecem alimentados pelos relés das gavetas.</p>
+<p>Concluído o fechamento em anel do barramento de acessórios +5 V/GND. A fonte da GA3 o alimenta provisoriamente. Os servos permanecem alimentados pelos relés das gavetas.</p>
 <h3>GAR Frateschi e alimentação das linhas L1 e L2</h3>
 <p>Concluída a alimentação dos trilhos de L1 e L2 por condutores sob a mesa.</p>
 <p>Concluída a montagem da GAR Frateschi, com controladores independentes para L1 e L2. Será usada nos primeiros testes da GA3.</p>
@@ -210,9 +210,9 @@ fetch('cabecalho.html')
 <p>A composição poderá iniciar em qualquer ponto identificado. O sistema apresentará somente as rotas compatíveis com a posição e o sentido.</p>
 <p>Após confirmação da rota, posicionar os desvios e verificar a segurança antes da partida.</p>
 <p>Novas rotas somente serão estudadas após concluir a construção e os testes de R1 a R7.</p>
-<h3>Seleção A/0/D na GCP</h3>
-<p>Chave A/0/D: A habilita apenas a GAR Frateschi, 0 desenergiza a tração e D habilita apenas a GAR Digital (DCC). A automação permanece ativa.</p>
-<p>A passagem de A para D exige desenergizar a tração em 0, confirmar a desconexão analógica e o intertravamento antes da liberação digital.</p>
+<h3>Seleção D–0–A na GCP</h3>
+<p>Chave D–0–A: D seleciona o modo digital (DCC), 0 desenergiza a tração e A seleciona o modo analógico.</p>
+<p>A passagem de A para D exige desenergizar a tração em 0 e confirmar a desconexão analógica antes da liberação digital.</p>
 <p>Os desvios mantêm sua posição física durante a mudança de modo. Retirar o travamento especial analógico somente após confirmar D.</p>
 <p>No modo DCC, bloquear a partida até identificar a locomotiva, sua posição inicial e o sentido.</p>
 <p>Se estiver fora da Estação, retornar automaticamente ao local determinado pelo operador, após verificar sensores, sentido e desvios. Na chegada, parar para verificações e apresentar somente rotas compatíveis.</p>
@@ -242,8 +242,7 @@ fetch('cabecalho.html')
 <p>Informar qual falha foi detectada, onde ocorreu, possíveis causas, ações corretivas e TESTE/REARME. Distinguir fatos confirmados de hipóteses.</p>
 <p><strong>Exemplo:</strong> GA3 — Passagem não detectada em S12. Verificar a composição, o ímã e, com alimentação desligada, as conexões. Executar TESTE/REARME após correção. Exemplo ainda não validado.</p>
 <p>A TV receberá automaticamente o sinótico após identificação e teste de comunicação. Falha de comunicação será informada, sem bloquear a operação.</p>
-<p>Preparar o sinótico em SVG com linhas, desvios, sensores, indicadores e rotas com estados dinâmicos.</p>
-<p>Descartado o tablet Apple danificado. Permanece pendente a escolha do substituto.</p>
+<p>Descartado o tablet Apple danificado. Definido o tablet substituto.</p>
 </article>
 
 <article id="sinaleiros">
@@ -844,11 +843,13 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <h2>Inicialização, testes e liberação</h2>
 <p><strong>Filosofia adotada:</strong> energizar o controle não libera a tração. Somente testes de segurança aprovados autorizam a circulação.</p>
 <h3>Alimentação geral, segurança e rearme</h3>
-<p>Rede medida: 115 V. Projeto proposto: disjuntor de 10 A, DPS, SMA (nobreak SMS de 600 VA), chave NF de segurança após o nobreak, atuante inclusive na falta da rede, e proteções individuais para GCP, GA1, GA2, GA3, GAR e GES.</p>
-<p>O rearme da chave não religará a maquete. Botão LIGA com selo e LED verde indicarão nova energização. Repetir a inicialização após falha ou interrupção. Validar o circuito e o relé de segurança.</p>
+<p>Rede medida: 115 V. Alimentação geral: disjuntor de 10 A, DPS, SMA (nobreak SMS de 600 VA), disjuntor após o SMA, relé K1 com selo elétrico e chave D–0–A. Previstas proteções individuais das gavetas.</p>
+<p>O circuito do K1 foi projetado para impedir o religamento automático após o esgotamento do SMA e o retorno da rede. O botão LIGA permite o rearme manual. O LED verde sinaliza a maquete energizada. Repetir a inicialização após falha ou interrupção.</p>
+<p>Relé K1 (Omron LY2N-J, bobina de 110 Vca): resistência medida de 2,80 kΩ. Funcionamento dos contatos confirmado em bancada, sem carga. Selo e capacidade sob carga ainda não validados.</p>
+<p>Preparada a página “Testes em bancada e interligações do relé K1 da GCP”, destinada à Documentação → Alimentação elétrica. Publicação pendente.</p>
 <p>DPS aprovado. SMA SMS µST600Bi de 600 VA reprovado: autonomia de 24 s com lâmpada LED de 15 W e 22 s após recarga de 24 h. Encaminhar à assistência técnica. Consultar <a href="teste-bateria-nobreak-sms.html">Teste de autonomia da bateria do nobreak SMS</a>.</p>
 <h3>Alimentação provisória da GA3</h3>
-<p>A fonte de 5 V/10 A da GA3 alimenta provisoriamente os barramentos de acessórios. Os servos permanecem pelo relé da gaveta. Retirar a ligação provisória na integração da GCP, preservando a separação dos positivos e o GND comum.</p>
+<p>A fonte de 5 V/10 A da GA3 alimenta a gaveta e, provisoriamente, o barramento em anel de +5 V/GND. Os servos permanecem alimentados pelo relé da gaveta. Preservar a separação dos positivos e o GND comum.</p>
 <h3>Fonte de 24 V, conversor buck e alimentação de 5 V</h3>
 <p>Fonte de 24 V/10 A e buck ensaiados sem carga (23,6 V na entrada do buck). A validação sob carga ainda está pendente.</p>
 <p>Preferência por fonte dedicada de 5 V para o barramento de acessórios, sem buck ou PWM. Compra do reostato adiada.</p>
@@ -958,7 +959,7 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <p>Criada página da EFMN 74 no Facebook.</p>
 <p>Preparado o <a href="roteiro-para-programar.html">Roteiro para programar a EFMN 74</a>, estruturado em sete passos.</p>
 <p>Criada a seção “Nossa História” com a crônica “Uma paixão que atravessa gerações”, de Eduardo Carvalhaes Nobre (2024).</p>
-<p>Desenvolvido o rodapé de compartilhamento. Validar implantação nas páginas.</p>
+<p>Concluída a padronização do rodapé de compartilhamento nas páginas revisadas.</p>
 <p>Arquivos comuns do rodapé: <code>compartilhar.css</code> e <code>compartilhar.js</code>.</p>
 <p>Padronizado o cabeçalho preto em <code>cabecalho.html</code>, chamado por <code>fetch()</code> nas páginas novas e revisadas.</p>
 </article>
@@ -966,7 +967,6 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <article id="materiais">
 <h2>Materiais, ambiente e fornecedores</h2>
 <p>Adquirido desumidificador para proteção da maquete e dos componentes.</p>
-<p>Atualizada a página “Onde comprar”, com pesquisas de desvios Frateschi, Peco e Atlas.</p>
 <p>Ambiente de 20 m² e aproximadamente 47 m de trilhos instalados.</p>
 <p>Recebidos o módulo relé de 3,3 V da GA3 e dez módulos Dual MOSFET para iluminação, anunciados para 5 a 36 V.</p>
 <p>Adquiridos dois conversores buck DC-DC ajustáveis. Capacidade anunciada de 300 W/15 A ainda não validada.</p>
@@ -979,10 +979,9 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <ol>
 <li><strong>Projeto elétrico da GCP e GA3.</strong> Consolidar e validar os diagramas de blocos, multifilar e de comando e interligações.</li>
 <li><strong>SMA.</strong> Encaminhar o nobreak SMS de 600 VA à assistência técnica e conferir a autonomia após o reparo.</li>
-<li><strong>Comando de segurança da GCP.</strong> Testar o relé de desligamento geral, a chave de segurança, o botão LIGA, o selo e o LED verde.</li>
-<li><strong>Seleção A/0/D.</strong> Validar a comutação da tração e o intertravamento das GARs.</li>
-<li><strong>Alimentação das gavetas.</strong> Dimensionar e validar as fontes, barramentos em anel, alimentação das ESP32 e GND comum.</li>
-<li><strong>Alimentação provisória da GA3.</strong> Validar a alimentação dos servos sob carga e retirar a ligação provisória quando a GCP estiver pronta.</li>
+<li><strong>Relé K1 da GCP.</strong> Repetir os testes dos contatos, validar o selo, o rearme manual, a sinalização e o comportamento sob carga.</li>
+<li><strong>Seleção D–0–A.</strong> Validar a comutação da tração entre os modos analógico e digital.</li>
+<li><strong>Alimentação provisória da GA3.</strong> Validar os servos sob carga e retirar a ligação provisória na integração da GCP.</li>
 <li><strong>ESP32 da GCP.</strong> Definir a divisão de funções e a comunicação entre as ESP32 e as gavetas de área.</li>
 <li><strong>Caixa-preta da EFMN 74.</strong> Instalar o módulo microSD e validar o registro, a leitura, a preservação e a exportação dos arquivos CSV.</li>
 <li><strong>Fonte de 24 V e buck.</strong> Validar o funcionamento sob carga dos conversores e definir seu aproveitamento.</li>
@@ -1007,10 +1006,12 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <li><strong>Comunicação.</strong> Testar a perda de Wi-Fi e os bloqueios de segurança entre a GCP e as gavetas de área.</li>
 <li><strong>Integração GA3–Frateschi.</strong> Validar o ensaio integrado com o Monitor Serial.</li>
 <li><strong>Autodiagnóstico.</strong> Implementar e validar as rotinas de inicialização, alarmes, bloqueio e TESTE/REARME.</li>
-<li><strong>Tablet e painel.</strong> Escolher o tablet e testar o painel de operação.</li>
+<li><strong>Tablet e painel.</strong> Testar o painel de operação no tablet substituto.</li>
+<li><strong>Sinótico.</strong> Preparar o sinótico em SVG com linhas, desvios, sensores, indicadores e estados dinâmicos das rotas.</li>
 <li><strong>Documentação técnica.</strong> Atualizar esquemas, mapas de pinos, guias, registros dos testes e os Diários de Bordo.</li>
 <li><strong>Documentação dos programas.</strong> Elaborar o PDF itemizado de cada código-fonte, conforme o padrão adotado.</li>
-<li><strong>Site.</strong> Padronizar cabeçalhos e validar o rodapé de compartilhamento nas páginas revisadas.</li>
+<li><strong>Relé K1 — PDF.</strong> Finalizar o PDF, incluindo a validação do selo e dos contatos sob carga, e publicar o documento definitivo.</li>
+<li><strong>Relé K1 — página.</strong> Publicar “Testes em bancada e interligações do relé K1 da GCP” (<code>teste-rele-k1-gcp.html</code>) em Documentação → Alimentação elétrica.</li>
 </ol>
 </article>
 <!-- Diário atualizado -->
