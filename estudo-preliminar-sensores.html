@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Estudo preliminar da sequência operacional dos sensores S1 a S19 da Ferrovia EFMN 74, com decisões operacionais, posição comandada dos desvios, alertas e pontos pendentes das rotas R1 a R7.">
+  <meta name="description" content="Estudo preliminar das posições S1 a S19 da Ferrovia EFMN 74, sensores Hall e infravermelhos, detecção de presença e cauda, decisões operacionais, alertas e rotas R1 a R7.">
   <title>Estudo preliminar dos sensores | Ferrovia EFMN 74</title>
   <style>
     :root { --bg:#f4f1ea; --paper:#fffdf8; --ink:#222; --gold:#c89b2b; --line:#ded7c8; --blue:#0056b3; --max:1000px; }
@@ -65,7 +65,7 @@
     <p class="voltar"><a href="documentacao.html">← Voltar</a></p>
     <h1>Estudo preliminar dos sensores</h1>
     <p class="subtitulo">Decisões operacionais, sequência de detecção e pontos para validação</p>
-    <p class="estado">Revisado em 5 de outubro de 2026 · Detalhamento por sensor em análise</p>
+    <p class="estado">Atualizado em 29/12/26 — Estudo preliminar</p>
     <nav class="indice" aria-label="Nesta página">
       <p>Nesta página</p>
       <ul>
@@ -79,12 +79,13 @@
         <li><a href="#pontos-para-conferencia-antes-da-programacao">Pontos para conferência</a></li>
       </ul>
     </nav>
-      <p>Este documento reúne as decisões sobre os sensores S1 a S19 e as sequências operacionais registradas no Diário de Bordo. A filosofia de preparação automática dos desvios pertinentes à rota já foi definida. O mapeamento individual de sensores, desvios, tempos e ações ainda depende da consolidação do percurso e dos testes reais. A listagem por sensor permanece preliminar.</p>
+      <p>Este documento reúne as decisões sobre as 19 posições de detecção S1 a S19 e as sequências operacionais registradas no Diário de Bordo. Em cada posição poderá ser utilizado sensor Hall ou infravermelho (IV). Em pontos críticos poderá haver os dois tipos na mesma posição. A definição definitiva de quais pontos utilizarão cada tecnologia, individualmente ou em conjunto, será feita somente após a maquete estar totalmente operacional e passar pelos testes reais. A listagem permanece preliminar.</p>
       <figure class="layout"><a href="layout-e-componentes.pdf" target="_blank" rel="noopener">Layout e componentes (PDF)</a>
         <figcaption>Layout com sensores, desvios, linhas, gavetas e pontos de áudio. A figura é a referência visual original. As divergências apontadas neste estudo precisam ser conferidas antes da programação.</figcaption></figure>
     <section class="study-section" id="decisoes-ja-registradas"><h2>Decisões já registradas</h2>
       <ul>
-        <li>Os sensores de presença são identificados de S1 a S19. S1 e S2 são sensores de fronteira ligados à GA1.</li>
+        <li>S1 a S19 identificam posições de detecção, independentemente da tecnologia utilizada. S1 e S2 são posições de fronteira ligadas à GA1.</li>
+        <li>A implantação com Hall, IV ou ambos será definida por posição após os testes operacionais. Os ensaios em S10 e a avaliação prevista de S2 não constituem decisão definitiva de redundância.</li>
         <li>R1 e R2 (Rotas 1 e 2) circulam no sentido Leste → Oeste. R4 e R5 no sentido Oeste → Leste. R3 executa R1 seguida de R2. R6 executa R4 seguida de R5. R7 é o Modo Aleatório Inteligente.</li>
         <li>GA1 recebe S1 até S4 e S15 até S19. GA2 recebe S5 até S9. GA3 recebe S10 até S14, conforme a distribuição ajustada de gavetas.</li>
         <li>A identificação dos desvios usa D1 a D20. Inicialmente não serão utilizados sensores dedicados à confirmação física de DI (posição DIreto) ou AC (posição ACionado) nos desvios. A ESP32 comandará o servo, aguardará o tempo de movimento e registrará a posição como comandada, sem tratá-la como confirmação física. </li>
@@ -93,11 +94,13 @@
       </ul>
     </section>
     <section class="study-section" id="regras-propostas-para-cada-deteccao"><h2>Regras de detecção e parâmetros a validar</h2>
-      <p>As regras de segurança e acompanhamento abaixo orientam o projeto. Tempos de estabilização, permanência e percurso, prioridades de avisos e respostas específicas de cada sensor ainda precisam de validação.</p>
+      <p>As regras de segurança e acompanhamento abaixo orientam o projeto para sensores Hall ou IV. Tempos de estabilização, permanência, percurso e validação de cauda, prioridades de avisos e respostas específicas ainda precisam de validação.</p>
       <ul>
-        <li>Confirmar a presença após um breve tempo de estabilização e gerar um único evento ao entrar no sensor. Enquanto o sensor permanece ativo, sem repetir som ou comando continuamente. A liberação do sensor não comprova que o trem inteiro saiu do trecho.</li>
+        <li>Confirmar a presença após um breve tempo de estabilização. Gerar um único evento de chegada por composição e posição, evitando que os pulsos de dois ímãs, os intervalos entre vagões ou a atuação de Hall e IV no mesmo ponto repitam comandos e sons. Registrar as leituras individuais para diagnóstico.</li>
+        <li>Hall detecta a passagem do ímã. IV detecta a interrupção do feixe pela composição. A liberação de qualquer sensor, isoladamente, não comprova que o trecho está livre. Proteger a rota anterior e os desvios até a saída completa da cauda.</li>
+        <li>Quando Hall e IV estiverem instalados na mesma posição, utilizar entradas independentes. Comparar os eventos conforme a função de cada sensor e uma janela de tempo a validar. Não exigir simultaneidade exata. Divergência não explicada mantém a proteção do trecho e gera alerta.</li>
         <li>Mostrar no sinóptico a detecção pontual ou o sensor ativo e, quando a rota estiver definida, a linha e o próximo trecho. Não chamar o trecho inteiro de livre ou ocupado apenas pela leitura pontual. Na TV, a mesma informação pode aparecer como texto ou imagem. Esse recurso depende de definir a integração.</li>
-        <li>Registrar data, hora, sensor, gaveta, rota ativa e evento. Se houver comando de desvio, registrar posição pedida e confirmação física somente onde existir sensor de confirmação.</li>
+        <li>Registrar data, hora, posição Sx, tipo de sensor, estado, gaveta, rota e evento. Se houver dois sensores no mesmo ponto, registrar os sinais separadamente e a conclusão operacional. Prever gravação em CSV na caixa-preta da EFMN 74, após instalação e testes do módulo microSD.</li>
         <li>Antes de mover um desvio, verificar rota ativa e sentido. A passagem pelo sensor não demonstra que o desvio está livre. Se a liberação não puder ser confirmada por procedimento ou por detecção complementar, manter o desvio parado e alertar.</li>
         <li>Avisos sonoros e buzzer devem ter prioridade definida para evitar alertas conflitantes, preservando a possibilidade prevista de sons simultâneos de composições diferentes. Um sensor retido por tempo além do esperado pode gerar alerta de permanência, mas uma locomotiva parada não é, por si, uma falha.</li>
       </ul>
@@ -107,7 +110,7 @@
 <h3>a) Estrutura prevista para o documento operacional específico</h3>
 <p>Este estudo preserva as definições que deverão compor a futura Especificação Operacional da EFMN 74. Para cada sensor S, o detalhamento deverá registrar, sempre que aplicável:</p>
 <ol>
-<li>Qual sensor detectou a composição.</li>
+<li>Qual posição Sx detectou a composição, por Hall, IV ou ambos, conforme configuração instalada.</li>
 <li>Qual composição ou locomotiva está associada à detecção, quando essa identificação estiver disponível.</li>
 <li>A área ou o trecho em que a composição se encontrava antes da detecção.</li>
 <li>A nova área ou o novo trecho associado à passagem pelo sensor.</li>
@@ -122,26 +125,26 @@
 <li>Se a tração deve ser mantida, reduzida ou temporariamente impedida enquanto a condição de segurança não estiver atendida.</li>
 <li>Qual é o sensor seguinte esperado para aquela composição, considerando rota, sentido e trecho.</li>
 <li>Quais ações adicionais deverão ocorrer no trecho, como redução de velocidade, parada, acionamento de sino, buzina, sinalização, estacionamento ou finalização.</li>
-<li>Como será atualizada a posição lógica conhecida da composição após a detecção.</li>
+<li>Como será atualizada a posição lógica da composição, distinguindo chegada e confirmação da saída da cauda.</li>
 <li>Quais condições caracterizam uma sequência incompatível ou inesperada.</li>
 <li>Qual ação de segurança deverá ser executada quando ocorrer uma inconsistência.</li>
 </ol>
 
 <h3>b) Sequência geral de processamento</h3>
-<p>Como regra geral, o acionamento de um sensor deverá iniciar uma cadeia de verificações. O sistema deverá identificar o sensor acionado e relacioná-lo à composição que está sendo acompanhada. Em seguida, deverá determinar o trecho ou área correspondente, o sentido de circulação quando possível e a rota em execução. A partir dessas informações, deverá selecionar somente os desvios relevantes à frente da composição. A detecção pontual atualiza a posição lógica acompanhada pelo software, sem comprovar isoladamente a ocupação ou liberação de todo o trecho.</p>
+<p>O acionamento de um sensor deverá iniciar uma cadeia de verificações. O sistema deverá identificar a posição Sx, a tecnologia de detecção e a composição acompanhada, quando conhecida. Em seguida, determinar o trecho ou área, sentido e rota em execução. Selecionar apenas os desvios relevantes à frente da composição. A detecção pontual atualiza a posição lógica, sem comprovar isoladamente a ocupação ou liberação de todo o trecho.</p>
 <p>Para cada desvio relevante, o sistema deverá comparar a posição necessária para a rota com a posição registrada como comandada. Se a posição for compatível, a verificação daquele desvio será considerada atendida. Se estiver incompatível ou indefinida, e a movimentação do desvio puder ocorrer com segurança, a ESP32 deverá comandar o servo para a posição correta, aguardar o tempo necessário ao movimento e atualizar o registro da posição comandada.</p>
 <p>Enquanto existir uma condição de rota ainda não atendida, a composição não deverá ser liberada para prosseguir normalmente. Conforme o trecho e a situação, o sistema poderá reduzir a velocidade, manter a composição parada ou impedir temporariamente a alimentação de tração. A liberação somente deverá ocorrer quando a rota imediata estiver coerente com as condições de segurança registradas pelo sistema.</p>
 <p>Concluída a preparação do trecho, o sistema deverá definir qual é o próximo sensor esperado. Quando esse sensor for acionado, a sequência deverá ser comparada com a previsão. Uma passagem coerente confirmará a continuidade lógica do percurso e permitirá atualizar a posição conhecida da composição. Uma passagem por sensor diferente do esperado, a ausência de detecção quando ela deveria ocorrer ou uma sequência incompatível com a rota deverá ser tratada como inconsistência.</p>
 
 <h3>c) Posição comandada dos desvios</h3>
 <p>A posição DI ou AC dos desvios constitui informação complementar de segurança e não substitui os sensores de presença. Como não haverá inicialmente sensores dedicados para confirmar fisicamente DI ou AC em todos os desvios, a ESP32 comandará o servo, aguardará o tempo previsto de movimentação e registrará a posição como “comandada”, e não como “confirmada”.</p>
-<p>Essa posição comandada será utilizada pelo software para verificar a coerência da rota antes da passagem da composição. Caso algum desvio apresente comportamento problemático durante a operação real, poderá ser instalada posteriormente confirmação específica próxima à entrada e/ou à saída desse desvio, sem necessidade de instrumentar todos os desvios desde o início.</p>
+<p>Essa posição comandada será utilizada pelo software para verificar a coerência da rota antes da passagem da composição. Para desvios que apresentem problemas durante a operação real, poderá ser avaliada confirmação física específica da posição DI ou AC. Essa confirmação é distinta da detecção de presença e cauda por Hall ou IV na via.</p>
 <p>Assim, a segurança será baseada na combinação entre a posição comandada dos desvios, a rota prevista e a passagem real da composição pelos sensores. Nenhuma dessas informações, isoladamente, deverá ser considerada suficiente para representar toda a situação operacional.</p>
 
 <h3>d) S1 e S2 — sensores de fronteira</h3>
 <p>S1 permanece definido como sensor de fronteira entre as Áreas 1 e 2, e S2 como sensor de fronteira entre as Áreas 1 e 3. Por essa razão, o acionamento de S1 ou S2 deverá ter tratamento específico no software.</p>
-<p>Quando S1 for acionado, o sistema deverá interpretar a passagem como uma transição entre a Área 1 — Serviços e a Área 2 — Túnel, determinando qual das duas áreas está sendo deixada e qual está sendo ocupada a partir do sentido e da rota da composição. De forma equivalente, quando S2 for acionado, o sistema deverá interpretar a transição entre a Área 1 — Serviços e a Área 3 — Armazéns.</p>
-<p>Além de registrar a passagem física, S1 e S2 deverão atualizar formalmente a área operacional conhecida da composição. Após essa atualização, as verificações seguintes deverão utilizar a nova área como referência para selecionar os sensores esperados, os desvios relevantes à frente e as regras aplicáveis ao trecho seguinte.</p>
+<p>Quando S1 atuar, interpretar a passagem como transição entre a Área 1 — Serviços e a Área 2 — Túnel. Para S2, entre a Área 1 — Serviços e a Área 3 — Armazéns. Determinar a área de chegada pelo sentido e pela rota, mantendo a proteção na área anterior até a confirmação de saída da cauda.</p>
+<p>S1 e S2 deverão atualizar a área operacional conhecida da composição. A nova área será a referência para os próximos sensores esperados, desvios relevantes à frente e regras do trecho seguinte. Essa atualização não libera automaticamente a área anterior.</p>
 <p>Se um sensor de fronteira for acionado em situação incompatível com a área anteriormente conhecida, com o sentido, com a rota em execução ou com a sequência de sensores esperada, o sistema deverá registrar a ocorrência como inconsistência e aplicar a regra de segurança definida para o caso.</p>
 
 <h3>e) Validação da sequência de sensores</h3>
@@ -150,8 +153,8 @@
 <p>A ausência de acionamento do sensor esperado também deverá ser considerada uma condição relevante. O critério de tempo ou distância para caracterizar essa ausência ainda deverá ser definido com base nos testes reais da ferrovia e nas velocidades de operação. Portanto, esse parâmetro não fica fixado neste momento.</p>
 
 <h3>f) Tratamento das inconsistências</h3>
-<p>Uma inconsistência poderá resultar de sensor acionado fora da sequência prevista, ausência de sensor esperado, posição comandada de desvio incompatível com a rota, estado indefinido de um desvio relevante ou qualquer combinação de informações que indique que a posição conhecida da composição deixou de ser confiável.</p>
-<p>Nessas situações, o sistema deverá registrar o evento, identificar a região e os equipamentos envolvidos, informar o operador e aplicar a ação de segurança adequada. A ação poderá variar conforme a gravidade e o trecho, desde redução controlada até bloqueio da tração. A definição exata de cada resposta será detalhada nas sequências específicas de cada sensor e rota.</p>
+<p>Uma inconsistência poderá resultar de detecção fora da sequência, ausência do evento esperado, divergência entre Hall e IV quando ambos estiverem instalados, perda de comunicação ou posição comandada de desvio incompatível ou indefinida.</p>
+<p>Registrar o evento, identificar a região e os equipamentos envolvidos, informar o operador e aplicar a ação de segurança adequada. Enquanto a condição de segurança não for esclarecida, manter o bloqueio do trecho e impedir movimentação insegura de desvios. A resposta específica e o procedimento TESTE/REARME serão definidos por sensor e rota.</p>
 <p>O sistema não deverá tentar ocultar uma inconsistência apenas atualizando silenciosamente a posição lógica da composição. Quando houver divergência entre o esperado e o detectado, o evento deverá permanecer registrado para diagnóstico e revisão operacional.</p>
 
 <h3>g) Passagem pela Estação</h3>
@@ -164,19 +167,26 @@
 
 <h3>i) Inicialização e modos de operação</h3>
 <p>Na inicialização, o sistema de controle é energizado, mas os trilhos permanecem desenergizados até a aprovação das verificações previstas. Após aprovação dos testes, a configuração automática inicial prevista é D1 a D9 em DI, D10 em AC e D11 a D20 em DI.</p>
-<p>No modo manual, o operador decide a movimentação, enquanto o sistema continua responsável pelos desvios pertinentes, sensores, alarmes e segurança. No modo DCC, a partida exige identificação da locomotiva, posição inicial e sentido. Se a composição estiver fora da Estação, deverá ser preparado o retorno seguro à Estação antes da apresentação das rotas disponíveis. O percurso e os sensores desse retorno ainda precisam ser detalhados.</p>
+<p>No modo manual, o operador decide a movimentação, enquanto o sistema mantém as funções de proteção. No modo DCC, a partida exige identificação da locomotiva, posição inicial e sentido. Quando necessário, preparar retorno seguro ao local determinado pelo operador, parar para verificações e apresentar somente as rotas compatíveis. O percurso e os sensores desse retorno ainda precisam ser detalhados.</p>
 <h3>j) Consolidação para o software</h3>
-<p>As decisões aqui reunidas deverão ser convertidas em requisitos, estados, funções, mensagens e rotinas de segurança em C++ para as ESP32. A tabela individual de cada sensor deverá indicar sensor anterior e seguinte esperados, desvios envolvidos, posições DI/AC, condições de liberação, tempos e ações para cada sentido e rota. Esses parâmetros não ficam fixados nesta revisão.</p>
+<p>Converter as decisões em requisitos, estados, funções, mensagens e rotinas de segurança em C++ para as ESP32. Para cada posição, registrar tecnologia instalada, entradas utilizadas, sensor anterior e seguinte, desvios envolvidos, posições DI/AC, condições de chegada e de liberação da cauda, tempos e ações por sentido e rota. Configurar a lógica de modo a admitir Hall, IV ou ambos, sem modificar o identificador Sx.</p>
 </section>
 <section class="study-section" id="aspectos-fisicos"><h2>Aspectos físicos, instalação e testes</h2>
-<p>Foram adotados sensores Hall A3144 oi infravermelhos (IV), identificados de S1 a S19. O padrão registrado utiliza vermelho para alimentação, preto para GND e verde para o sinal individual enviado à ESP32 da área. O barramento de +5 V e GND sob a ferrovia é alimentado pela fonte da GCP. As entradas da ESP32 e seus resistores de pull-up deverão respeitar os níveis elétricos definidos no projeto eletrônico.</p>
-<p>Dos 40 sensores disponíveis, 19 foram destinados à instalação inicial. Os demais constituem reserva técnica e possibilidade de melhorias futuras. Cores, bitolas, bornes e transições definitivas serão consolidados no projeto de cabeamento.</p>
-<p>O Diário de Bordo registra testes de bancada do A3144 com resistor de pull-up e multímetro, verificando a mudança de estado por aproximação do ímã. Esses testes não representam aprovação de toda a montagem atual da GA3 nem de todas as sequências operacionais.</p>
-<p>Na inicialização, serão verificadas alimentação, estado lógico das entradas, comunicação com a ESP32 e falhas de fiação quando detectáveis pelos circuitos instalados. Uma leitura isolada não garante a integridade de toda a fiação. A validação funcional será feita por aproximação do ímã nos testes e por passagem real da locomotiva durante a circulação, conferindo mudança de estado, resposta e sequência.</p>
-<p>A instalação física entre os dormentes, próxima à parte inferior da locomotiva, deverá ser validada com o ímã efetivamente utilizado. As orientações de montagem estão em <a href="instalacao-hall.html">Instalação dos sensores Hall nas 19 posições de detecção e automação</a>, em Técnicas de Construção. A marcação das posições, o lançamento dos fios e os resultados de montagem permanecem registrados no <a href="diario-de-bordo.html#sensores">Diário de Bordo</a>.</p>
+<p><strong>Hall A3144:</strong> Detecta a presença de ímã sob o veículo. A montagem preferencial é entre os dormentes, próxima à parte inferior da locomotiva. Validar distância, alinhamento e resposta com os ímãs utilizados. Padrão de fios Hall: vermelho (+5 V), preto (GND) e verde (sinal individual). Pull-up de 4,7 kΩ a 3,3 V. Não aplicar 5 V diretamente ao GPIO da ESP32.</p>
+<p><strong>Infravermelho (IV):</strong> Barreira com emissor e receptor em lados opostos da via, feixe transversal à altura do corpo dos veículos, acima dos engates. Não exige ímã. Confirmar alinhamento, pinagem, tipo de saída, níveis de 0 a 3,3 V na entrada e desempenho com os diferentes veículos e condições de iluminação.</p>
+<p><strong>Disponibilidade:</strong> 40 sensores Hall adquiridos, dos quais 19 foram inicialmente destinados às posições S1 a S19, e quatro pares IV adquiridos. A quantidade final de dispositivos dependerá da escolha por posição. Os barramentos de +5 V/GND sob a maquete são alimentados provisoriamente pela fonte de 5 V/10 A da GA3, até a conclusão da GCP. Os sinais chegam às entradas das gavetas pelo X4, conforme o projeto de cabeamento.</p>
+<p><strong>Testes registrados:</strong> Hall S10 ensaiado em bancada e as cinco entradas X4 (S10 a S14) aprovadas em simulação. IV1 ensaiado em bancada e instalado fisicamente em S10/L2. A interface elétrica e o funcionamento conjunto de Hall e IV na via devem ser validados, inclusive com os servos em operação. O ensaio de S2 será avaliado posteriormente. Consultar <a href="teste-bancada-iv1.html">Teste em bancada do IV1</a>.</p>
+<p><strong>Instalação:</strong> Consultar <a href="instalacao-hall.html">Como instalar e interligar um sensor Hall</a> e o <a href="diario-de-bordo.html#sensores">Diário de Bordo — Sensores de presença</a>. Reservar entradas independentes e cabeamento adicional onde for necessário testar os dois tipos. Consolidar as ligações definitivas somente após a escolha por posição.</p>
+<h3>Detecção da chegada e da cauda</h3>
+<p>Hall com ímã apenas na locomotiva indica sua passagem, não a do último vagão. Se houver ímãs em outros veículos, validar a interpretação dos pulsos e a capacidade de distinguir a cauda. A identificação individual da locomotiva permanece separada da detecção de presença, por cadastro manual ou RFID/NFC em estudo.</p>
+<p>Com IV, a primeira interrupção válida do feixe indica chegada. As interrupções seguintes podem corresponder aos demais veículos. Após a última interrupção e um intervalo contínuo de feixe livre, poderá ser indicada uma provável passagem da cauda. O intervalo será validado pela menor velocidade e pelo maior vão entre veículos. Contagem de vagões é opcional e exige validação.</p>
+<p>Se o trem parar sobre a posição, a liberação do feixe poderá corresponder a um vão entre vagões. Não liberar desvio ou rota conflitante sem confirmação segura da saída completa da cauda. Inicialmente, utilizar confirmação visual quando a automação ainda não puder comprová-la.</p>
+<p>A rotina de chegada, contagem e cauda só será habilitada em marcha à frente autorizada, independentemente do sentido geográfico Leste–Oeste ou Oeste–Leste. Em marcha à ré, neutro ou sentido desconhecido, cancelar a temporização de cauda e inibir eventos automáticos de liberação, preservando os sinais para diagnóstico. Rearmar após nova aproximação válida.</p>
+<h3>Escolha definitiva após operação completa</h3>
+<p>Comparar Hall e IV em condições reais de circulação, incluindo diferentes composições, velocidades, paradas, intervalos entre veículos, alinhamento, interferências e falhas. Avaliar a necessidade de detecção dupla nas fronteiras, aproximações de desvios e demais locais críticos. A seleção definitiva será feita somente após a maquete estar totalmente operacional. S10 e S2 são pontos de ensaio, não instalações duplas definitivas.</p>
 </section>
 <section class="study-section" id="listagem-operacional-preliminar"><h2>Listagem operacional preliminar</h2>
-      <p>Na coluna “consequência proposta”, “indicar” significa mostrar e registrar a detecção do ímã naquele ponto, sem declarar a ocupação do trecho inteiro. O posicionamento automático dos desvios pertinentes à rota segue a filosofia já definida: cada comando dependerá da tabela de percursos e da validação das condições de segurança, incluindo a liberação do desvio antes de movimentá-lo. Áudio mencionado é apenas uma possibilidade pela proximidade no desenho.</p>
+      <p>“Indicar” significa mostrar e registrar a detecção naquele ponto, por Hall ou IV, sem declarar ocupado ou livre todo o trecho. As posições S1 a S19 permanecem independentes da tecnologia escolhida. A tabela não define qual sensor será utilizado. Os desvios pertinentes só poderão ser movimentados após confirmar as condições de segurança e a liberação da cauda. Áudio mencionado é uma possibilidade a validar.</p>
       <div class="table-scroll" role="region" aria-label="Tabela Sensor" tabindex="0"><table><thead><tr>
         <th scope="col">Sensor</th>
         <th scope="col">Gaveta</th>
@@ -208,7 +218,7 @@
         <tr>
           <th scope="row">S4</th>
           <td>GA1</td>
-          <td>L1 junto a D18 e D7</td>
+          <td>L1 junto a D7 (referência anterior a D18 a conferir)</td>
           <td>Indicar circulação na ligação lateral da Área 1.</td>
           <td>Sem confirmação de desvio livre: alertar, não mudar desvio sob trem.</td>
         </tr>
@@ -285,9 +295,9 @@
         <tr>
           <th scope="row">S15</th>
           <td>GA1</td>
-          <td>L4 junto a D19</td>
+          <td>L4 (referência anterior a D19 a conferir no layout atualizado)</td>
           <td>Indicar passagem pelo ramal L4.</td>
-          <td>Rota incompatível com D19: registrar e alertar.</td>
+          <td>Rota incompatível com o ramal: registrar e alertar.</td>
         </tr>
         <tr>
           <th scope="row">S16</th>
@@ -308,7 +318,7 @@
           <td>GA1</td>
           <td>L6, estacionamento de carga</td>
           <td>Indicar passagem. Ao FINALIZAR, conferir o ponto de parada 40 cm após S18.</td>
-          <td>Um Hall em S18 não confirma sozinho a parada no ponto.</td>
+          <td>Hall ou IV em S18 não confirma isoladamente a parada no ponto nem a liberação da cauda.</td>
         </tr>
         <tr>
           <th scope="row">S19</th>
@@ -329,8 +339,16 @@
           <td>Mostrar “sensor ativo”. Após prazo configurável, emitir aviso uma vez e registrar. A liberação do sensor não comprova trecho livre.</td>
         </tr>
         <tr>
-          <th scope="row">Dois sensores incompatíveis com a rota</th>
+          <th scope="row">Sequência de sensores incompatível com a rota</th>
           <td>Registrar sequência inesperada e alertar, preservar posições dos desvios até verificar a rota.</td>
+        </tr>
+        <tr>
+          <th scope="row">Hall e IV divergentes na mesma posição</th>
+          <td>Registrar os dois sinais, verificar a configuração e o intervalo previsto entre eventos. Se a divergência persistir, alertar e manter o bloqueio até TESTE/REARME seguro.</td>
+        </tr>
+        <tr>
+          <th scope="row">Cauda não confirmada ou marcha à ré</th>
+          <td>Manter protegidos os desvios e rotas conflitantes. Não liberar o trecho com base apenas em feixe livre, ausência de ímã ou tempo decorrido.</td>
         </tr>
         <tr>
           <th scope="row">Sensor esperado não atua</th>
@@ -348,7 +366,7 @@
     </section>
     <section class="study-section" id="revisao-da-cobertura-pelas-rotas-r1-a-r7"><h2>Revisão da cobertura pelas rotas R1 a R7</h2>
       <p>As rotas R1 a R7 executam continuamente até o comando FINALIZAR, concluindo o percurso em andamento antes do estacionamento. Novas rotas serão estudadas após a construção completa da ferrovia e os testes das rotas atuais.</p>
-      <p>Correção desta revisão: a primeira análise examinou apenas a posição dos sensores no desenho. Com as rotas já registradas, os ramais L3 e L8 não justificam novos sensores para R1 a R7. Somente uma ampliação futura desses percursos poderia justificar detectores próprios neles.</p>
+      <p>A cobertura de R1 a R7 permanece preliminar. Ramais L3 e L8 deverão ser reavaliados se forem incluídos em novos percursos ou manobras. A eventual instalação de sensores adicionais ou duplos dependerá dos testes com a maquete totalmente operacional.</p>
       <div class="table-scroll" role="region" aria-label="Tabela Rotas" tabindex="0"><table><thead><tr>
         <th scope="col">Rotas</th>
         <th scope="col">Percurso e verificação de sensores</th>
@@ -374,16 +392,19 @@
           <td>Concluir a volta corrente. Passageiros param na estação. Carga segue para L6. No sentido LO o encaminhamento é por D7, no OL por D1. Em ambos, a locomotiva passa por S18 e para 40 cm depois.</td>
         </tr>
       </tbody></table></div>
-      <p>Ponto crítico: S18 fornece a referência de passagem, mas o desenho não demonstra como o sistema confirmará uma parada exata 40 cm depois. Essa verificação deve anteceder a decisão de instalar outro sensor ou usar medição de percurso. Também é necessário conferir se as sequências de S1 a S19 distinguem R1/R4 de R2/R5 nos dois sentidos.</p>
+      <p>Ponto crítico: S18 fornece referência de passagem, mas não confirma parada exata 40 cm depois. Validar distância de parada, perfil de velocidade e saída da cauda antes de decidir sobre detecção complementar. Conferir também se as sequências de S1 a S19 distinguem R1/R4 de R2/R5 nos dois sentidos.</p>
       <p>As posições de desvios e sensores descritas na Especificação Funcional de agosto usam numeração SP antiga e não podem ser transferidas diretamente para o layout atual. Esta revisão usa as regras R1 a R7 do Diário de Bordo e mantém o mapeamento exato de cada rota para uma futura tabela de percurso.</p>
     </section>
     <section class="study-section" id="pontos-para-conferencia-antes-da-programacao"><h2>Pontos para conferência antes da programação</h2>
       <ul>
         <li>Confirmar S7: no layout aparece junto de D2, D3 e D4. Uma anotação anterior o colocava entre D12 e D13.</li>
+        <li>Conferir as referências antigas a D18 e D19 e as posições associadas a S4 e S15 no layout atualizado, sem atribuir comandos a desvios não confirmados.</li>
         <li>Transcrever R1, R2, R4 e R5 sobre o desenho atual, com os sensores na ordem de passagem e a posição exigida de cada desvio. Depois conferir as transições de R3, R6 e a seleção de R7.</li>
         <li>Detalhar os desvios relevantes à frente de cada composição e as condições para seu posicionamento automático seguro. A implantação inicial utilizará posição comandada, sem sensor dedicado à confirmação DI/AC. Eventual confirmação adicional será avaliada apenas para desvios problemáticos.</li>
         <li>Escolher para cada evento se haverá áudio AF1–AF7, buzzer, mensagem na TV, registro ou apenas atualização do sinóptico.</li>
-        <li>Definir tempos de estabilização, permanência, percurso e movimento dos servos, além da recuperação após falta de energia. Validar com uma locomotiva as detecções, a sequência e as respostas de segurança antes de habilitar as automações. Os testes funcionais do conjunto atual da GA3 ainda estão pendentes no Diário de Bordo.</li>
+        <li>Definir tempos de estabilização, permanência, percurso, movimento dos servos, confirmação da cauda e recuperação após falta de energia. Validar Hall e IV com locomotivas e vagões, incluindo paradas e marcha à ré, antes de habilitar automações.</li>
+        <li>Concluir os ensaios Hall/IV de S10 e avaliar S2. Registrar separadamente as leituras e a confiabilidade de cada tecnologia.</li>
+        <li>Após a maquete estar totalmente operacional, definir para cada uma das 19 posições se será utilizado Hall, IV ou ambos. Atualizar o mapa de entradas, cabeamento, software e documentação conforme os resultados.</li>
       </ul>
     </section>
     <p class="voltar"><a href="documentacao.html">← Voltar</a></p>
