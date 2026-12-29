@@ -116,7 +116,7 @@ article::after { content: ""; display: block; clear: both; }
 </p>
 
 <h1>Diário de Bordo - Parte 1/2</h1>
-<p style="margin:-10px 0 24px; font-size:.9rem;">(Atualizado em 26/12/26)</p>
+<p style="margin:-10px 0 24px; font-size:.9rem;">(Atualizado em 29/12/26)</p>
 
 
 <div class="intro">
@@ -179,25 +179,31 @@ loading="lazy">
 <h2>Alimentação elétrica e proteção</h2>
 <div style="display:flow-root;">
 <figure class="figura-energia" style="float:left; width:28%; max-width:260px; margin:.65em 1.25em .75em 0;">
-<a href="gcp-alimentacao-eletrica-115v.png"><img style="margin:0; auto; max-height:230px; width:auto; max-width:100%; object-fit:contain;" src="gcp-alimentacao-eletrica-115v.png" alt="Diagrama de blocos da alimentação geral da GCP, com rede medida de 115 V, disjuntor, DPS, nobreak, chave de segurança, K1 e distribuição geral"></a>
+<a href="gcp-alimentacao-eletrica-115v.png"><img style="margin:0 auto; max-height:230px; width:auto; max-width:100%; object-fit:contain;" src="gcp-alimentacao-eletrica-115v.png" alt="Diagrama de blocos da alimentação geral da GCP, com rede medida de 115 V, disjuntor, DPS, nobreak, chave de segurança, K1 e distribuição geral"></a>
 <figcaption>Sugestão de diagrama de blocos da alimentação geral da GCP. Clique no desenho para ampliá-lo.</figcaption>
 </figure>
 <p style="margin-top:.65em;"><strong>Filosofia adotada:</strong> alimentação protegida, setorizada e de fácil manutenção. Circuitos, proteções, terminais e bitolas serão detalhados nos projetos Elétrico e de Cabeamento.</p>
 <p><strong>Rede elétrica:</strong> medida de 115 Vca, em substituição à referência anterior de 127 V. Conferir a compatibilidade dos equipamentos antes da montagem definitiva.</p>
-<p><strong>Proteção geral:</strong> disjuntor de 10 A, DPS, nobreak SMS de 600 VA (SMA), chave de segurança, K1 e distribuição às gavetas. DPS aprovado. SMA reprovado: 22 s com LED de 15 W após 24 h de recarga. Encaminhar à assistência técnica. Consultar <a href="teste-bateria-nobreak-sms.html">Teste de autonomia da bateria do nobreak SMS – 600 VA</a>.</p>
-<p><strong>Segurança e rearme:</strong> chave NF após o nobreak, desligamento por K1, novo acionamento pelo botão LIGA (NA) com selo e LED verde. Sem religamento automático após rearme.</p>
-<p>Os diagramas de blocos e multifilar são pré-projetos a validar. As pendências estão na <a href="diario-de-bordo-2.html">Parte 2/2</a>.</p>
+<p><strong>Proteção geral:</strong> rede de 115 Vca → disjuntor de 10 A com tomada → DPS de três pinos → nobreak SMS de 600 VA (SMA) → chave de segurança NF → relé K1 → chave D–0–A → distribuição às gavetas. DPS aprovado. SMA reprovado: 22 s com LED de 15 W após 24 h de recarga. Encaminhar à assistência técnica. Consultar <a href="teste-bateria-nobreak-sms.html">Teste de autonomia da bateria do nobreak SMS – 600 VA</a>.</p>
+<p><strong>Segurança e rearme:</strong> a chave de segurança NF interrompe a fase após o SMA. K1 possui circuito de selo, acionado pelo botão LIGA (NA). O sinalizador verde MAQUETE LIGADA está previsto entre os bornes 4 e 8 de K1. O neutro e o terra de proteção não passam pela chave de segurança.</p>
+<h3>GCP — Relé K1 e proteção contra religamento automático</h3>
+<p><strong>Testes em bancada:</strong> relé K1 com bobina de 110 Vca e resistência medida de 2,80 kΩ. Confirmados acionamento, LED próprio do relé e continuidade dos contatos. Na vista superior do soquete, da esquerda para a direita: 1/2 (NF), 3/4 (NA), 5/6 (COM) e 7/8 (bobina).</p>
+<p>Desenergizado: continuidade entre 1–5 e 2–6, sem continuidade entre 3–5 e 4–6. Energizado: situação inversa. Uma primeira leitura de 3–5 energizado não apresentou continuidade, confirmada na repetição. Repetir ciclos antes da aprovação definitiva.</p>
+<p><strong>Falta e retorno de energia:</strong> na falta da rede, o SMA mantém K1 energizado enquanto houver autonomia. Esgotada a bateria, K1 desenergiza, os contatos 3–5 e 4–6 abrem, o selo é desfeito e a chave D–0–A perde alimentação. As gavetas por ela alimentadas desligam e a tração é interrompida.</p>
+<p>Com o retorno da energia e a saída do SMA restabelecida, K1 permanece desenergizado. A maquete somente voltará a ser alimentada após o acionamento manual do botão LIGA, desde que as condições de segurança estejam restabelecidas. Comportamento previsto, ainda a confirmar no circuito completo.</p>
+<p><strong>Resultado:</strong> aprovado o funcionamento básico do relé em bancada, sem carga. Pendentes a validação do selo, do sinalizador verde, da capacidade dos contatos para as cargas previstas e dos ensaios de falta e retorno de energia. Publicação dos testes e interligações do relé K1 da GCP na Biblioteca ainda pendente.</p>
+<p>Os diagramas de blocos e multifilar são pré-projetos a atualizar conforme as decisões sobre K1 e a distribuição em 115 Vca. As pendências estão na <a href="diario-de-bordo-2.html">Parte 2/2</a>.</p>
 </div>
 <div style="clear:both;"></div>
 <figure style="width:100%; margin:1.25em auto; clear:both;">
-<a href="gcp-multifilar-115v-microsd.png"><img src="gcp-multifilar-115v-microsd.png" alt="Diagrama multifilar de força e comando da GCP, alimentação de 115 Vca, proteção, contator K1, distribuição geral e módulo microSD" style="display:block; margin:0 auto; width:100%; height:auto;"></a>
+<a href="gcp-multifilar-115v-microsd.png"><img src="gcp-multifilar-115v-microsd.png" alt="Diagrama multifilar de força e comando da GCP, alimentação de 115 Vca, proteção, relé K1, distribuição geral e módulo microSD" style="display:block; margin:0 auto; width:100%; height:auto;"></a>
 <figcaption style="margin-top:.35em; font-size:.9rem;">GCP — Diagrama multifilar de força e comando. Clique no desenho para ampliá-lo.</figcaption>
 </figure>
 <h3>Seleção dos modos de operação e distribuição de baixa tensão</h3>
-<p>Chave A–0–D: A habilita apenas a GAR Frateschi, 0 desenergiza a tração e D habilita o sistema digital</p>
-<p>Após ensaio da fonte de 24 V e buck, adotada fonte dedicada de 5 Vcc para o barramento geral. O conjunto 24 V/buck poderá ser aproveitado na GES. Consultar <a href="teste-fonte-24v-buck.html">Teste da fonte de 24 V com Buck</a>.</p>
+<p>Chave D–0–A: D habilita o sistema digital e suas gavetas. 0 desenergiza a tração. A habilita a GAR Frateschi. A distribuição às gavetas será em 115 Vca, com fontes locais de 5 Vcc onde necessárias.</p>
+<p>Após ensaio da fonte de 24 V e buck, adotada fonte dedicada de 115 Vca/5 Vcc para o barramento geral, a instalar na GCP. O conjunto 24 V/buck poderá ser aproveitado na GES. Consultar <a href="teste-fonte-24v-buck.html">Teste da fonte de 24 V com Buck</a>.</p>
 <p>Instalados os barramentos de L1, L2, +5 V e GND. O barramento de 5 V atende sensores e iluminação. Servos recebem alimentação das fontes locais por meio do relé. Consultar <a href="#ga3-fontes">GA3 — Alimentação elétrica</a>.</p>
-<p>O barramentos sob a mesa foi fechado em anel.</p>
+<p>Os barramentos sob a mesa foram fechados em anel.</p>
 <h3>Histórico da proteção e alimentação da GA3</h3>
 <p>Instalado o PIP (Protetor de Inversão de Polaridade) na GA3. Proteção contra curto e sobrecorrente foi definida no item acima Alimentação elétrica e proteção.</p>
 
@@ -205,7 +211,7 @@ loading="lazy">
 <p>GND dos MOSFETs identificado por fio branco malhado de preto. Consultar <a href="#ga3-fontes">GA3 — Alimentação elétrica</a>.</p>
 <p>ESP32 alimentada por USB na bancada. Validar a alimentação definitiva pelo VIN antes do contato NO, mantendo o controle ativo com servos desligados. Conferir compatibilidade do uso simultâneo de VIN e USB.</p>
 <h3>Leitura do sentido de circulação</h3>
-<p>Estudadas as alternativas para identificar automaticamente o sentido selecionado na GAR Frateschi, utilizando o contato auxiliar da GAR eletrônica ou um circuito com optoacoplador PC817 para detectar a polaridade da saída de tração.Ver desenho de referência com PC817.</p>
+<p>Estudadas as alternativas para identificar automaticamente o sentido selecionado na GAR Frateschi, utilizando o contato auxiliar da GAR eletrônica ou um circuito com optoacoplador PC817 para detectar a polaridade da saída de tração. Ver desenho de referência com PC817.</p>
 <p>Os OA informarão o sentido comandado à GCP. A transferência L1/L2 exige solução própria, sem interligar indevidamente os controladores.</p>
 <p>Concluída a montagem da GAR Frateschi e seu suporte, com controladores independentes para L1 e L2. Consultar <a href="teste-ga3-frateschi.html">Teste da GA3 com o controlador Frateschi</a>.</p>
 
@@ -217,7 +223,7 @@ loading="lazy">
 <p><strong>Filosofia adotada:</strong> distribuir as funções em gavetas, facilitando manutenção e testes. Dimensões, conexões e circuitos serão detalhados nos projetos técnicos.</p>
 <p>Gavetas definidas:</p>
 <ul>
-<li>GCP — Controle Principal: alimentação, segurança, modos A–0–D, duas ESP32, comunicação, tablet, TV e caixa-preta.</li>
+<li>GCP — Controle Principal: alimentação, segurança, modos D–0–A, duas ESP32, comunicação, tablet, TV e caixa-preta.</li>
 <li>GA1 — Área 1: serviços, Estação, pátio, manutenção, sensores, desvios e iluminação.</li>
 <li>GA2 — Área 2: Túnel. Sensores, desvios e iluminação.</li>
 <li>GA3 — Área 3: Armazéns. Sensores, desvios e iluminação.</li>
