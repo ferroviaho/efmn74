@@ -131,6 +131,10 @@
     th { background: #fff7dc; }
     .tabela { overflow-x: auto; }
     .data { color: #555; margin: 0 0 18px; font-size: .95rem; }
+    .bornes-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+    .bornes-layout img { display: block; width: 100%; height: auto; }
+    .bornes-layout > .tabela { min-width: 0; }
+    @media (max-width: 700px) { .bornes-layout { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -155,6 +159,8 @@
       <p>Bobina identificada como 110 Vca. Resistência medida: 2,80 kΩ. Foram observados o acionamento mecânico (estalo) e a sinalização do próprio relé ao ligar e desligar.</p>
       <h3>Identificação dos bornes do soquete</h3>
       <p>Numeração identificada nos testes, em vista superior do soquete. Confirmar a disposição física e a orientação no próprio componente antes das ligações.</p>
+      <div class="bornes-layout">
+        <img src="vista-superior-bornes-k1.png" alt="Vista superior dos bornes do relé K1">
       <div class="tabela">
         <table>
           <thead><tr><th>Bornes</th><th>Função</th></tr></thead>
@@ -165,6 +171,7 @@
             <tr><td>7 e 8</td><td>Bobina</td></tr>
           </tbody>
         </table>
+      </div>
       </div>
       <h3>Resultados dos testes de continuidade</h3>
       <div class="tabela">
