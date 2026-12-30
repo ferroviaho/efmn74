@@ -197,7 +197,7 @@ loading="lazy">
 <div style="clear:both;"></div>
 <figure style="width:100%; margin:1.25em auto; clear:both;">
 <a href="gcp-multifilar-115v-microsd.png"><img src="gcp-multifilar-115v-microsd.png" alt="Diagrama multifilar anterior da GCP, alimentação e módulo microSD" style="display:block; margin:0 auto; width:100%; height:auto;"></a>
-<figcaption style="margin-top:.35em; font-size:.9rem;">GCP — Diagrama multifilar anterior, a revisar para o comando via Wi-Fi. Clique no desenho para ampliá-lo.</figcaption>
+<figcaption style="margin-top:.35em; font-size:.9rem;">GCP — Diagrama multifilar anterior, a revisar para o comando via Wi-Fi. Clique no desenho Ver desenho de referência com PC817.para ampliá-lo.</figcaption>
 </figure>
 <h3>Seleção dos modos de operação e distribuição de baixa tensão</h3>
 <p><strong>Seleção virtual D–0–A:</strong> "D" habilita o sistema digital, "0" desabilita os dois modos e a tração e "A habilita a GAR Frateschi. A proposta prevê dois contatores (KD e KA), com intertravamentos elétrico e mecânico independentes da ESP32-B. Toda mudança de modo deverá passar por "0" e confirmar o desligamento anterior antes da liberação do outro modo.</p>
@@ -212,7 +212,7 @@ loading="lazy">
 <p>GND dos MOSFETs identificado por fio branco malhado de preto. Consultar <a href="#ga3-fontes">GA3 — Alimentação elétrica</a>.</p>
 <p>ESP32 alimentada por USB na bancada. Validar a alimentação definitiva pelo VIN antes do contato NO, mantendo o controle ativo com servos desligados. Conferir compatibilidade do uso simultâneo de VIN e USB.</p>
 <h3>Leitura do sentido de circulação</h3>
-<p>Estudadas as alternativas para identificar automaticamente o sentido selecionado na GAR Frateschi, utilizando o contato auxiliar da GAR eletrônica ou um circuito com optoacoplador PC817 para detectar a polaridade da saída de tração. Ver desenho de referência com PC817.</p>
+<p>Estudadas as alternativas para identificar automaticamente o sentido selecionado na GAR Frateschi, utilizando um circuito com optoacoplador (OA) PC817 para detectar a polaridade da saída de tração.</p>
 <p>Os OA informarão o sentido comandado à GCP. A transferência L1/L2 exige solução própria, sem interligar indevidamente os controladores.</p>
 <p>Concluída a montagem da GAR Frateschi e seu suporte, com controladores independentes para L1 e L2. Consultar <a href="teste-ga3-frateschi.html">Teste da GA3 com o controlador Frateschi</a>.</p>
 
@@ -231,8 +231,7 @@ loading="lazy">
 <li>GES — Efeitos Sonoros: será confeccionada por último. Definir posição e dimensões.</li>
 </ul>
 
-<p>O módulo de dois relés será inicialmente testado na bancada da ESP32-B, sem cargas da rede. Sua eventual aplicação no circuito definitivo dependerá dos resultados e da revisão dos diagramas.</p>
-<p>Adotado um relé para comandar em conjunto a alimentação dos cinco servos. MOSFETs destinados à iluminação e a outras cargas.</p>
+<p>Na GA3 foi adotado um relé para comandar em conjunto a alimentação dos cinco servos. MOSFETs destinados à iluminação e a outras cargas.</p>
 
 
 
@@ -242,7 +241,7 @@ loading="lazy">
 
 <p>Aprovados em bancada cinco servos sem carga, pares aleatórios, dez ciclos, interrupção manual, buzzer e falha simulada com bloqueio e reconhecimento. Instalação mecânica e validação na via pendentes.</p>
 <p>Buzzer da GA3 aprovado: 3,24 V, três bipes, acionamento por nível baixo e silêncio ao término. Comando no GPIO25.</p>
-<p>Revisadas as conexões do relé (IN1/GPIO23) e os jumpers da GA3. Conferir o mapa atualizado antes da energização.</p>
+
 <p>Identificação atual dos conectores: X0 — 5 V/GND. X1 — +5 V dos servos pelo relé. X2 — LEDs. X3 — sinais dos servos. X4 — sinais Hall/IV. O antigo X2 de GND dos servos foi desativado.</p>
 <p>Confirmados GPIO23 → IN1, NO → X1 e MOSFET 1 PWM → GPIO26. Registrar o destino físico e a cor de VIN− no mapa de ligações.</p>
 <p>Aprovados os quatro MOSFETs em bancada (0 V desligado e aproximadamente 4,9 V ligado). Falta validar as cargas reais. Consultar <a href="biblioteca.html">Biblioteca</a> / <a href="GA3-Testes-dos-4-modulos-Mosfets.html">GA3 — Testes dos 4 módulos Mosfets</a>.</p>
@@ -267,8 +266,8 @@ loading="lazy">
 <img style="margin:0 auto; max-height:196px; width:auto; max-width:100%; object-fit:contain;" src="esp32-entre-protoboards.jpg" alt="ESP32 de 30 pinos entre duas protoboards" loading="lazy">
 </figure>
 <ol style="list-style-position:inside;padding-left:0;margin-top:0;">
-<li>Utilizar duas protoboards de 830 pontos, com ESP32 entre elas e acesso aos pinos.</li>
-<li>Fixar as protoboards na vertical, com acesso ao USB da ESP32 pela borda inferior do MDF.</li>
+<p>Utilizar duas protoboards de 830 pontos, com ESP32 entre elas e acesso aos pinos.</p>
+<p>Fixar as protoboards na vertical, com acesso ao USB da ESP32 pela borda inferior do MDF.</p>
 </ol>
 <p>Fixar provisoriamente os Sindais de baixa tensão com Tekbond 125. Parafusar após concluir a gaveta.</p>
 <p>As setas do desenho identificam os furos disponíveis para os jumpers.</p>
