@@ -47,6 +47,7 @@
   <main>
     <p class="voltar topo"><a href="documentacao.html">← Voltar</a></p>
     <h1>Roteiro para programar a EFMN 74</h1>
+    <p>(Atualizado em 30/12/26)</p>
     <p>Siga esta ordem para recuperar as decisões de operação, conferir a montagem
       e escolher os ensaios que vão validar cada parte do software.</p>
     <ol class="roteiro">
@@ -87,7 +88,7 @@
       </li>
       <li>
         <h2>Ensaios operacionais</h2>
-        <p>Comece pelo teste entre GCP e GA3. Confira comandos e leituras sem
+        <p>Após os testes locais, teste a comunicação entre GCP e GA3. Confira comandos e leituras sem
           circulação e depois faça os percursos supervisionados. Use os testes
           de ajustes operacionais para os cenários com uma e duas locomotivas.</p>
         <p><a href="teste-operacional-preliminar.html">Teste operacional preliminar</a>
@@ -104,6 +105,46 @@
           <a href="GA3-Testes-dos-sensores-Hall-S10-S14.html">Sensores Hall S10 a S14</a> -->
           <a href="GA3-Testes-dos-4-modulos-Mosfets.html">Quatro MOSFETs</a>
         </p>
+      </li>
+      <li>
+        <h2>Desenvolvimento independente das gavetas</h2>
+        <p>Desenvolver e testar GA1, GA2 e GA3 antes da conclusão da GCP.
+          Prever modo de bancada com simulação das respostas da GCP para
+          validar as rotinas locais de sensores Hall e IV, servos e saídas.</p>
+        <p>Implementar confirmação de comandos, timeout e tratamento da
+          indisponibilidade da comunicação sem travar o firmware.</p>
+      </li>
+      <li>
+        <h2>Comando da GCP por Wi-Fi</h2>
+        <p>Programar a ESP32-B em C++ com servidor HTML local. Utilizar
+          inicialmente o iPhone pelo Safari e posteriormente o tablet.</p>
+        <p>Prever comandos LIGA, DESLIGA e seleção D–0–A. Toda mudança
+          de modo deve passar por 0, com confirmação do desligamento
+          anterior. KD e KA devem ter intertravamento elétrico e mecânico
+          independente do software.</p>
+        <p>Após abertura da CS ou perda total da alimentação, impedir
+          religamento automático. O rearme físico local não deve energizar
+          a maquete. Exigir comando LIGA posterior. Eventual rearme por
+          Wi-Fi permanece sujeito a avaliação e validação de segurança.</p>
+        <p>Priorizar o teste de bancada do Wi-Fi e dos comandos em baixa
+          tensão, sem cargas de força, antes de definir módulos adicionais.
+          Verificar perda de comunicação e retorno da alimentação.</p>
+      </li>
+      <li>
+        <h2>Autodiagnóstico e supervisão do sistema (SSD)</h2>
+        <p>Implementar supervisão recíproca das ESP32-A e ESP32-B por
+          heartbeat, watchdog, identificação da causa de reinicialização,
+          intensidade do sinal Wi-Fi (RSSI) e memória disponível.</p>
+        <p>Supervisionar a comunicação com as gavetas e verificar a
+          gravação no microSD. Registrar eventos, falhas e testes em CSV
+          na Caixa-preta da EFMN 74. Informar qual falha ocorreu, onde
+          ocorreu e o que fazer para corrigir e rearmar.</p>
+        <p>Prever, conforme necessidade confirmada nos testes, detecção
+          isolada de presença CA (rede, saída SMA, após CS, saída K1,
+          KD e KA), realimentação dos contatores, monitoramento de 5 V
+          e corrente CC, buzzer, temperatura e relógio de tempo real.</p>
+        <p>A seleção e aquisição de hardware adicional ficam condicionadas
+          aos resultados dos testes e ao dimensionamento elétrico.</p>
       </li>
     </ol>
     <footer class="rodape">
