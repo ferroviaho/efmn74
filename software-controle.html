@@ -24,7 +24,7 @@
       background: var(--bg);
       color: var(--ink);
       font-family: Georgia, "Times New Roman", serif;
-      line-height: 1.6;
+      line-height: 1.35;
     }
  
     .site-header {
@@ -83,14 +83,14 @@
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 22px 24px;
+      padding: 14px 18px;
     }
  
     .card h2 { margin-bottom: 8px; }
     .card p { margin: 0 0 12px; }
     .conteudo { margin-bottom: 24px; }
     .conteudo ul, .exemplo ul { margin-bottom: 0; padding-left: 24px; }
-    .conteudo li, .exemplo li { margin: 8px 0; }
+    .conteudo li, .exemplo li { margin: .35em 0; }
  
     .exemplo {
       border-left: 5px solid var(--gold);
@@ -123,29 +123,30 @@
       h1 { font-size: 1.75rem; }
       .grid { grid-template-columns: 1fr; }
     }
-      .secao { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; margin-bottom: 24px; }
+      .secao { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 24px; }
     .secao h2 { margin-top: 26px; }
     .secao h2:first-child { margin-top: 0; }
     table { width: 100%; border-collapse: collapse; }
     th, td { border: 1px solid #d9d9d9; padding: 12px; text-align: left; vertical-align: middle; }
     th { background: #eee; text-align: center; }
     .tabela { overflow-x: auto; }
+    article p, main p { margin: 0.35em 0; text-align: justify; }
+    main h1, main h2, main h3 { text-align: left; }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="index.html"><img src="logo-efmn74.PNG" alt="Logomarca da Ferrovia EFMN 74" class="header-logo"></a>
-      <div class="header-text">
-        <p class="header-title">Ferrovia EFMN 74 - Escala HO</p>
-        <p class="header-subtitle">Construção, automação, memória e documentação</p>
-      </div>
-    </div>
-  </header>
+  <div id="cabecalho"></div>
+<script>
+  fetch('cabecalho.html').then(r => {
+    if (!r.ok) throw new Error('Cabeçalho indisponível');
+    return r.text();
+  }).then(html => { document.getElementById('cabecalho').innerHTML = html; })
+    .catch(() => { document.getElementById('cabecalho').textContent = 'Ferrovia EFMN 74 - Escala HO'; });
+</script>
   <main>
     <p class="voltar"><a href="documentacao.html">← Voltar</a></p>
     <h1>Estudo preliminar de software</h1>
-      <p>Relatório de decisões para implementação<br>Conversas de 26 de outubro de 2026 • Revisão de 27 de outubro de 2026</p>
+      <p>Relatório de decisões para implementação<br>(Atualizado em 30/12/26)</p>
       <p>O software de controle será organizado em módulos por gaveta. A GA3 servirá de base para desenvolver e testar as funções comuns às GA1, GA2 e GA3. O sistema deverá validar comandos, informar impedimentos e oferecer uma sequência de teste e rearme após a correção de uma falha.</p>
       <p>Este documento registra os requisitos definidos para o desenvolvimento. As funções descritas ainda precisam ser implementadas e verificadas. As escolhas que dependem da montagem ou de ensaios estão reunidas ao final.</p>
     <section class="secao">
@@ -156,13 +157,13 @@
       <p>As funções comuns, depois de testadas na GA3, poderão ser reutilizadas na GA1 e na GA2. Cada gaveta terá sua própria configuração de desvios, GPIOs, posições dos servos e tempos de movimento. Uma alteração comum deverá ser conferida em cada gaveta antes do uso operacional.</p>
       <p>Exemplo: uma melhoria na validação de comandos pode ser aproveitada nas três gavetas. Os ângulos necessários para movimentar cada desvio continuam sendo ajustados individualmente.</p>
       <h2>3 Etapa inicial de implantação</h2>
-      <p>A implantação começará pelo comando dos servos. Os testes serão progressivos, com um servo e depois dois, três, quatro e cinco, inicialmente fora dos desvios. O resultado desses ensaios deverá ser registrado antes da instalação nos mecanismos.</p>
+      <p>A implantação começou pelos testes progressivos dos servos da GA3, com até cinco servos conectados. Os ensaios locais de servos, MOSFETs e entradas Hall servirão de base para os testes integrados. A validação operacional permanece necessária.</p>
       <p>Enquanto os sensores de presença não estiverem implantados, o software não poderá verificar automaticamente a ocupação dos trechos. Nessa etapa, a supervisão da circulação e da posição dos desvios dependerá do operador.</p>
     </section>
     <section class="secao">
       <h2>Alimentação e execução dos comandos</h2>
       <h3>4 O que o relé faz</h3>
-      <p>Na GA3, o relé comuta o positivo de 5 V destinado ao grupo de cinco servos, pelo X1. O GND dos servos permanece comum pelo X2. Quando o contato do relé fecha, a alimentação fica disponível para todos os servos desse grupo.</p>
+      <p>Na GA3, o relé comuta o positivo de 5 V destinado ao grupo de cinco servos, pelo X1. O GND dos servos permanece conectado à barra GND comum. O X2 destina-se às saídas AF. Quando o contato do relé fecha, a alimentação fica disponível para todos os servos desse grupo.</p>
       <p>Cada servo recebe seu sinal de posição por uma GPIO própria da ESP32. O programa escolhe o servo pelo pino correspondente e envia a posição desejada. Fechar o relé não é uma ordem para mudar todos os desvios.</p>
       <h3>5 Quando o relé liga e desliga</h3>
       <p>O programa deverá autorizar a alimentação dos servos somente quando houver condições de operação ou de teste. Antes de um acionamento, deverá verificar o estado da gaveta e os bloqueios aplicáveis.</p>
@@ -219,12 +220,30 @@
             <tr><td>Relé e sustentação</td><td>Definir se os servos permanecerão alimentados ou se o relé poderá desligar após o movimento.</td></tr>
             <tr><td>Partida e reinício</td><td>Verificar sinais iniciais, movimentos inesperados e estado da gaveta ao reiniciar.</td></tr>
             <tr><td>Tempos e posições</td><td>Ajustar e testar individualmente os ângulos e os tempos de cada servo.</td></tr>
-            <tr><td>Comunicação</td><td>Definir a comunicação entre os módulos e o comportamento em caso de perda de comunicação.</td></tr>
+            <tr><td>Comunicação</td><td>Validar a comunicação Wi-Fi, confirmações, timeout e comportamento seguro em caso de perda de comunicação.</td></tr>
             <tr><td>Alcance do bloqueio</td><td>Definir quando uma falha bloqueia uma rota, uma área ou toda a ferrovia.</td></tr>
             <tr><td>Confirmação de posição</td><td>Avaliar onde será necessária detecção adicional para confirmar a posição real dos desvios.</td></tr>
           </tbody>
         </table>
       </div>
+    </section>
+    <section class="secao">
+      <h2>Arquitetura e decisões complementares</h2>
+      <h3>14 Desenvolvimento independente das gavetas</h3>
+      <p>GA1, GA2 e GA3 poderão ser desenvolvidas e testadas antes da conclusão da GCP. O modo de bancada simulará respostas da GCP para testar sensores Hall e IV, servos e saídas locais, sem liberar circulação real por simulação.</p>
+      <p>A comunicação Wi-Fi deverá prever confirmação de comandos, timeout e tratamento de indisponibilidade sem travar o firmware. Na perda de comunicação, bloquear novas ordens de movimento e aplicar a condição segura prevista para a área. Validar o alcance dos bloqueios em ensaio.</p>
+      <h3>15 Controle principal e painel</h3>
+      <p>A ESP32-A será destinada à coordenação operacional da ferrovia. A ESP32-B será destinada ao comando e à supervisão da alimentação da GCP. O painel HTML local será acessado pelo Safari do iPhone e posteriormente pelo tablet. A implementação será em C++.</p>
+      <p>O primeiro ensaio Wi-Fi será realizado em bancada, sem K1, KD e KA, com módulo de dois relés e cargas simuladas de baixa tensão. A aquisição de outros módulos dependerá dos resultados.</p>
+      <h3>16 Intertravamento e rearme da GCP</h3>
+      <p>A seleção D–0–A deverá passar obrigatoriamente por 0 e confirmar o desligamento anterior. KD e KA terão intertravamento elétrico e mecânico independente do software. A CS NF física continuará independente do Wi-Fi.</p>
+      <p>Após abertura da CS ou perda total da alimentação, K1 deverá permanecer desligado. O REARME físico local apenas autorizará um comando LIGA posterior pelo painel. Não haverá religamento automático. O rearme operacional de falhas de desvios é distinto do rearme físico da GCP.</p>
+      <h3>17 Sistema de autodiagnóstico (SSD)</h3>
+      <p>Priorizar a supervisão recíproca das ESP32 por heartbeat, watchdog, causa de reinicialização, intensidade do sinal Wi-Fi (RSSI), memória disponível, comunicação com as gavetas e verificação de gravação no microSD. As mensagens deverão indicar qual falha, onde ocorreu e o que verificar.</p>
+      <p>Recursos adicionais a avaliar após os testes: detecção isolada de presença CA na rede, saída SMA, após CS, saída K1, KD e KA. Realimentação por contatos auxiliares de KD e KA, preferencialmente espelho quando aplicável. Monitoramento de tensão e corrente de 5 V com INA226 e shunt dimensionado, buzzer, temperatura DS18B20 e relógio DS3231. A presença de tensão não comprova a posição mecânica dos contatos.</p>
+      <h3>18 Caixa-preta da EFMN 74</h3>
+      <p>Registrar automaticamente no microSD da GCP os comandos, confirmações, falhas, bloqueios, rearme, reinicializações e resultados dos testes em arquivos CSV. Prever relatórios em DOC/PDF. A indisponibilidade de gravação deverá ser sinalizada e não poderá impedir a execução das funções de segurança.</p>
+      <p>Os requisitos complementares ainda dependem de implementação e validação. O detalhamento da programação ficará no Roteiro para programar o software.</p>
     </section>
     <footer class="voltar" style="margin: 1.6em 0 0;"><a href="documentacao.html">&lt;- Voltar</a></footer>
   </main>
