@@ -116,7 +116,7 @@ article::after { content: ""; display: block; clear: both; }
 </p>
 
 <h1>Diário de Bordo - Parte 1/2</h1>
-<p style="margin:-10px 0 24px; font-size:.9rem;">(Atualizado em 29/12/26)</p>
+<p style="margin:-10px 0 24px; font-size:.9rem;">(Atualizado em 30/12/26)</p>
 
 
 <div class="intro">
@@ -150,11 +150,11 @@ article::after { content: ""; display: block; clear: both; }
 <p>A1 — Serviços: Estação, pátio de cargas, manutenção e rotunda. A2 — Túnel. A3 — Armazéns. S1 delimita A1 ↔ A2 e S2 delimita A1 ↔ A3.</p>
 <p>GA1, GA2 e GA3 serão instaladas próximas aos componentes de suas áreas, reduzindo os cabos de sinal e facilitando testes e manutenção.</p>
 
-  <p>Adotada arquitetura distribuída: duas ESP32 na GCP para supervisão e comunicação, e uma em cada gaveta de área para os comandos e leituras locais.</p>
-<p>As ESP32 das áreas comunicarão seus dados à GCP e terão software C++ próprio.</p>
+<p>Adotada arquitetura distribuída: duas ESP32 na GCP e uma em cada gaveta de área. A ESP32-A concentrará a supervisão operacional, a comunicação com as áreas e a caixa-preta. A ESP32-B ficará dedicada ao comando da alimentação e dos modos de operação.</p>
+<p>As ESP32 das áreas comunicarão seus dados à GCP e terão software C++ próprio, permitindo desenvolvimento e testes independentes da GCP.</p>
 <p>A GES concentrará os efeitos sonoros com ESP32 e módulos próprios. As gavetas das áreas manterão sensores, desvios e iluminação. Buzzers locais independentes.</p>
-<p>Adotados os modos Analógico e Digital/DCC, preservando o uso das locomotivas existentes e possibilitando operação analógica simples por visitantes. Tablet e TV formarão as interfaces de operação e visualização.</p>
-
+<p>Adotados os modos Analógico e Digital/DCC, preservando o uso das locomotivas existentes. O comando da GCP será inicialmente pelo iPhone, via Wi-Fi local, e posteriormente pelo tablet. A TV continuará prevista para visualização da operação.</p>
+<p>Dispensada a CCE externa de comando. A chave de segurança (CS) NF ficará sobre a mesa, e o botão físico REARME ficará na própria GCP.</p>
 
 </article>
 
@@ -179,34 +179,35 @@ loading="lazy">
 <h2>Alimentação elétrica e proteção</h2>
 <div style="display:flow-root;">
 <figure class="figura-energia" style="float:left; width:28%; max-width:260px; margin:.65em 1.25em .75em 0;">
-<a href="gcp-alimentacao-eletrica-115v.png"><img style="margin:0 auto; max-height:230px; width:auto; max-width:100%; object-fit:contain;" src="gcp-alimentacao-eletrica-115v.png" alt="Diagrama de blocos da alimentação geral da GCP, com rede medida de 115 V, disjuntor, DPS, nobreak, chave de segurança, K1 e distribuição geral"></a>
-<figcaption>Sugestão de diagrama de blocos da alimentação geral da GCP. Clique no desenho para ampliá-lo.</figcaption>
+<a href="gcp-alimentacao-eletrica-115v.png"><img style="margin:0 auto; max-height:230px; width:auto; max-width:100%; object-fit:contain;" src="gcp-alimentacao-eletrica-115v.png" alt="Diagrama anterior de blocos da alimentação geral da GCP"></a>
+<figcaption>Diagrama anterior de blocos da alimentação geral da GCP, mantido como referência histórica. A revisão para comando via Wi-Fi está pendente.</figcaption>
 </figure>
 <p style="margin-top:.65em;"><strong>Filosofia adotada:</strong> alimentação protegida, setorizada e de fácil manutenção. Circuitos, proteções, terminais e bitolas serão detalhados nos projetos Elétrico e de Cabeamento.</p>
 <p><strong>Rede elétrica:</strong> medida de 115 Vca, em substituição à referência anterior de 127 V. Conferir a compatibilidade dos equipamentos antes da montagem definitiva.</p>
-<p><strong>Proteção geral:</strong> rede de 115 Vca → disjuntor de 10 A com tomada → DPS de três pinos → nobreak SMS de 600 VA (SMA) → chave de segurança NF → relé K1 → chave D–0–A → distribuição às gavetas. SMA reprovado. Encaminhar à assistência técnica. Consultar <a href="teste-bateria-nobreak-sms.html">Teste de autonomia da bateria do nobreak SMS – 600 VA</a>.</p>
-<p><strong>Segurança e rearme:</strong> a chave de segurança NF interrompe a fase após o SMA. K1 possui circuito de selo, acionado pelo botão LIGA (NA). O sinalizador verde MAQUETE LIGADA está previsto entre os bornes 4 e 8 de K1. O neutro e o terra de proteção não passam pela chave de segurança.</p>
+<p><strong>Proteção geral:</strong> rede de 115 Vca → caixa com disjuntor de 10 A e tomada de três pinos → DPS → nobreak SMS de 600 VA (SMA) → CS NF. Após a CS, estão previstos o circuito de comando da ESP32-B e o circuito de potência com K1 e seleção D–0–A. SMA reprovado e destinado à assistência técnica. Consultar <a href="teste-bateria-nobreak-sms.html">Teste de autonomia da bateria do nobreak SMS – 600 VA</a>.</p>
+<p><strong>Segurança e rearme:</strong> a CS interromperá a alimentação a jusante, independentemente do Wi-Fi e do software. O circuito de comando terá alimentação própria, independente das saídas de K1 e dos modos D/A. A abertura da CS ou a perda total de alimentação exigirá REARME físico local e, depois, comando LIGA pelo iPhone. REARME não energizará a maquete.</p>
 <h3>GCP — Relé K1 e proteção contra religamento automático</h3>
 <p><strong>Testes em bancada:</strong> relé K1 com bobina de 110 Vca e resistência medida de 2,80 kΩ. Confirmados acionamento, LED próprio do relé e continuidade dos contatos. Na vista superior do soquete, da esquerda para a direita: 1/2 (NF), 3/4 (NA), 5/6 (COM) e 7/8 (bobina).</p>
 <p>Desenergizado: continuidade entre 1–5 e 2–6, sem continuidade entre 3–5 e 4–6. Energizado: situação inversa. Uma primeira leitura de 3–5 energizado não apresentou continuidade, confirmada na repetição. Repetir ciclos antes da aprovação definitiva.</p>
-<p><strong>Falta e retorno de energia:</strong> na falta da rede, o SMA mantém K1 energizado enquanto houver autonomia. Esgotada a bateria, K1 desenergiza, os contatos 3–5 e 4–6 abrem, o selo é desfeito e a chave D–0–A perde alimentação. As gavetas por ela alimentadas desligam e a tração é interrompida.</p>
-<p>Com o retorno da energia e a saída do SMA restabelecida, K1 permanece desenergizado. A maquete somente voltará a ser alimentada após o acionamento manual do botão LIGA, desde que as condições de segurança estejam restabelecidas. Comportamento previsto, ainda a confirmar no circuito completo.</p>
-<p><strong>Resultado:</strong> aprovado o funcionamento básico do relé em bancada, sem carga. Pendentes a validação do selo, do sinalizador verde, da capacidade dos contatos para as cargas previstas e dos ensaios de falta e retorno de energia. Publicação dos testes e interligações do relé K1 da GCP na Biblioteca ainda pendente.</p>
-<p>Os diagramas de blocos e multifilar são pré-projetos a atualizar conforme as decisões sobre K1 e a distribuição em 115 Vca. As pendências estão na <a href="diario-de-bordo-2.html">Parte 2/2</a>.</p>
+<p><strong>Falta e retorno de energia:</strong> durante a autonomia do SMA, a alimentação poderá ser mantida. Esgotada a bateria ou aberta a CS, K1 deverá desenergizar e a tração deverá ser interrompida, sem religamento automático.</p>
+<p>Restabelecida a alimentação e fechada a CS, K1 deverá permanecer desligado até o REARME físico local seguido de LIGA pelo iPhone. A sequência e o circuito de retenção estão previstos, ainda sujeitos à validação.</p>
+<p><strong>Resultado:</strong> aprovado o funcionamento básico do relé em bancada, sem carga. Pendentes os testes de comutação repetida, o comando de K1 pela ESP32-B, o circuito de retenção, a sinalização, a capacidade dos contatos e a validação da proteção contra religamento. Publicação dos testes de K1 na Biblioteca ainda pendente.</p>
+<p>As duas figuras desta seção registram o pré-projeto anterior. Os diagramas de força e comando, as conexões de K1 e a sinalização serão revistos para a nova arquitetura. Não utilizar os desenhos anteriores como referência para a montagem definitiva. As pendências estão na <a href="diario-de-bordo-2.html">Parte 2/2</a>.</p>
 </div>
 <div style="clear:both;"></div>
 <figure style="width:100%; margin:1.25em auto; clear:both;">
-<a href="gcp-multifilar-115v-microsd.png"><img src="gcp-multifilar-115v-microsd.png" alt="Diagrama multifilar de força e comando da GCP, alimentação de 115 Vca, proteção, relé K1, distribuição geral e módulo microSD" style="display:block; margin:0 auto; width:100%; height:auto;"></a>
-<figcaption style="margin-top:.35em; font-size:.9rem;">GCP — Diagrama multifilar de força e comando. Clique no desenho para ampliá-lo.</figcaption>
+<a href="gcp-multifilar-115v-microsd.png"><img src="gcp-multifilar-115v-microsd.png" alt="Diagrama multifilar anterior da GCP, alimentação e módulo microSD" style="display:block; margin:0 auto; width:100%; height:auto;"></a>
+<figcaption style="margin-top:.35em; font-size:.9rem;">GCP — Diagrama multifilar anterior, a revisar para o comando via Wi-Fi. Clique no desenho para ampliá-lo.</figcaption>
 </figure>
 <h3>Seleção dos modos de operação e distribuição de baixa tensão</h3>
-<p>Chave D–0–A: D habilita o sistema digital e suas gavetas. 0 desenergiza a tração. A habilita a GAR Frateschi. A distribuição às gavetas será em 115 Vca, com fontes locais de 5 Vcc onde necessárias.</p>
-<p>Após ensaio da fonte de 24 V e buck, adotada fonte dedicada de 115 Vca/5 Vcc para o barramento geral, a instalar na GCP. O conjunto 24 V/buck poderá ser aproveitado na GES. Consultar <a href="teste-fonte-24v-buck.html">Teste da fonte de 24 V com Buck</a>.</p>
+<p><strong>Seleção virtual D–0–A:</strong> D habilita o sistema digital. 0 desabilita os dois modos e a tração. A habilita a GAR Frateschi. A proposta prevê dois contatores (KD e KA), com intertravamentos elétrico e mecânico independentes da ESP32-B. Toda mudança de modo deverá passar por 0 e confirmar o desligamento anterior antes da liberação do outro modo.</p>
+<p>Para o barramento geral, mantém-se prevista uma fonte dedicada de 115 Vca/5 Vcc na GCP. A fonte de 24 V e o buck, já ensaiados, serão usados inicialmente na bancada da ESP32-B, com o buck reajustado para 5 V. Consultar <a href="teste-fonte-24v-buck.html">Teste da fonte de 24 V com Buck</a>.</p>
 <p>Instalados os barramentos de L1, L2, +5 V e GND. O barramento de 5 V atende sensores e iluminação. Servos recebem alimentação das fontes locais por meio do relé. Consultar <a href="#ga3-fontes">GA3 — Alimentação elétrica</a>.</p>
 <p>Os barramentos sob a mesa foram fechados em anel.</p>
+<p><strong>Testes da ESP32-B:</strong> bancada em 5 Vcc, sem SMA, CCE, ESP32-A, K1, KD, KA ou tração. Ensaiar módulo de dois relés (compatibilidade com 3,3 V a confirmar), REARME e iPhone. Simular D e A com LEDs de baixa tensão, sem cargas de rede nos contatos.</p>
+<p>Simular LIGA/DESLIGA, passagem por 0, perda de Wi-Fi, abertura e fechamento da CS e falta/retorno de energia. Registrar os resultados antes da montagem definitiva.</p>
 <h3>Histórico da proteção e alimentação da GA3</h3>
 <p>Instalado o PIP (Protetor de Inversão de Polaridade) na GA3. Proteção contra curto e sobrecorrente foi definida no item acima Alimentação elétrica e proteção.</p>
-
 <p>Instalada barra de cobre GND na GA3. Padrão dos condutores: vermelho para +5 V e preto para GND, incluindo os jumpers de GND.</p>
 <p>GND dos MOSFETs identificado por fio branco malhado de preto. Consultar <a href="#ga3-fontes">GA3 — Alimentação elétrica</a>.</p>
 <p>ESP32 alimentada por USB na bancada. Validar a alimentação definitiva pelo VIN antes do contato NO, mantendo o controle ativo com servos desligados. Conferir compatibilidade do uso simultâneo de VIN e USB.</p>
@@ -215,7 +216,6 @@ loading="lazy">
 <p>Os OA informarão o sentido comandado à GCP. A transferência L1/L2 exige solução própria, sem interligar indevidamente os controladores.</p>
 <p>Concluída a montagem da GAR Frateschi e seu suporte, com controladores independentes para L1 e L2. Consultar <a href="teste-ga3-frateschi.html">Teste da GA3 com o controlador Frateschi</a>.</p>
 
-
 </article>
 
 <article id="gavetas">
@@ -223,15 +223,15 @@ loading="lazy">
 <p><strong>Filosofia adotada:</strong> distribuir as funções em gavetas, facilitando manutenção e testes. Dimensões, conexões e circuitos serão detalhados nos projetos técnicos.</p>
 <p>Gavetas definidas:</p>
 <ul>
-<li>GCP — Controle Principal: alimentação, segurança, modos D–0–A, duas ESP32, comunicação, tablet, TV e caixa-preta.</li>
+<li>GCP — Controle Principal: alimentação, segurança, modos virtuais D–0–A, ESP32-A e ESP32-B, comunicação Wi-Fi, iPhone/tablet, TV e caixa-preta.</li>
 <li>GA1 — Área 1: serviços, Estação, pátio, manutenção, sensores, desvios e iluminação.</li>
 <li>GA2 — Área 2: Túnel. Sensores, desvios e iluminação.</li>
 <li>GA3 — Área 3: Armazéns. Sensores, desvios e iluminação.</li>
-<li>GAR — Analógica e Rotunda: tração Frateschi ou Digital/DCC selecionadas exclusivamente pela GCP, além das funções da rotunda.</li>
+<li>GAR — Analógica e Rotunda: tração Frateschi ou Digital/DCC, selecionadas exclusivamente pela GCP, além das funções da rotunda.</li>
 <li>GES — Efeitos Sonoros: será confeccionada por último. Definir posição e dimensões.</li>
 </ul>
 
-
+<p>O módulo de dois relés será inicialmente testado na bancada da ESP32-B, sem cargas da rede. Sua eventual aplicação no circuito definitivo dependerá dos resultados e da revisão dos diagramas.</p>
 <p>Adotado um relé para comandar em conjunto a alimentação dos cinco servos. MOSFETs destinados à iluminação e a outras cargas.</p>
 
 
@@ -286,12 +286,12 @@ loading="lazy">
 <p>Disponibilizado no site curso de C++ voltado ao ferromodelismo.</p>
 <p>Desenvolvido o conceito do testador TTD-01 para motores e sensores.</p>
 <p>ESP32 reconhecida pelo computador (USB-Enhanced-SERIAL CH9102/COM3) e GPIO25 testado.</p>
-
+<p>A ESP32-B utilizará C++ no Arduino IDE e servidor HTML local, acessado pelo Safari do iPhone através de Wi-Fi, sem depender da internet. Definir o endereço IP e criar atalho na tela inicial. A interface será transferida posteriormente para o tablet.</p>
 <p>Atualizações: salvar, compilar, gravar a placa correspondente e realizar teste funcional.</p>
 <p>Cada ESP32 terá firmware próprio e será gravada individualmente. Alterações locais não exigem regravar as demais.</p>
 <p>Estudar futuramente a automação de compilação, gravação, monitor serial e testes com Arduino CLI ou PlatformIO.</p>
-
-
+<p>Desenvolver e testar GA1, GA2 e GA3 independentemente da conclusão da GCP, com modo de bancada para simular respostas e comandos da supervisão.</p>
+<p>A comunicação deverá prever confirmação, tempo limite de resposta e tratamento seguro de indisponibilidade, sem travar as rotinas locais. A integração final será validada com a GCP.</p>
 <p>Aprovados os 19 servos dos desvios no teste individual em bancada.</p>
 <p>Calibrar cada desvio após instalação. Os valores lembrados de 67° e 97° não são posições confirmadas. O código original não está disponível. Os testes já aprovados permanecem válidos nas condições ensaiadas.</p>
 
@@ -306,7 +306,7 @@ loading="lazy">
 <p>Autodiagnóstico previsto: ESP32, Wi-Fi, Hall/IV, servos SG90, alimentações, curto e sobrecorrente, conforme dispositivos instalados.</p>
 <p>Em estudo emissor IV de 940 nm pela ESP32 da GCP para ligar a TV na inicialização ou pelo tablet, sem internet.</p>
 <h3>Caixa-preta da EFMN 74</h3>
-<p>Recebido o módulo microSD para a ESP32 principal da GCP. Instalação e testes pendentes.</p>
+<p>Recebido o módulo microSD, previsto para a ESP32-A da GCP. Instalação e testes pendentes.</p>
 <p>A caixa-preta da EFMN 74 gravará automaticamente eventos e testes em CSV. Análises e relatórios em Word (DOC/DOCX) ou PDF.</p>
 <p>Consultar <a href="registro-e-analise-dos-testes-operacionais.html">Registro e análise dos testes operacionais</a>.</p>
 
