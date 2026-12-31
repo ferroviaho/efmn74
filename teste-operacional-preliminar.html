@@ -9,6 +9,12 @@
  :root { --bg:#f4f1ea; --ink:#222; --dark:#151515; --gold:#c89b2b; --line:#ded7c8; --link:#0056b3; }
  * { box-sizing:border-box; }
  body { margin:0; background:var(--bg); color:var(--ink); font-family:Georgia,"Times New Roman",serif; line-height:1.35; }
+ .site-header { width:100%; background:#000; border-bottom:3px solid var(--gold); padding:8px 16px; }
+ .header-inner { display:flex; align-items:center; justify-content:center; gap:14px; max-width:1100px; margin:0 auto; }
+ .header-logo, .site-header img { width:72px; max-width:100%; height:auto; display:block; }
+ .header-text { color:#fff; line-height:1.25; text-align:left; font-family:Arial,Helvetica,sans-serif; }
+ .header-title { margin:0; font-size:1.05rem; font-weight:700; }
+ .header-subtitle { margin:2px 0 0; font-size:.88rem; }
  main { max-width:1000px; margin:auto; padding:36px 20px 60px; }
  h1 { font-size:2rem; line-height:1.25; margin:0 0 14px; }
  h2 { font-size:1.35rem; line-height:1.35; margin:0 0 12px; }
@@ -22,6 +28,10 @@
  .edicao { font-family:Arial,Helvetica,sans-serif; font-size:.9rem; color:#555; }
  section { border-top:1px solid var(--line); margin-top:26px; padding-top:22px; }
  @media (max-width:700px) {
+ .site-header { padding:7px 10px; }
+ .header-inner { gap:10px; }
+ .header-title { font-size:.98rem; }
+ .header-subtitle { font-size:.80rem; }
  main { padding:26px 16px 40px; }
  h1 { font-size:1.65rem; }
  }
@@ -36,12 +46,27 @@
 </style>
 </head>
 <body>
-<div id="cabecalho"></div>
+<header id="cabecalho" class="site-header">
+  <div class="header-inner">
+    <a href="index.html"><img src="logo-efmn74.PNG" alt="Logomarca da Ferrovia EFMN 74" class="header-logo"></a>
+    <div class="header-text">
+      <p class="header-title">Ferrovia EFMN 74 - Escala HO</p>
+      <p class="header-subtitle">Construção, automação, memória e documentação</p>
+    </div>
+  </div>
+</header>
 <script>
-fetch("cabecalho.html")
-  .then(response => { if (!response.ok) throw new Error("Cabeçalho indisponível"); return response.text(); })
-  .then(html => { document.getElementById("cabecalho").innerHTML = html; })
-  .catch(() => { document.getElementById("cabecalho").textContent = "Ferrovia EFMN 74"; });
+  fetch('cabecalho.html')
+    .then(function (r) {
+      if (!r.ok) throw new Error('Cabeçalho indisponível');
+      return r.text();
+    })
+    .then(function (html) {
+      var anterior = document.getElementById('cabecalho');
+      anterior.insertAdjacentHTML('beforebegin', html);
+      anterior.remove();
+    })
+    .catch(function () { /* Mantém o cabeçalho de reserva. */ });
 </script>
 <main>
 <p class="voltar"><a href="documentacao.html">&larr; Voltar</a></p>
