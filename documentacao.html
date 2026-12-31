@@ -94,6 +94,7 @@
     .card h3 { margin: 16px 0 5px; font-size: 1.08rem; }
     .card a { overflow-wrap: anywhere; }
     .grid { align-items: start; }
+    .gavetas-coluna { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
     .titulo-grupo { margin: 24px 0 12px; }
     .card p { text-align: left; }
     .card ul { margin: .35em 0; padding-left: 1.3em; }
@@ -168,6 +169,7 @@
 
     <h2 class="titulo-grupo">Gavetas de controle</h2>
     <div class="grid">
+      <div class="gavetas-coluna">
       <section class="card">
         <h2>GCP – Controle Principal</h2>
         <h3>Esquemas elétricos em desenvolvimento</h3>
@@ -184,6 +186,28 @@
         <h3>Procedimentos de instalação das gavetas</h3>
         <p class="nota">GCP — a publicar.</p>
       </section>
+      <section class="card">
+        <h2>GAR – Controle Analógico</h2>
+        <p class="nota">Documentos a publicar:</p>
+        <ul>
+          <li>Esquemas elétricos em desenvolvimento</li>
+          <li>Layouts das gavetas</li>
+          <li>Programas operacionais em desenvolvimento</li>
+          <li>Procedimentos de instalação das gavetas</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>GES – Efeitos Sonoros</h2>
+        <p class="nota">Documentos a publicar:</p>
+        <ul>
+          <li>Esquemas elétricos em desenvolvimento</li>
+          <li>Layouts das gavetas</li>
+          <li>Programas operacionais em desenvolvimento</li>
+          <li>Procedimentos de instalação das gavetas</li>
+        </ul>
+      </section>
+      </div>
+      <div class="gavetas-coluna">
       <section class="card">
         <h2>GA1 – Gaveta Área 1</h2>
         <p class="nota">Documentos a publicar:</p>
@@ -217,26 +241,7 @@
           <li>Programas operacionais em desenvolvimento</li>
         </ul>
       </section>
-      <section class="card">
-        <h2>GAR – Controle Analógico</h2>
-        <p class="nota">Documentos a publicar:</p>
-        <ul>
-          <li>Esquemas elétricos em desenvolvimento</li>
-          <li>Layouts das gavetas</li>
-          <li>Programas operacionais em desenvolvimento</li>
-          <li>Procedimentos de instalação das gavetas</li>
-        </ul>
-      </section>
-      <section class="card">
-        <h2>GES – Efeitos Sonoros</h2>
-        <p class="nota">Documentos a publicar:</p>
-        <ul>
-          <li>Esquemas elétricos em desenvolvimento</li>
-          <li>Layouts das gavetas</li>
-          <li>Programas operacionais em desenvolvimento</li>
-          <li>Procedimentos de instalação das gavetas</li>
-        </ul>
-      </section>
+      </div>
     </div>
 
     <h2 class="titulo-grupo">Documentação complementar</h2>
@@ -245,7 +250,7 @@
         <h2>Documentação comum às gavetas</h2>
         <h3>Desvios e servos</h3>
         <p>Instalação dos servos SG90, preparação das hastes, ajustes de movimento e procedimentos comuns de teste.</p>
-        <h3>Sensores</h3>
+        <h3>Estudo preliminar dos sensores</h3>
         <h3>Especificações dos sensores Hall e IV</h3>
         <p>Posicionamento, instalação, ligação e segurança das rotas.</p>
         <p><a href="estudo-preliminar-sensores.html">Sensores</a></p>
@@ -259,7 +264,7 @@
         <h2>Documentação geral da EFMN 74</h2>
         <h3>Estudos preliminares</h3>
         <p>Propostas, decisões e estudos que orientam a montagem e a automação.</p>
-        <p><a href="software-controle.html">Software</a></p>
+        <p><a href="software-controle.html">Estudo preliminar do software</a></p>
         <p><a href="roteiro-para-programar.html">Roteiro para programar o software</a></p>
         <h3>Testes e segurança</h3>
         <p>Procedimentos de conferência, testes operacionais, avisos sonoros e detecção de falhas.</p>
