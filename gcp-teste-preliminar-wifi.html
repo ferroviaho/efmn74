@@ -5,12 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teste preliminar do comando da GCP via Wi-Fi</title>
 <style>
-body { font-family: Arial, sans-serif; line-height: 1.35; margin: 0; color: #183247; background-color: #eef3f7; }
-body > main { max-width: 1100px; margin: auto; padding: 20px; }
+body { font-family: Georgia, "Times New Roman", serif; line-height: 1.35; margin: 0; color: #222; background-color: #f4f1ea; }
+body > main { max-width: 1000px; box-sizing: border-box; margin: auto; padding: 36px 20px 60px; }
 article p { margin: 0.35em 0; }
 article h1 { font-size: 1.8rem; font-weight: 700; margin: 0 0 .35em; } article h2 { font-size: 1.25rem; margin: .65em 0 .25em; }
 .bloco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin: 12px 0; align-items: start; }
 figure { margin: 0; } article img { max-width: 100%; height: auto; } article li { margin: .15em 0; } article ul, article ol { margin: .35em 0; }
+.voltar { margin: 0 0 20px; font-family: Arial, Helvetica, sans-serif; }
+footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid #ded7c8; }
+.voltar a, footer a { color: #0056b3; font-weight: 600; text-decoration: none; }
+footer a { font-family: Arial, Helvetica, sans-serif; }
+.voltar a:hover, footer a:hover { text-decoration: underline; }
 /* O estilo do cabeçalho é definido em cabecalho.html. */
 @media (max-width: 650px) { .bloco { grid-template-columns: 1fr; } }
 </style>
@@ -23,7 +28,9 @@ fetch('cabecalho.html', { cache: 'no-cache' })
   .then(html => { document.getElementById('cabecalho').innerHTML = html; })
   .catch(erro => { console.error(erro); document.getElementById('cabecalho').textContent = 'EFMN 74'; });
 </script>
-<main><article>
+<main>
+<p class="voltar"><a href="documentacao.html">&larr; Voltar</a></p>
+<article>
 <h1>Teste preliminar do comando da GCP via Wi-Fi</h1>
 <p>(Atualizado em 31/12/26)</p>
 <p>Objetivo: avaliar em bancada o comando da ESP32-B pelo iPhone, utilizando cargas simuladas em baixa tensão. Teste ainda não realizado.</p>
@@ -46,6 +53,8 @@ fetch('cabecalho.html', { cache: 'no-cache' })
 <h2>4. Segurança e aprovação</h2>
 <p>Manter as conexões de 115 Vca protegidas e o aterramento contínuo. Realizar alterações com a alimentação desligada. Não utilizar protoboard para a rede CA.</p>
 <p>Os diagramas são preliminares. A aprovação depende da conferência do módulo e dos resultados de bancada. O intertravamento elétrico e mecânico independente do software será incorporado na configuração definitiva com KD e KA.</p>
-</article></main>
+</article>
+<footer><a href="documentacao.html">&larr; Voltar</a></footer>
+</main>
 </body>
 </html>
