@@ -19,24 +19,24 @@
       --blue: #0056b3;
       --max: 1000px;
     }
- 
+
     * { box-sizing: border-box; }
- 
+
     body {
       margin: 0;
       background: var(--bg);
       color: var(--ink);
       font-family: Georgia, "Times New Roman", serif;
-      line-height: 1.6;
+      line-height: 1.35;
     }
- 
+
     .site-header {
       width: 100%;
       background: #000;
       border-bottom: 3px solid var(--gold);
       padding: 8px 16px;
     }
- 
+
     .header-inner {
       display: flex;
       align-items: center;
@@ -45,29 +45,29 @@
       max-width: 1100px;
       margin: 0 auto;
     }
- 
+
     .header-logo { width: 72px; height: auto; display: block; }
- 
+
     .header-text {
       color: #fff;
       line-height: 1.25;
       text-align: left;
       font-family: Arial, Helvetica, sans-serif;
     }
- 
+
     .header-title { margin: 0; font-size: 1.05rem; font-weight: 700; }
     .header-subtitle { margin: 2px 0 0; font-size: .88rem; }
- 
+
     main { max-width: var(--max); margin: 0 auto; padding: 34px 20px 56px; }
- 
+
     .voltar { margin: 0 0 22px; font-family: Arial, Helvetica, sans-serif; }
     .voltar a, .card a { color: var(--blue); text-decoration: none; font-weight: 600; }
     .voltar a:hover, .card a:hover { text-decoration: underline; }
- 
+
     h1 { margin: 0 0 14px; line-height: 1.2; font-size: 2.25rem; }
     h2 { margin-top: 0; font-size: 1.35rem; }
     .abertura { margin: 0 0 26px; font-size: 1.08rem; }
- 
+
     .aviso {
       background: #fff7dc;
       border-left: 5px solid var(--gold);
@@ -75,31 +75,37 @@
       padding: 16px 18px;
       margin: 0 0 28px;
     }
- 
+
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
     }
- 
+
     .card, .conteudo, .exemplo {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 22px 24px;
+      padding: 16px 20px;
     }
- 
+
     .card h2 { margin-bottom: 8px; }
-    .card p { margin: 0 0 12px; }
+    .card p, article p { margin: 0.35em 0; }
+    .card h3 { margin: 16px 0 5px; font-size: 1.08rem; }
+    .card a { overflow-wrap: anywhere; }
+    .grid { align-items: start; }
+    .titulo-grupo { margin: 24px 0 12px; }
+    .card p { text-align: left; }
+    .card .nota { font-size: .92rem; color: #555; }
     .conteudo { margin-bottom: 24px; }
     .conteudo ul, .exemplo ul { margin-bottom: 0; padding-left: 24px; }
     .conteudo li, .exemplo li { margin: 8px 0; }
- 
+
     .exemplo {
       border-left: 5px solid var(--gold);
       margin-bottom: 26px;
     }
- 
+
     .exemplo .rotulo {
       color: var(--gold-dark);
       font: 700 .82rem Arial, Helvetica, sans-serif;
@@ -107,16 +113,16 @@
       text-transform: uppercase;
       margin: 0 0 6px;
     }
- 
+
     .convite {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 18px 20px;
     }
- 
+
     .convite p { margin: 0; }
- 
+
     @media (max-width: 700px) {
       .site-header { padding: 7px 10px; }
       .header-inner { gap: 10px; }
@@ -129,7 +135,7 @@
   </style>
 </head>
 <body>
-  <header class="site-header">
+  <header id="cabecalho" class="site-header">
     <div class="header-inner">
       <a href="index.html"><img src="logo-efmn74.PNG" alt="Logomarca da Ferrovia EFMN 74" class="header-logo"></a>
       <div class="header-text">
@@ -138,62 +144,97 @@
       </div>
     </div>
   </header>
- 
+  <script>
+    fetch('cabecalho.html')
+      .then(function (r) {
+        if (!r.ok) throw new Error('Cabeçalho indisponível');
+        return r.text();
+      })
+      .then(function (html) {
+        var anterior = document.getElementById('cabecalho');
+        anterior.insertAdjacentHTML('beforebegin', html);
+        anterior.remove();
+      })
+      .catch(function () { /* Mantém o cabeçalho de reserva. */ });
+  </script>
   <main>
     <p class="voltar"><a href="index.html">← Voltar</a></p>
     <h1>Documentação</h1>
-    <p class="abertura">Esta área apresentará documentos técnicos elaborados durante o planejamento, a montagem e os testes da Ferrovia.</p>
-    <div class="aviso">A documentação será publicada gradualmente, sempre depois da montagem prática, da conferência das ligações e da atualização das informações.</div>
- 
+    <p>(Atualizado em 31/12/26)</p>
+    <p class="abertura">Documentos técnicos da EFMN 74, organizados por gaveta e por assuntos comuns e gerais.</p>
+    <div class="aviso">A Documentação reúne materiais em desenvolvimento, sujeitos a revisão. Os programas de teste aprovados e os registros históricos de testes permanecem na Biblioteca.</div>
+
+    <h2 class="titulo-grupo">Gavetas de controle</h2>
     <div class="grid">
       <section class="card">
-        <h2>Estudos preliminares</h2>
-        <p>Propostas, decisões em análise e resultados de testes que orientam os procedimentos futuros. Cada estudo registra a data, a versão e os pontos ainda pendentes de validação.</p>
-        <p><a href="estudo-preliminar-sensores.html">Sensores</a></p>
-        <p><a href="software-controle.html">Software</a></p>
-        <p><a href="roteiro-para-programar.html">Roteiro para programar o software</a></p>
+        <h2>GCP – Controle Principal</h2>
+        <p>Componentes, layout, esquemas elétricos, interligações, instalação e programas operacionais em desenvolvimento.</p>
+        <p><a href="teste-rele-k1-gcp.html">Testes em bancada e interligações do relé K1 da GCP</a></p>
+        <p class="nota">O documento atual reúne os testes e as interligações. O esquema será separado do registro histórico em etapa posterior.</p>
       </section>
       <section class="card">
-        <h2>Gavetas de controle</h2>
-        <p>Descrição das funções, componentes e ligações das gavetas GCP, GA1, GA2, GA3, GAR e GES.</p>
+        <h2>GA1 – Gaveta Área 1</h2>
+        <p>Materiais, layout, esquemas elétricos, instalação e programas operacionais em desenvolvimento da Área 1.</p>
+      </section>
+      <section class="card">
+        <h2>GA2 – Gaveta Área 2</h2>
+        <p>Materiais, layout, esquemas elétricos, instalação e programas operacionais em desenvolvimento da Área 2.</p>
+      </section>
+      <section class="card">
+        <h2>GA3 – Gaveta Área 3</h2>
+        <p>Materiais, layout, esquemas elétricos, instalação e programas operacionais em desenvolvimento da Área 3.</p>
+        <p><a href="GA3-Material-utilizado.html">GA3 - Material utilizado</a></p>
         <p><a href="GA3-guia-de-instalacao.html">GA3 – Guia de instalação</a></p>
       </section>
       <section class="card">
-        <h2>Desvios e servos</h2>
-        <p>Instalação dos servos SG90, preparação das hastes, ajustes de movimento e testes.</p>
+        <h2>GAR – Controle Analógico</h2>
+        <p>Materiais, layout, esquemas elétricos, instalação e controle analógico.</p>
       </section>
       <section class="card">
-        <h2>Sensores</h2>
-        <p>Posicionamento, instalação, ligação e uso dos sensores na segurança das rotas.</p>
-       
+        <h2>GES – Efeitos Sonoros</h2>
+        <p>Materiais, layout, esquemas elétricos, instalação e programas de efeitos sonoros.</p>
       </section>
+    </div>
+
+    <h2 class="titulo-grupo">Documentação complementar</h2>
+    <div class="grid">
       <section class="card">
-        <h2>Alimentação elétrica</h2>
+        <h2>Documentação comum às gavetas</h2>
+        <h3>Desvios e servos</h3>
+        <p>Instalação dos servos SG90, preparação das hastes, ajustes de movimento e procedimentos comuns de teste.</p>
+        <h3>Sensores</h3>
+        <p>Especificações dos sensores Hall e IV, posicionamento, instalação, ligação e segurança das rotas.</p>
+        <p><a href="estudo-preliminar-sensores.html">Sensores</a></p>
+        <h3>Alimentação elétrica</h3>
         <p>Fontes, proteções, barramentos, relés, aterramento comum e distribuição de energia.</p>
-        <p><a href="teste-rele-k1-gcp.html">Testes em bancada e interligações do relé K1 da GCP</a></p>
         <p><a href="teste-bateria-nobreak-sms.html">Teste de autonomia da bateria do nobreak SMS-600VA</a></p>
-        
       </section>
       <section class="card">
-        <h2>Testes e segurança</h2>
-        <p>Procedimentos de conferência, testes por etapas, avisos sonoros e rotinas para detectar falhas.</p>
-        
+        <h2>Documentação geral da EFMN 74</h2>
+        <h3>Estudos preliminares</h3>
+        <p>Propostas, decisões e estudos que orientam a montagem e a automação.</p>
+        <p><a href="software-controle.html">Software</a></p>
+        <p><a href="roteiro-para-programar.html">Roteiro para programar o software</a></p>
+        <h3>Testes e segurança</h3>
+        <p>Procedimentos de conferência, testes operacionais, avisos sonoros e detecção de falhas.</p>
         <p><a href="teste-operacional-preliminar.html">Teste operacional preliminar - GCP e GA3</a></p>
         <p><a href="testes-de-ajustes-operacionais.html">Testes de ajustes operacionais</a></p>
         <p><a href="registro-e-analise-dos-testes-operacionais.html">Registro e análise dos testes operacionais</a></p>
       </section>
     </div>
- 
+
     <section class="exemplo" style="margin-top: 26px;">
       <p class="rotulo">Exemplo de futura documentação</p>
       <h2>Montagem da gaveta GA3, passo a passo</h2>
       <p>Documento mostrando a montagem desde o Sindal de entrada até os sensores, servos, iluminação e som, acompanhado de fotografias reais e desenhos das ligações.</p>
     </section>
- 
+
     <section class="convite">
-      <p>Novos documentos serão acrescentados conforme a ferrovia avançar. Volte ao site para acompanhar as próximas etapas ou sugerir um assunto que gostaria de ver explicado.</p>
+      <p>Novos documentos serão acrescentados conforme a ferrovia avançar.</p>
     </section>
-    <footer style="padding-top: 1.6em;"><p class="voltar"><a href="index.html">← Voltar</a></p></footer>
+    <footer style="padding-top: 1.6em;">
+      <p class="voltar"><a href="index.html">← Voltar</a></p>
+    </footer>
   </main>
 </body>
 </html>
