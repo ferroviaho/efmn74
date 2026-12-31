@@ -8,18 +8,14 @@
 <style>
  :root { --bg:#f4f1ea; --ink:#222; --dark:#151515; --gold:#c89b2b; --line:#ded7c8; --link:#0056b3; }
  * { box-sizing:border-box; }
- body { margin:0; background:var(--bg); color:var(--ink); font-family:Georgia,"Times New Roman",serif; line-height:1.65; }
- header { background:var(--dark); color:#fff; border-bottom:4px solid var(--gold); }
- .header-inner { max-width:1000px; margin:auto; padding:8px 20px; display:flex; align-items:center; justify-content:center; gap:16px; font-family:Arial,Helvetica,sans-serif; }
- .header-logo { width:72px; height:auto; flex:0 0 auto; }
- .header-text p { margin:0; font-size:.95rem; }
- .header-text p + p { margin-top:2px; font-size:.9rem; color:#d8d8d8; }
+ body { margin:0; background:var(--bg); color:var(--ink); font-family:Georgia,"Times New Roman",serif; line-height:1.35; }
  main { max-width:1000px; margin:auto; padding:36px 20px 60px; }
  h1 { font-size:2rem; line-height:1.25; margin:0 0 14px; }
  h2 { font-size:1.35rem; line-height:1.35; margin:0 0 12px; }
  h3 { font-size:1.1rem; margin:22px 0 8px; }
- h1,h2,h3 { font-weight:normal; }
- p { margin:.7em 0; }
+ h1 { font-weight:700; }
+ h2,h3 { font-weight:normal; }
+ main p { margin:0.35em 0; }
  a { color:var(--link); }
  .voltar a, footer a { font-weight: 600; text-decoration: none; }
  .voltar { margin:0 0 24px; font-family:Arial,Helvetica,sans-serif; }
@@ -27,9 +23,6 @@
  section { border-top:1px solid var(--line); margin-top:26px; padding-top:22px; }
  @media (max-width:700px) {
  main { padding:26px 16px 40px; }
- .header-inner { padding:12px 16px; gap:12px; }
- .header-text p { font-size:.9rem; }
- .header-text p + p { font-size:.8rem; }
  h1 { font-size:1.65rem; }
  }
  @media print {
@@ -43,15 +36,13 @@
 </style>
 </head>
 <body>
-<header>
-<div class="header-inner">
-<a href="index.html" aria-label="Página inicial da Ferrovia EFMN 74"><img src="logo-efmn74.PNG" alt="Logomarca da Ferrovia EFMN 74" class="header-logo"></a>
-<div class="header-text">
-<p>Ferrovia EFMN 74 - Escala HO</p>
-<p>Construção, automação, memória e documentação</p>
-</div>
-</div>
-</header>
+<div id="cabecalho"></div>
+<script>
+fetch("cabecalho.html")
+  .then(response => { if (!response.ok) throw new Error("Cabeçalho indisponível"); return response.text(); })
+  .then(html => { document.getElementById("cabecalho").innerHTML = html; })
+  .catch(() => { document.getElementById("cabecalho").textContent = "Ferrovia EFMN 74"; });
+</script>
 <main>
 <p class="voltar"><a href="documentacao.html">&larr; Voltar</a></p>
 <h1>Teste operacional preliminar - GCP e GA3</h1>
