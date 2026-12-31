@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste preliminar do comando da GCP via Wi-Fi</title>
+<style>
+body { font-family: Arial, sans-serif; line-height: 1.35; margin: 0; color: #183247; }
+main { max-width: 1100px; margin: auto; padding: 20px; }
+article p { margin: 0.35em 0; }
+h1 { font-size: 1.8rem; } h2 { font-size: 1.25rem; }
+.bloco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin: 20px 0; align-items: start; }
+figure { margin: 0; } img { max-width: 100%; height: auto; } li { margin: .25em 0; }
+@media (max-width: 650px) { .bloco { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div id="cabecalho"></div>
+<script>
+fetch('cabecalho.html').then(r => { if (!r.ok) throw Error('Cabeçalho indisponível'); return r.text(); }).then(html => document.getElementById('cabecalho').innerHTML = html).catch(() => document.getElementById('cabecalho').textContent = 'EFMN 74');
+</script>
+<main><article>
+<h1>Teste preliminar do comando da GCP via Wi-Fi</h1>
+<p>(Atualizado em 31/12/26)</p>
+<p>Objetivo: avaliar em bancada o comando da ESP32-B pelo iPhone, utilizando cargas simuladas em baixa tensão. Teste ainda não realizado.</p>
+<section class="bloco">
+<figure><img src="gcp-teste-wifi-diagrama-blocos.png" alt="Diagrama de blocos do teste preliminar"><figcaption>Diagrama 1 – Configuração de bancada.</figcaption></figure>
+<div><h2>1. Configuração de bancada</h2>
+<p>Rede 115 Vca, tomada protegida a montante, DPS portátil, CS (NF), fonte 115 Vca / 24 Vcc de 10 A e conversor Buck ajustado para 5 Vcc.</p>
+<p>A ESP32-B disponibilizará o painel de comando no Safari, via Wi-Fi local. O módulo de dois relés comandará LEDs de teste.</p>
+<p>O SMA, K1, KD, KA e ESP32-A não integram esta etapa. Não conectar cargas de tração.</p>
+<p>O módulo de relés será alimentado diretamente pelo Buck, conforme o diagrama 2, e não pelos GPIOs.</p></div>
+</section>
+<section class="bloco">
+<figure><img src="gcp-teste-wifi-interligacoes.png" alt="Interligações da ESP32-B, relés e botão de rearme"><figcaption>Diagrama 2 – Interligações elétricas.</figcaption></figure>
+<div><h2>2. Interligações</h2>
+<ul><li>Buck: 5 V para VIN e VCC do módulo, com GND comum.</li><li>GPIO 25: IN1 (D).</li><li>GPIO 26: IN2 (A).</li><li>GPIO 27: botão REARME NA para GND, com pull-up interno.</li><li>Relé 1: LED verde (D).</li><li>Relé 2: LED amarelo (A).</li><li>Resistores de 330 Ω em série com os LEDs. Usar COM e NA dos relés.</li></ul>
+<p>Confirmar a compatibilidade das entradas do módulo com 3,3 V e a ausência de retorno de 5 V aos GPIOs antes de conectá-los. Conferir a pinagem e a lógica de acionamento do módulo adquirido.</p></div>
+</section>
+<h2>3. Roteiro de testes</h2>
+<ol><li>Medir a saída da fonte de 24 V e ajustar o Buck para 5 V antes de conectar a ESP32-B.</li><li>Verificar a alimentação e a comunicação Wi-Fi com o iPhone.</li><li>Confirmar os dois relés desligados na inicialização, inclusive durante o reset.</li><li>Acionar REARME localmente. O rearme não deve ligar os relés.</li><li>Testar LIGA, DESLIGA e a seleção D–0–A, com passagem obrigatória por 0 e sem acionamento simultâneo.</li><li>Simular perda de Wi-Fi e verificar o desligamento seguro previsto para o teste.</li><li>Abrir e fechar CS e simular falta e retorno de alimentação. Confirmar ausência de religamento automático.</li></ol>
+<h2>4. Segurança e aprovação</h2>
+<p>Manter as conexões de 115 Vca protegidas e o aterramento contínuo. Realizar alterações com a alimentação desligada. Não utilizar protoboard para a rede CA.</p>
+<p>Os diagramas são preliminares. A aprovação depende da conferência do módulo e dos resultados de bancada. O intertravamento elétrico e mecânico independente do software será incorporado na configuração definitiva com KD e KA.</p>
+</article></main>
+</body>
+</html>
