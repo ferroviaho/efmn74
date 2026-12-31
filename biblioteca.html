@@ -24,7 +24,7 @@
       background: var(--bg);
       color: var(--ink);
       font-family: Georgia, "Times New Roman", serif;
-      line-height: 1.6;
+      line-height: 1.35;
     }
  
     .site-header {
@@ -87,7 +87,7 @@
     }
  
     .card h2 { margin-bottom: 8px; }
-    .card p { margin: 0 0 12px; }
+    .card p { margin: 0.35em 0; }
     .conteudo { margin-bottom: 24px; }
     .conteudo ul, .exemplo ul { margin-bottom: 0; padding-left: 24px; }
     .conteudo li, .exemplo li { margin: 8px 0; }
@@ -127,7 +127,7 @@
   </style>
 </head>
 <body>
-  <header class="site-header">
+  <header id="cabecalho" class="site-header">
     <div class="header-inner">
       <a href="index.html"><img src="logo-efmn74.PNG" alt="Logomarca da Ferrovia EFMN 74" class="header-logo"></a>
       <div class="header-text">
@@ -136,24 +136,38 @@
       </div>
     </div>
   </header>
+  <script>
+    fetch('cabecalho.html')
+      .then(function (r) {
+        if (!r.ok) throw new Error('Cabeçalho indisponível');
+        return r.text();
+      })
+      .then(function (html) {
+        var anterior = document.getElementById('cabecalho');
+        anterior.insertAdjacentHTML('beforebegin', html);
+        anterior.remove();
+      })
+      .catch(function () { /* Mantém o cabeçalho de reserva. */ });
+  </script>
  
   <main>
     <p class="voltar"><a href="index.html">← Voltar</a></p>
     <h1>Biblioteca</h1>
+    <p>(Atualizado em 31/12/26)</p>
     <p class="abertura">Acervo de documentos finalizados da Ferrovia EFMN 74, reunindo orientações, procedimentos, registros de testes e materiais técnicos para consulta.</p>
-    <div class="aviso">Os documentos desta biblioteca são versões finais, mantidas para consulta, sem revisões posteriores. Novos documentos serão incorporados ao acervo conforme forem concluídos.</div>
+    <div class="aviso">A Biblioteca reúne somente documentos finalizados, não sujeitos a revisões significativas futuras. Materiais em desenvolvimento encontram-se na Documentação.</div>
  
     <div class="grid">
       <section class="card">
         <h2>Programas da ESP32</h2>
-        <p>Códigos de teste dos sensores e servos, rotinas de segurança e programas completos das gavetas GCP, GES, GA1, GA2 e GA3.</p>
+        <p>Programas de teste aprovados e programas operacionais definitivos das ESP32.</p>
         <p style="text-align: left;"><a href="GA3-Testes-dos-5-servos.html">GA3 - Testes dos 5 servos</a></p>
         <p style="text-align: left;"><a href="GA3-Testes-dos-4-mosfets.html">GA3 – Testes dos 4 Mosfets</a></p>
         <p style="text-align: left;"><a href="GA3-Descricao-testes-dos-sensores-Hall-ou-IV.pdf">GA3 - Testes das entradas dos sensores Hall ou IV</a></p>
       </section>
       <section class="card">
         <h2>Esquemas elétricos</h2>
-        <p>Diagramas das fontes, proteções, relés, barramentos e ligações dos componentes, com indicação de fios, cores e bitolas.</p>
+        <p>Diagramas elétricos definitivos, a incorporar ao acervo após sua conclusão.</p>
       </section>
       <section class="card">
         <h2>Testes realizados</h2>
@@ -165,22 +179,21 @@
         <p style="text-align: left;"><a href="https://www.ferroviaho.com.br/GA3-Teste-com-o-controlador-Frateschi.html">Teste da GA3 com o controlador Frateschi</a></p>
         <p style="text-align: left;"><a href="https://www.ferroviaho.com.br/teste-fonte-24v-buck.html">Teste da fonte de 24 V com buck</a></p>
         <p style="text-align: left;"><a href="https://www.ferroviaho.com.br/teste-bateria-nobreak-sms.html">Teste de autonomia da bateria do nobreak SMS – 600 VA</a></p>
-        
+        <p style="text-align: left;"><a href="teste-rele-k1-gcp.html">Testes em bancada e interligações do relé K1 da GCP</a></p>
       </section>
       <section class="card">
         <h2>Desenhos técnicos</h2>
-        <p>Plantas e desenhos de referência da maquete e das gavetas de controle em formato PDF.</p>
+        <p>Plantas e desenhos técnicos definitivos, a incorporar ao acervo após sua conclusão.</p>
       </section>
       <section class="card">
         <h2>Listas de materiais</h2>
-        <p>Relações de componentes, fios, conectores e materiais utilizados em cada etapa.</p>
-        <p style="text-align: left;"><a href="GA3-Material-utilizado.html">GA3 - Material utilizado</a></p>
+        <p>Listas de materiais definitivas, a incorporar ao acervo após sua conclusão.</p>
       </section> 
     </div>
  
     <section class="exemplo" style="margin-top: 26px;">
       <p class="rotulo">Ampliação do acervo</p>
-      <p>Programas de teste, esquemas elétricos, moldes e listas de materiais poderão integrar esta biblioteca após sua conclusão.</p>
+      <p>Novos documentos serão incorporados a esta biblioteca após sua conclusão.</p>
     </section>
  
     <section class="convite">
