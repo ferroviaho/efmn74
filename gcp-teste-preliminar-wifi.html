@@ -17,7 +17,10 @@ figure { margin: 0; } img { max-width: 100%; height: auto; } li { margin: .25em 
 <body>
 <div id="cabecalho"></div>
 <script>
-fetch('cabecalho.html').then(r => { if (!r.ok) throw Error('Cabeçalho indisponível'); return r.text(); }).then(html => document.getElementById('cabecalho').innerHTML = html).catch(() => document.getElementById('cabecalho').textContent = 'EFMN 74');
+fetch('cabecalho.html', { cache: 'no-cache' })
+  .then(r => { if (!r.ok) throw new Error('Cabeçalho indisponível'); return r.text(); })
+  .then(html => { document.getElementById('cabecalho').innerHTML = html; })
+  .catch(erro => { console.error(erro); document.getElementById('cabecalho').textContent = 'EFMN 74'; });
 </script>
 <main><article>
 <h1>Teste preliminar do comando da GCP via Wi-Fi</h1>
