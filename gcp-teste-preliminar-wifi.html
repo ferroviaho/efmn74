@@ -9,15 +9,15 @@ body { font-family: Georgia, "Times New Roman", serif; line-height: 1.35; margin
 body > main { max-width: 1000px; box-sizing: border-box; margin: auto; padding: 36px 20px 60px; }
 article p { margin: 0.35em 0; }
 article h1 { font-size: 1.8rem; font-weight: 700; margin: 0 0 .35em; } article h2 { font-size: 1.25rem; margin: .65em 0 .25em; }
-.bloco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin: 12px 0; align-items: start; }
-figure { margin: 0; } article img { width: 60%; max-width: 100%; height: auto; } article li { margin: .15em 0; } article ul, article ol { margin: .35em 0; }
+.bloco { display: grid; grid-template-columns: minmax(0, 30%) minmax(0, 50%); gap: 24px; margin: 12px auto; justify-content: center; align-items: start; text-align: left; }
+figure { margin: 0; } article img { width: 100%; max-width: 100%; height: auto; } article li { margin: .15em 0; } article ul, article ol { margin: .35em 0; }
 .voltar { margin: 0 0 20px; font-family: Arial, Helvetica, sans-serif; }
 footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid #ded7c8; }
 .voltar a, footer a { color: #0056b3; font-weight: 600; text-decoration: none; }
 footer a { font-family: Arial, Helvetica, sans-serif; }
 .voltar a:hover, footer a:hover { text-decoration: underline; }
 /* O estilo do cabeçalho é definido em cabecalho.html. */
-@media (max-width: 650px) { .bloco { grid-template-columns: 1fr; } }
+@media (max-width: 650px) { .bloco { grid-template-columns: 1fr; } .bloco img { width: 60%; } }
 </style>
 </head>
 <body>
