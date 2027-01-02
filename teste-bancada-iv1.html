@@ -7,22 +7,23 @@
 <title>Teste em bancada do sensor infravermelho IV1 | EFMN 74</title>
 <style>
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Arial, sans-serif; color: #222; background: #f4f1ea; }
+body { margin: 0; font-family: Arial, sans-serif; color: #222; background: #f4f1ea; line-height: 1.35; }
 main { max-width: 960px; margin: auto; padding: 20px; }
-h1 { font-size: 1.5rem; line-height: 1.25; }
-h2 { font-size: 1.15rem; margin-top: 24px; }
-p, li { line-height: 1.6; }
+h1 { font-size: 1.8rem; font-weight: 700; line-height: 1.35; }
+h2 { font-size: 1.15rem; margin: 1em 0 .35em; font-weight: 700; }
+article p { margin: 0.35em 0; }
+p, li { line-height: 1.35; }
 .voltar { color: #0056b3; font-weight: 600; text-decoration: none; }
 figure { float: left; width: 55%; margin: 0 22px 12px 0; }
 figure img { display: block; width: 100%; height: auto; border: 1px solid #ddd; }
-figcaption { font-size: .85rem; color: #555; margin-top: 6px; line-height: 1.45; }
+figcaption { font-size: .85rem; color: #555; margin-top: 6px; line-height: 1.35; }
 .etapa { display: flow-root; }
 .etapa:after { content: ""; display: block; clear: both; }
-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .95rem; }
-th, td { border: 1px solid #ccc; padding: 8px; text-align: left; overflow-wrap: anywhere; }
+table { width: auto; max-width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .95rem; }
+th, td { border: 1px solid #ccc; padding: 5px 10px; text-align: left; overflow-wrap: anywhere; }
 th { background: #eee; }
 .aviso { background: #fff7dc; border-left: 4px solid #c9a227; padding: 12px 16px; }
-footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #ccc; }
+footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid #ccc; }
 @media (max-width: 600px) {
  figure { float: none; width: 100%; margin: 0 0 12px; }
  th, td { padding: 6px; font-size: .85rem; }
@@ -48,6 +49,7 @@ fetch('cabecalho.html')
 </script>
 <main>
 <a class="voltar" href="biblioteca.html">← Voltar</a>
+<article>
 <h1>Teste em bancada do sensor infravermelho IV1</h1>
 
 <h2>Objetivo</h2>
@@ -115,7 +117,7 @@ fetch('cabecalho.html')
 <li>Realizar testes com locomotiva e vagões utilizando a GAR Frateschi, verificando a passagem do primeiro e do último veículo, os espaços entre vagões e a iluminação ambiente. Avaliar o resultado para aprovação do IV1 na maquete.</li>
 <li>Somente após a aprovação do IV1 na maquete e sua integração à ESP32, realizar os ensaios dos pares IV2, IV3 e IV4.</li>
 </ol>
-<p>(15/12/26)</p>
+</article>
 <footer><a class="voltar" href="biblioteca.html">← Voltar</a></footer>
 </main>
 </body>
