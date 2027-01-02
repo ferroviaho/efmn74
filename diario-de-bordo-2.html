@@ -21,6 +21,7 @@ background: var(--bg);
 color: var(--ink);
 font-family: Georgia, "Times New Roman", serif;
 line-height: 1.35;
+text-align: left;
 }
 main {
 max-width: var(--max);
@@ -37,6 +38,7 @@ font-size: 1rem;
 font-weight: 600;
 }
 h1 { margin: 0 0 18px; font-size: 2.1rem; font-weight: 700; }
+h2, h3, h4 { font-weight: 700; text-align: left; }
 .intro { margin-bottom: 30px; font-size: 1.1rem; }
 .indice {
 padding: 18px 20px;
@@ -55,28 +57,33 @@ main { padding: 26px 16px 44px; }
 h1 { font-size: 1.75rem; }
 .intro { font-size: 1.05rem; }
 }
-.fotos-ga3 { display: flex; justify-content: center; align-items: flex-start; margin: 1em 0; }
+.fotos-ga3 { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; margin: 1em 0; }
 .fotos-ga3 figure + figure { margin-left: 12px !important; }
 .fotos-ga3 .figura-ga3 { width: 294px; max-width: calc(50% - 6px); margin: 0; }
 .figura-ga3 img { display: block; max-width: 100%; width: 100%; height: auto; }
-.figura-ga3 figcaption { margin-top: .35em; }
-.registro-foto { float: left; clear: left; width: 40%; max-width: 380px; height: auto; margin: 0 1em .6em 0; }
+.figura-ga3 figcaption { margin-top: .35em; text-align: center; }
+article figure { margin: .75em auto; text-align: center; }
+article img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+article figcaption, article caption { text-align: center; margin: .35em 0; }
+.registro-foto { display: block; width: 40%; max-width: 380px; height: auto; margin: .75em auto; }
 article::after { content: ""; display: block; clear: both; }
-.registro-tabela { width: 100%; clear: both; border-collapse: collapse; }
+.registro-tabela { width: auto; max-width: 100%; clear: both; border-collapse: collapse; }
 .registro-tabela td, .registro-tabela th { padding: .35em; border: 1px solid #ccc; text-align: left; }
 article h3 { margin: .85em 0 .35em; }
 article ul, article ol { margin: .35em 0; padding-left: 1.5em; }
 article li, .indice li { margin: .2em 0; }
-.simbologia { width:100%; border-collapse:collapse; font-size:.9rem; }
+.simbologia { width: auto; max-width: 100%; border-collapse: collapse; font-size: .9rem; }
 .simbologia th, .simbologia td { border:1px solid var(--line); padding:4px 7px; text-align:left; vertical-align:top; }
 .simbologia th, .registro-tabela th { background:#e8e1d3; }
 .registro-tabela { font-size:.95rem; }
 .tabela-rolagem { overflow-x:auto; }
-#registro-informacoes .registro-tabela { min-width: 640px; }
+#registro-informacoes .registro-tabela { overflow-wrap: anywhere; }
 #registro-informacoes th:first-child, #registro-informacoes td:first-child { text-align:center; white-space:nowrap; }
 @media (max-width: 700px) {
-  article figure[style*="float:left"] { float:none !important; width:100% !important; max-width:380px !important; margin:.5em auto !important; }
+  article figure { max-width: 100% !important; }
 }
+#pendencias-tecnicas > ol > li { margin: .65em 0; }
+#pendencias-tecnicas ol ol { margin: .35em 0 .65em; }
 </style>
 </head>
 <body>
@@ -102,11 +109,12 @@ fetch('cabecalho.html')
 </p>
 
 <h1>Diário de Bordo - Parte 2/2</h1>
-<p style="margin:-10px 0 24px; font-size:.9rem;">(Atualizado em 01/01/27)</p>
+<p style="margin:-10px 0 24px; font-size:.9rem;">(Atualizado em 02/01/27)</p>
 
 <div class="indice">
 <h2>Assuntos</h2>
 <ul>
+<li><a href="#simbologia">Simbologia</a></li>
 <li><a href="#sequencias">Sequências operacionais por sensores e desvios</a></li>
 <li><a href="#desvios">Desvios e segurança de rotas</a></li>
 <li><a href="#velocidade">Locomotivas, composições e velocidade</a></li>
@@ -314,21 +322,22 @@ fetch('cabecalho.html')
 <p>Sinaleiros identificados pela sigla SI e região, como SI01ES, SI02AG e SI01TU.</p>
 <p>Previstos quatro sinais por AMV de transição L1/L2, totalizando oito sinais principais no Túnel.</p>
 <div style="display:flow-root;">
-<figure style="float:left;clear:left;width:40%;max-width:380px;margin:0 1em .6em 0;">
+<figure style="width:100%;max-width:380px;margin:.75em auto;">
 <img src="iluminacao-leds-natal.png" alt="Barramento e ligações dos LEDs dos sinaleiros e dos LEDs de Natal reaproveitados" style="display:block;width:100%;height:auto;">
 <figcaption>Barramento e ligações dos LEDs dos sinaleiros e de Natal. O resistor dos LEDs reaproveitados ainda deverá ser definido.</figcaption>
 </figure>
 <p>Sinaleiros: barramento +5 V/GND, resistor de 330 Ω e comando individual. O resistor para LEDs de Natal será definido separadamente.</p>
 </div>
 <div style="display:flow-root;">
-<figure style="float:left;clear:left;width:40%;max-width:380px;margin:0 1em .6em 0;">
+<figure style="width:100%;max-width:380px;margin:.75em auto;">
 <img src="controle-iluminacao-pwm.png" alt="Exemplo de controle de brilho de LED por PWM com Arduino Uno e potenciômetro" style="display:block;width:100%;height:auto;">
 <figcaption>Exemplo ilustrativo de controle de brilho por PWM com Arduino Uno. Não corresponde ao esquema elétrico definitivo da EFMN 74.</figcaption>
 </figure>
 <p>Previsto PCA9685 para iluminação e PWM. Cancelada a gaveta de Iluminação e Som. Distribuir os componentes de iluminação entre GA1, GA2 e GA3.</p>
 </div>
 <div style="display:flow-root;overflow:hidden">
-<img alt="Conexões do módulo MOSFET da GA3" data-arquivo="conexoes-mosfet.png" style="float:left;width:46%;max-width:460px;height:auto;margin:0 1.2rem 0.7rem 0" src="data:image/jpeg;base64,
+<figure style="margin:.75em auto;">
+<img alt="Conexões do módulo MOSFET da GA3" data-arquivo="conexoes-mosfet.png" style="display:block;width:100%;max-width:460px;height:auto;margin:0 auto" src="data:image/jpeg;base64,
 /9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQCAwMDAgQDAwMEBAQEBQkGBQUFBQsICAYJDQsNDQ0LDAwOEBQRDg8TDwwMEhgSExUWFxcXDhEZGxkWGhQWFxb/2wBDAQQEBAUFBQoGBgoWDwwPFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhb/wAARCAPoBdwDASIAAhEBAxEB/8QAHQABAAEEAwEAAAAAAAAAAAAAAAECBwgJAwUGBP/EAHYQAAECBAMEBAYHDQobCAECBwEAAgMEBREGByEIEjFBE1FhcQkUIoGR0RUyUpWhsdIWFxgjM0JikpSys8HTNlZXcoKTlqK04RkkJSY0NTdDREVGU1RVY2RzdHV2g4SFo6TC4icoR2VmhsPwOPHE1Cml40hnpv/EABwBAQABBQEBAAAAAAAAAAAAAAABAgMEBQYHCP/EAEsRAAIBAgIDCQ0FBgYCAwEBAAABAgME
 BRESITEGE0FRUnGRobEUFRYiMjRTYYHB0eHwByQzQnIjNUNUYpIXJURjotJksoLi8SbC/9oADAMBAAIRAxEAPwDPzS2qapz1RAOKDqUKQOZQC5uhCBDpwQDRSFHagOiAXQJzRAE4JqnegJPBQmltE1ugBtwQ8EOigcboCRrxS9gp8yg9VkA5IdEHDsRAL9aXFk7E8yAW7U0ATgougATRTwS3YgIvpwU3siHuQC905cUFhqnJAOITVBZBa6ADtTXkhsmiAXNk5alRc3SyAnuRBoE5IACnnQehBoUA5pa3enHVNCgIU69aaWQICRw1UacFINwoQDuQAJxU8EA4GyjnwQlTxCAi/WgOuqd/FEABQ360FkOqAm+ihNQlroAE05JxKntQEa2Qqb34qEAQnTREQDUoT1oOKHjqEABQcLJbXROaAclHNOeikIAdQoBU35oEBHBTcoLcECAE9qEJY8U70AtdPOnco1vogJPag7EuepO2yAC90JS3NCLnRAAddVIB
 61FkJtzsgCcePFAe0elOaAKbp8KjmgGl1ItdQQLogJPFQdeKX7kvogA0TvTinEICQVBPJO9OaAcE5oSg4aoCeSKL9ZHpTjzQA2smt9UHWnaUAPFHaBBqUPFANVPBRfTREBHEqdOSKRryQEA3Km9inApbRAUnuU8VNktogI04INFFiqkBFlPNEQEH4FBVXHkoQEjTRQE1HFL2QA9gTjzTndEA4IEt1IUAF7oSUQoBbRLeZLm6ceaABNb8UU8kBHPVOeinzJr1oCNUuUtZOfBAAexASg4qSEBBueCdl1KjuQA96c1PJPMgIPagvbRTZAgI4JwKG6kBAQUOoUnioKAgG2inzpbsUcEBPanJBqVJ4WQEcEPanBDqNEA0uhPJANOCIAidhRAClk0RAOXFQpTmgI0spKHsUEdSAq5KEHBR5kBPnTVPMg70APWlzzKc0HagIv6FPLigQaIBzTmmqO4oAh7URAOAQXS54pqUA4pbXig0KFACl+1OSBADdOXFOxDw
@@ -894,7 +903,9 @@ t7YqLH3RU63Q3QEWI+uKa+6Kk6ogIsb+2KkjX2xS3MoLFARY39sUseTip7EGiAix90UsfdFSU5aICCHW
 RLlAQeKq8yp0CqHegKTopuiIBdNERAE0REAPHRRoiIAnciICbiyi/aiICSQgPciIAVHoREA0U37URAAbBQOPFEQDRNERAS3ggNkRARx4lTpZEQC4UHzIiAedToCiIBwREQAKERANFN+5EQEcU4c0RATeyEoiAcBqo86IgJ0siIgHYhNkRALpwNgiIAU5cURACUBREBHNSiIAl9ERAAdEREA0TREQEedTdEQC6EglEQEHipuiICDZTdEQEDTgh1REBJ0QIiAaXS+nFEQEBSiIBdQURASNE0uiIBpdL6oiAaJdEQEa9am+iIgJvoouLoiAHvTSyIgAKm44IiAjzqTa3FEQEA9akFEQEGyX6kRADYlToiICL6ILAIiAHRBqERAQU86IgCquOCIgIvqhKIgF9EGiIgCjgiICeKIiAgqQQiIATZERAOIREQEDrU3REBGiXREA160HHiiIAb34qW6IiAjnxUkoiAaWQWsiIBpZLoiAXUedEQDil0RAOSk8ERAR
 yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXREAFkuiICOSkHREQEaXU6HgiIBdLoiAgeZSesIiAC3NRfXiiICbjmhtZEQEBERATdAiIAbIURAQD1qbj/6URAf/9k=
 ">
-<p><strong>Conexões do módulo MOSFET da GA3.</strong> Os fios de saída para a iluminação passam pelo conector X2.</p>
+<figcaption>Conexões do módulo MOSFET da GA3.</figcaption>
+</figure>
+<p>Os fios de saída para a iluminação passam pelo conector X2.</p>
 <p>Instalados os quatro módulos MOSFET na GA3, com fixação suspensa.</p>
 <p>Decidido reaproveitar os LEDs do cordão de Natal individualmente, sem utilizar a placa original ligada à rede. Identificar polaridade e dimensionar resistores.</p>
 <p>Os quatro módulos MOSFET foram aprovados em bancada (saída ligada ≈ 4,9 V e desligada 0 V). Falta validar as cargas reais. Consultar <a href="GA3-Testes-dos-4-modulos-Mosfets.html">GA3 — Testes dos 4 módulos Mosfets</a>.</p>
@@ -910,9 +921,9 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <p>Após abertura da CS ou perda total de alimentação, K1 deverá permanecer desligado. O REARME físico local apenas habilita o comando e não energiza a maquete. O operador deverá acionar LIGA no iPhone ou tablet depois das verificações. Validar sinalização e bloqueio do religamento automático.</p>
 <p>Relé K1 (Omron LY2N-J, bobina de 110 Vca): resistência medida de 2,80 kΩ. Funcionamento dos contatos confirmado em bancada, sem carga. Selo e capacidade sob carga ainda não validados.</p>
 <p>Preparada a página “Testes em bancada e interligações do relé K1 da GCP”. Separar o registro histórico dos ensaios, para a Biblioteca, das interligações em desenvolvimento, para Documentação → GCP.</p>
-<p>DPS aprovado. SMA SMS µST600Bi de 600 VA reprovado: autonomia de 24 s com lâmpada LED de 15 W e 22 s após recarga de 24 h. Encaminhar à assistência técnica. Consultar <a href="teste-bateria-nobreak-sms.html">Teste de autonomia da bateria do nobreak SMS</a>.</p>
+<p>DPS aprovado. SMA SMS µST600Bi de 600 VA reprovado: autonomia de 24 s com lâmpada LED de 15 W e 22 s após recarga de 24 h. Encaminhado à assistência técnica. Consultar <a href="teste-bateria-nobreak-sms.html">Teste de autonomia da bateria do nobreak SMS</a>.</p>
 <h3>Teste operacional preliminar da GCP por Wi-Fi</h3>
-<p>Primeiro ensaio previsto apenas com a ESP32-B, módulo de dois relés e alimentação de bancada pela fonte de 24 V e buck ajustado a 5 V. Sem SMA durante a assistência e sem K1, KD, KA ou tração real nesta etapa.</p>
+<p>Primeiro ensaio previsto para depois de 05/01/27, apenas com a ESP32-B, módulo de dois relés e alimentação de bancada pela fonte de 24 V e buck ajustado a 5 V. Sem SMA durante a assistência e sem K1, KD, KA ou tração real nesta etapa.</p>
 <p>Validar o programa C++ e o painel HTML no Safari do iPhone. Conferir LIGA/DESLIGA, REARME, D–0–A, comando simultâneo A/D, acesso por dois dispositivos, perda do Wi-Fi, abertura da CS e falta/retorno da alimentação, inicialmente sem carga e depois com LEDs.</p>
 <p>Após aprovação, ensaiar a integração de K1, KD e KA, seus intertravamentos e realimentação de estado. Depois validar sob carga e reintegrar o SMA. Registrar os resultados de cada etapa.</p>
 <h3>Alimentação provisória da GA3</h3>
@@ -977,7 +988,7 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 </table>
 <p>IV1 satisfatório a 10 cm com dois resistores de 4,7 kΩ em série entre sinal e GND. A 20 cm, reprovado. Interface definitiva pendente. Consultar <a href="teste-bancada-iv1.html">Teste em bancada do sensor infravermelho IV1</a>.</p>
 <h3>Proteção dos resistores do IV1</h3>
-<figure style="float:left;clear:left;width:40%;max-width:380px;margin:0 1em .6em 0;">
+<figure style="width:100%;max-width:380px;margin:.75em auto;">
 <img src="proteção-resistores-IV.png" alt="Ilustração da proteção mecânica dos dois resistores de 4,7 kΩ do sensor infravermelho" style="display:block;width:100%;height:auto;">
 <figcaption>Proposta de proteção mecânica dos resistores do IV1 com tubo termorretrátil sem contração.</figcaption>
 </figure>
@@ -999,7 +1010,7 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <p>Implantados movimento das águas e alternância de imagens da capa a cada 4 segundos.</p>
 <p>Site acompanhado pelo Google Search Console.</p>
 <p>Revisado o formulário de Contato.</p>
-<p>Substituída a seção Downloads pela <a href="biblioteca.html">Biblioteca</a>. Reorganizada a Documentação por gavetas GCP, GA1, GA2, GA3, GAR e GES, além de documentação comum, sem duplicação de documentos. Conferir links antes de retirar entradas da Biblioteca.</p>
+<p>Substituída a seção Downloads pela <a href="biblioteca.html">Biblioteca</a>. Reorganizada a Documentação por gavetas GCP, GA1, GA2, GA3, GAR e GES, além de documentação comum. Documentação e Biblioteca conferidas e corretas. Manter o critério de transferência dos documentos finais.</p>
 <p>Configurado o domínio ferroviaho.com.br, incluindo www.</p>
 <p>O Diário de Bordo passou a ser organizado por assunto, com a indicação “(Atualizado em dd/mm/aa)” abaixo do título.</p>
 <p>Desenvolvidos programas de bancada da GA3 para relé, servos, buzzer e falha simulada. As decisões do Diário orientarão os requisitos do software definitivo.</p>
@@ -1032,7 +1043,7 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <p>Concluída a padronização do rodapé de compartilhamento nas páginas revisadas.</p>
 <p>Arquivos comuns do rodapé: <code>compartilhar.css</code> e <code>compartilhar.js</code>.</p>
 <p>Padronizado o cabeçalho preto em <code>cabecalho.html</code>, chamado por <code>fetch()</code> nas páginas novas e revisadas.</p>
-<p>Adotado o padrão de entrelinhas do dB1 de 30/12/26 para as páginas novas e revisadas: 1,35 e espaçamento entre parágrafos de 0,35em, com listas e tabelas compactas. Manter alinhamento e título em negrito.</p>
+<p>Adotado o padrão de entrelinhas de 1,35 e espaçamento entre parágrafos de 0,35em. Bloco principal centralizado. Textos, títulos e listas alinhados à esquerda. Fotos e legendas centralizadas. Tabelas compactas, com largura automática conforme o conteúdo. Títulos em negrito.</p>
 <p>As questões de padronização guardadas integram o <a href="#registro-informacoes">Registro de informações guardadas</a>, com numeração permanente.</p>
 </article>
 
@@ -1050,49 +1061,80 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <article id="pendencias-tecnicas">
 <h2>Falta fazer…</h2>
 <ol>
-<li><strong>Diagramas GCP e GA3.</strong> Consolidar, validar e publicar os diagramas elétricos atualizados.</li>
-<li><strong>SMA.</strong> Conferir o reparo e a autonomia do nobreak SMS de 600 VA antes da reintegração.</li>
-<li><strong>Relé K1.</strong> Validar selo, REARME, sinalização, bloqueio do religamento e contatos sob carga.</li>
-<li><strong>Seleção D–0–A.</strong> Especificar KD e KA e validar intertravamentos e passagem obrigatória por 0.</li>
-<li><strong>Teste Wi-Fi da ESP32-B.</strong> Preparar o programa C++ e o painel HTML. Ensaiar no iPhone sem carga e com LEDs.</li>
-<li><strong>Comandos e falhas.</strong> Testar LIGA/DESLIGA, REARME físico, D–0–A, comandos simultâneos, CS, Wi-Fi e falta/retorno de energia.</li>
-<li><strong>Alimentação provisória da GA3.</strong> Validar os servos sob carga e desligar a alimentação provisória após integração da GCP.</li>
-<li><strong>ESP32 da GCP.</strong> Validar a divisão de funções e a comunicação entre ESP32-A, ESP32-B e gavetas.</li>
-<li><strong>Caixa-preta.</strong> Instalar microSD e validar gravação, leitura, preservação e exportação CSV.</li>
-<li><strong>Fonte de 24 V e buck.</strong> Validar funcionamento sob carga e definir o aproveitamento definitivo.</li>
-<li><strong>Desvios da GA3.</strong> Instalar hastes, ajustar servos e identificar desvios que exigem confirmação física.</li>
-<li><strong>Entradas X4.</strong> Testar conjuntamente as cinco entradas e conferir identificação no Monitor Serial.</li>
-<li><strong>Sensores Hall S10 a S14.</strong> Concluir testes na via e esclarecer a leitura de tensão do S12.</li>
-<li><strong>Sensores IV.</strong> Testar os três pares restantes e conferir a proteção dos resistores do IV1.</li>
-<li><strong>Sinal IV1.</strong> Verificar estabilidade do sinal no sindal da GA3 durante o acionamento dos servos.</li>
-<li><strong>Teste real S10 + IV1.</strong> Concluir teste de detecção independente, cauda e trava de ré na L2.</li>
-<li><strong>Feixe IV1 na diagonal.</strong> Testar o feixe em S10, rebaixando emissor ou receptor para detectar todos os vagões.</li>
-<li><strong>Sensores de fronteira.</strong> Testar redundância Hall/IV em S2 e avaliar implantação em S1.</li>
-<li><strong>Cauda e contagem.</strong> Definir X e validar a confirmação da saída completa da composição.</li>
-<li><strong>GAR Frateschi e OA.</strong> Validar tração de L1/L2 e indicação de polaridade no painel.</li>
-<li><strong>Transferência L1/L2 e GAR eletrônica.</strong> Definir a transferência e validar a leitura do neutro.</li>
-<li><strong>Trava de ré.</strong> Validar as rotinas de bloqueio e rearme nas duas GARs.</li>
-<li><strong>Rotas e composições longas.</strong> Validar proteção dos desvios, distâncias de parada e comprimentos dos trens.</li>
-<li><strong>R8 configurável.</strong> Definir percursos, voltas e ponto de parada final pelo tablet.</li>
-<li><strong>Retorno automático.</strong> Validar o retorno ao destino selecionado pelo operador.</li>
-<li><strong>Cadastro de locomotivas.</strong> Medir e registrar comprimentos associados à identificação.</li>
-<li><strong>Ímãs e RFID.</strong> Testar identificação, contagem e sentido e definir posições das leitoras.</li>
-<li><strong>Iluminação.</strong> Confirmar GPIOs, mapa PWM e resistores. Testar MOSFETs com cargas reais.</li>
-<li><strong>Efeitos sonoros.</strong> Definir layout e equipamentos da GES e ensaiar reprodução simultânea.</li>
-<li><strong>Comunicação.</strong> Validar perda de Wi-Fi, timeout, confirmação e bloqueios entre gavetas.</li>
-<li><strong>Teste independente das gavetas.</strong> Implementar o modo de bancada com simulação das respostas da GCP.</li>
-<li><strong>GA3–Frateschi.</strong> Concluir o ensaio integrado com o Monitor Serial.</li>
-<li><strong>Autodiagnóstico.</strong> Validar inicialização, alarmes, bloqueios e TESTE/REARME.</li>
-<li><strong>SSD.</strong> Desenvolver e testar a supervisão das gavetas, com aviso sonoro, Wi-Fi e registro de ocorrências.</li>
-<li><strong>Reservas para expansão do SSD.</strong> Reservar espaço, bornes, GPIOs e I²C. Priorizar monitoramento de 5 V e corrente de servos.</li>
-<li><strong>Tablet e painel.</strong> Testar o painel de operação no tablet substituto.</li>
-<li><strong>Sinótico.</strong> Preparar o sinótico em SVG e validar seus estados dinâmicos.</li>
-<li><strong>Documentação técnica.</strong> Atualizar esquemas, mapas de pinos, guias, registros e dB1/dB2.</li>
-<li><strong>Documentação dos programas.</strong> Elaborar o PDF itemizado de cada código-fonte.</li>
-<li><strong>Relé K1 — PDF.</strong> Finalizar os ensaios e publicar o PDF definitivo.</li>
-<li><strong>Relé K1 — página.</strong> Separar os resultados históricos na Biblioteca das interligações na Documentação → GCP.</li>
-<li><strong>Biblioteca e Documentação.</strong> Conferir títulos e links transferidos. Manter apenas documentos finais na Biblioteca.</li>
-<li><strong>Padronização.</strong> Aplicar as definições de cabeçalho, CSS e navegação do Registro de informações guardadas.</li>
+<li><strong>Teste preliminar Wi-Fi da GCP — ESP32-B (após 05/01/27).</strong>
+<ol>
+<li>Validar fonte de 24 V e buck ajustado a 5 V sob carga.</li>
+<li>Preparar programa C++ e painel HTML para o iPhone, sem K1, KD, KA, SMA ou tração real.</li>
+<li>Ensaiar primeiro sem carga e depois com LEDs. Testar LIGA/DESLIGA, REARME e D–0–A.</li>
+<li>Testar comandos simultâneos, dois dispositivos, perda de Wi-Fi, CS e falta/retorno de energia.</li>
+<li>Definir os componentes necessários e atualizar o diagrama da GCP após aprovação.</li>
+</ol>
+</li>
+<li><strong>Montagem e validação da GCP.</strong>
+<ol>
+<li>Validar K1: selo, REARME, sinalização, bloqueio do religamento e contatos sob carga.</li>
+<li>Especificar KD/KA, validar intertravamentos elétrico e mecânico, realimentação e passagem por 0.</li>
+<li>Conferir reparo e autonomia do SMA antes de reintegrá-lo à GCP.</li>
+<li>Definir fonte definitiva de 5 V e aproveitamento da fonte de 24 V com buck.</li>
+<li>Montar e validar ESP32-A e ESP32-B, divisão de funções e supervisão recíproca.</li>
+<li>Instalar microSD e validar gravação, leitura, preservação e exportação CSV.</li>
+<li>Consolidar e publicar o diagrama elétrico da GCP após os ensaios.</li>
+<li>Finalizar e publicar o PDF do K1 e conferir o registro histórico na Biblioteca e as interligações na Documentação.</li>
+</ol>
+</li>
+<li><strong>Concluir a GA3 e testar sensores na via (em paralelo com a GCP, quando possível).</strong>
+<ol>
+<li>Validar alimentação, relé e servos sob carga. Instalar hastes, ajustar servos e identificar desvios que exigem confirmação física.</li>
+<li>Testar conjuntamente as cinco entradas X4 e conferir a identificação no Monitor Serial.</li>
+<li>Concluir os testes Hall S10 a S14 na via e esclarecer a leitura de tensão em S12.</li>
+<li>Testar os três pares IV restantes, a proteção dos resistores e o feixe diagonal IV1 em S10.</li>
+<li>Validar a estabilidade do sinal IV1 no sindal durante o acionamento dos servos e a interface com a ESP32.</li>
+<li>Concluir o ensaio S10 + IV1 na L2 com o Frateschi, detecção independente, cauda e trava de ré.</li>
+<li>Definir X e validar a confirmação da saída completa da composição. Testar depois S2 e avaliar S1.</li>
+<li>Consolidar os diagramas, mapa de pinos e guia da GA3 após os testes.</li>
+</ol>
+</li>
+<li><strong>Montagem das demais gavetas e integração com a GCP.</strong>
+<ol>
+<li>Preparar GA1 e GA2 e testar cada gaveta em modo de bancada, simulando as respostas da GCP.</li>
+<li>Integrar GA1, GA2 e GA3 à GCP. Validar confirmação, timeout, perda de Wi-Fi e bloqueios.</li>
+<li>Desligar a alimentação provisória da GA3 somente após validar a alimentação definitiva da GCP.</li>
+<li>Validar a GAR Frateschi, a tração de L1/L2 e a indicação de polaridade por OA no painel.</li>
+<li>Definir a transferência L1/L2 e validar leitura do neutro na GAR eletrônica.</li>
+<li>Validar a trava de ré, as rotinas de bloqueio e o rearme nas duas GARs.</li>
+</ol>
+</li>
+<li><strong>Desenvolvimento e validação do SSD.</strong>
+<ol>
+<li>Implementar autodiagnóstico de inicialização, alarmes locais, bloqueios e TESTE/REARME.</li>
+<li>Validar heartbeat, watchdog, causa de reinicialização, RSSI, memória, microSD e comunicação entre gavetas.</li>
+<li>Reservar espaço, bornes, GPIOs e I²C para expansão do SSD.</li>
+<li>Priorizar detecção isolada de presença CA em seis pontos e realimentação KD/KA.</li>
+<li>Prever monitoramento de 5 V e corrente dos servos, seguido das demais medições conforme necessidade.</li>
+</ol>
+</li>
+<li><strong>Ensaios operacionais e painel de controle.</strong>
+<ol>
+<li>Testar o painel no tablet substituto. Preparar sinótico em SVG e validar estados dinâmicos.</li>
+<li>Medir e cadastrar locomotivas e comprimentos das composições.</li>
+<li>Validar rotas, proteção dos desvios, distâncias de parada e composições longas, após aprovação das proteções.</li>
+<li>Validar retorno ao destino selecionado pelo operador. Definir e testar a R8 configurável.</li>
+</ol>
+</li>
+<li><strong>Melhorias complementares.</strong>
+<ol>
+<li>Testar RFID e ímãs para identificação, contagem e sentido. Definir posições das leitoras.</li>
+<li>Confirmar GPIOs, mapa PWM e resistores. Validar os MOSFETs com cargas reais.</li>
+<li>Definir layout e equipamentos da GES. Ensaiar reprodução simultânea de efeitos sonoros.</li>
+</ol>
+</li>
+<li><strong>Documentação e padronização (em paralelo com todas as etapas).</strong>
+<ol>
+<li>Atualizar esquemas, guias, registros e dB1/dB2 após os ensaios.</li>
+<li>Elaborar o PDF itemizado de cada código-fonte.</li>
+<li>Aplicar a padronização HTML às páginas ainda não revisadas, conforme Registro de informações guardadas.</li>
+</ol>
+</li>
 </ol>
 </article>
 
@@ -1104,11 +1146,11 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <thead><tr><th>Nº</th><th>Informação guardada</th><th>Como utilizar</th><th>Quando utilizar</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>Utilizar exclusivamente o cabeçalho comum <code>cabecalho.html</code>.</td><td>Carregar com <code>fetch()</code> no início do corpo da página. O arquivo comum contém a marcação e o CSS do cabeçalho. Não duplicar o cabeçalho nem definir CSS local conflitante para <code>header</code>, <code>.efmn-topo</code> ou <code>#cabecalho img</code>.</td><td>Em páginas novas e revisões.</td></tr>
-<tr><td>2</td><td>Manter margens, alinhamentos e imagens conforme o padrão do site.</td><td>Área principal com largura máxima de 1000px, centralizada. Textos alinhados à esquerda e imagens à esquerda quando aplicável. Imagens com largura máxima de 100% e altura automática.</td><td>Em páginas novas e revisões.</td></tr>
+<tr><td>2</td><td>Manter margens, alinhamentos e imagens conforme o padrão do site.</td><td>Área principal com largura máxima de 1000px, centralizada horizontalmente. Textos, títulos e listas alinhados à esquerda. Fotos e legendas centralizadas. Imagens com largura máxima de 100% e altura automática. Preservar exceções específicas solicitadas.</td><td>Em páginas novas e revisões.</td></tr>
 <tr><td>3</td><td>Padronizar as entrelinhas e os parágrafos conforme o dB1.</td><td>Aplicar <code>body { line-height: 1.35; }</code> e <code>article p { margin: 0.35em 0; }</code>. Manter listas e tabelas compactas.</td><td>Em páginas novas e revisões.</td></tr>
 <tr><td>4</td><td>Entregar códigos HTML em arquivos Word quando solicitado.</td><td>Inserir o código completo e copiável no DOCX.</td><td>Quando solicitado HTML no Word.</td></tr>
 <tr><td>5</td><td>Manter dB1 e dB2 sucintos.</td><td>Registrar decisões, evolução e testes sem repetir detalhes técnicos.</td><td>Em toda revisão dos Diários.</td></tr>
-<tr><td>6</td><td>Numerar as pendências, limitando-as a duas linhas.</td><td>Escrever somente a ação a executar.</td><td>Ao atualizar Falta fazer…</td></tr>
+<tr><td>6</td><td>Numerar as pendências e ordenar por prioridade e dependência.</td><td>Limitar cada ação a duas linhas, sempre que possível. Apresentar abaixo de cada item prioritário os subitens dependentes. Evitar duplicações e retirar ações concluídas.</td><td>Ao atualizar Falta fazer…</td></tr>
 <tr><td>7</td><td>Utilizar “Atualizado em dd/mm/aa”.</td><td>Atualizar a data abaixo do título.</td><td>A cada revisão do Diário.</td></tr>
 <tr><td>8</td><td>Evitar ponto e vírgula.</td><td>Preferir ponto final nos textos.</td><td>Na redação dos documentos.</td></tr>
 <tr><td>9</td><td>Iniciar com maiúscula textos após itemização.</td><td>Usar inicial maiúscula após o marcador ou rótulo.</td><td>Na elaboração de listas.</td></tr>
@@ -1117,6 +1159,7 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <tr><td>12</td><td>Manter as definições visuais do cabeçalho compartilhado.</td><td>Fundo preto <code>#000</code>, texto branco <code>#fff</code>, borda inferior dourada de 4px <code>#c9a227</code>, logomarca com largura de 72px e altura automática. Fonte Arial e bloco de texto alinhado à esquerda, ao lado da logomarca. O CSS pertence a <code>cabecalho.html</code>.</td><td>Em páginas novas e revisões.</td></tr>
 <tr><td>13</td><td>Manter o CSS básico do conteúdo.</td><td>Fundo bege-claro <code>#f4f1ea</code>, texto <code>#222</code>, links <code>#0056b3</code>, fonte Georgia/Times New Roman. Títulos em negrito (<code>font-weight: 700</code>) e título principal destacado.</td><td>Em páginas novas e revisões.</td></tr>
 <tr><td>14</td><td>Inserir o link ← Voltar no topo e na base de cada página.</td><td>Os dois links devem retornar à página de origem. Preservar os nomes de arquivos e os endereços dos links.</td><td>Em páginas novas e revisões.</td></tr>
+<tr><td>15</td><td>Ajustar automaticamente a largura das tabelas ao conteúdo.</td><td>Utilizar <code>width: auto; max-width: 100%;</code>. Evitar largura fixa de 100% e largura mínima desnecessária. Manter a responsividade.</td><td>Em páginas novas e revisões.</td></tr>
 </tbody>
 </table>
 </div>
