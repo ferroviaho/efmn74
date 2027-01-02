@@ -7,30 +7,33 @@
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; background: #f4f1ea; color: #222;
-  font: 1.05rem/1.6 Georgia, serif; }
-header { background: #151515; color: white;
-  border-bottom: 4px solid #c89b2b; }
-.cab { max-width: 960px; margin: auto; padding: 10px 16px;
-  display: flex; align-items: center; justify-content: center;
-  font: 1rem/1.4 Arial, sans-serif; }
-.cab img { width: 72px; height: auto; margin-right: 16px; }
+  font: 1.05rem/1.35 Georgia, serif; }
 main { max-width: 880px; margin: auto; padding: 24px 18px 48px; }
-h1, h2 { line-height: 1.25; }
-li { margin: 0 0 14px; }
+h1, h2 { line-height: 1.25; font-weight: 700; }
+h1 { font-size: 1.8rem; }
+article p { margin: 0.35em 0; }
+article { text-align: left; }
+table { width: auto; max-width: 100%; }
+figure { text-align: center; margin: 1em auto; }
+figure img { max-width: 100%; height: auto; }
+figcaption { text-align: center; }
+li { margin: 0 0 0.35em; }
 .voltar { font-weight: 600; color: #0056b3; text-decoration: none; }
 footer { margin-top: 36px; border-top: 1px solid #ded7c8;
   padding-top: 18px; }
 </style>
 </head>
 <body>
-<header><div class="cab">
-<a href="index.html"><img src="logo-efmn74.PNG"
-  alt="Página inicial da Ferrovia EFMN 74"></a>
-<div>Ferrovia EFMN 74 – Escala HO<br>
-<small>Construção, automação, memória e documentação</small></div>
-</div></header>
+<div id="cabecalho"></div>
+<script>
+fetch("cabecalho.html")
+  .then(r => { if (!r.ok) throw new Error("Cabeçalho indisponível"); return r.text(); })
+  .then(html => { document.getElementById("cabecalho").innerHTML = html; })
+  .catch(console.error);
+</script>
 <main>
 <a class="voltar" href="biblioteca.html">← Voltar</a>
+<article>
 <h1>GA3 - Teste com o controlador Frateschi</h1>
 <p>Roteiro para testar os sensores e desvios da Área 3 antes da
 instalação da GCP. O operador comanda partida, velocidade, parada e sentido pelo Frateschi. A ESP32 da GA3 comanda os desvios da Área 3 e lê o Hall e a barreira infravermelha do S2 em entradas distintas. As leituras são acompanhadas pelo Monitor Serial no notebook.</p>
@@ -79,6 +82,7 @@ indicação de possível passagem da cauda. Confirme visualmente que o
 último veículo liberou o desvio antes de movimentar as agulhas.</li>
 </ol>
 <p>Quando a GA1 estiver instalada, poderá ser avaliada a transferência da leitura do infravermelho para ela, mantendo o Hall na GA3.</p>
+</article>
 <footer><a class="voltar" href="biblioteca.html">← Voltar</a></footer>
 </main>
 </body>
