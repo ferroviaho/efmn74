@@ -168,8 +168,8 @@ fetch('cabecalho.html', { cache: 'no-cache' })
 <p>O desenho abaixo reúne o traçado, as três áreas de controle, os desvios e os sensores de presença da EFMN 74.</p>
 <p>D identifica desvios e S, sensores de presença. A escolha de sensores tipo Hall ou IV dependerá de instalação e confiabilidade em cada ponto.</p>
 <figure style="margin:1em 0">
-<a href="layout-e-componentes.png"><img src="layout-e-componentes.png" alt="Traçado, desvios, sensores e Áreas 1, 2 e 3" style="display:block; width:100%; height:auto;" loading="lazy"></a>
-<figcaption>Traçado da EFMN 74 com os desvios, os sensores de presença e os limites das três áreas de controle. A posição dos componentes poderá ser ajustada após os testes na via. Clique para ampliar.</figcaption>
+??
+//
 </figure>
 <p><a href="layout-e-componentes.pdf">Abrir o desenho em PDF</a></p>
 </article>
@@ -217,7 +217,7 @@ fetch('cabecalho.html', { cache: 'no-cache' })
 <h3>Leitura do sentido de circulação</h3>
 <p>Estudadas as alternativas para identificar automaticamente o sentido selecionado na GAR Frateschi, utilizando um circuito com optoacoplador (OA) PC817 para detectar a polaridade da saída de tração.</p>
 <p>Os OA informarão o sentido comandado à GCP. A transferência L1/L2 exige solução própria, sem interligar indevidamente os controladores.</p>
-<p>Concluída a montagem da GAR Frateschi e seu suporte, com controladores independentes para L1 e L2. Consultar <a href="teste-ga3-frateschi.html">Teste da GA3 com o controlador Frateschi</a>.</p>
+<p>Concluída a montagem da GAR Frateschi e seu suporte, com controladores independentes para L1 e L2. Consultar <a href="GA3-Teste-com-o-controlador-Frateschi.html">Teste da GA3 com o controlador Frateschi</a>.</p>
 </article>
 <article id="gavetas">
 <h2>Gavetas de controle e eletrônica</h2>
@@ -238,7 +238,7 @@ fetch('cabecalho.html', { cache: 'no-cache' })
 <p>Buzzer da GA3 aprovado: 3,24 V, três bipes, acionamento por nível baixo e silêncio ao término. Comando no GPIO25.</p>
 <p>Identificação atual dos conectores: X0 — 5 V/GND. X1 — +5 V dos servos pelo relé. X2 — LEDs. X3 — sinais dos servos. X4 — sinais Hall/IV. O antigo X2 de GND dos servos foi desativado.</p>
 <p>Confirmados GPIO23 → IN1, NO → X1 e MOSFET 1 PWM → GPIO26. Registrar o destino físico e a cor de VIN− no mapa de ligações.</p>
-<p>Aprovados os quatro MOSFETs em bancada (0 V desligado e aproximadamente 4,9 V ligado). Falta validar as cargas reais. Consultar <a href="biblioteca.html">Biblioteca</a> / <a href="GA3-Testes-dos-4-modulos-Mosfets.html">GA3 — Testes dos 4 módulos MOSFETs</a>.</p>
+<p>Aprovados os quatro MOSFETs em bancada (0 V desligado e aproximadamente 4,9 V ligado). Falta validar as cargas reais. Consultar <a href="biblioteca.html">Biblioteca</a> / <a href="GA3-Testes-dos-4-mosfets.html">GA3 — Testes dos 4 módulos MOSFETs</a>.</p>
 <h3 id="ga3-fontes">GA3 — Alimentação elétrica</h3>
 <p>A fonte de 5 V/10 A da GA3 alimenta a própria gaveta por X0 e, provisoriamente, o barramento geral de +5 V/GND até a conclusão da GCP. Os servos permanecem subordinados ao relé.</p>
 <p>O circuito de alimentação dos servos utiliza X0, fusível, PIP, relé e X1.</p>
@@ -284,7 +284,7 @@ fetch('cabecalho.html', { cache: 'no-cache' })
 <p>A comunicação deverá prever confirmação, tempo limite de resposta e tratamento seguro de indisponibilidade, sem travar as rotinas locais. A integração final será validada com a GCP.</p>
 <p>Aprovados os 19 servos dos desvios no teste individual em bancada.</p>
 <p>Calibrar cada desvio após instalação. Os valores lembrados de 67° e 97° não são posições confirmadas. O código original não está disponível. Os testes já aprovados permanecem válidos nas condições ensaiadas.</p>
-<p>Programas publicados na <a href="biblioteca.html">Biblioteca / Programas da ESP32</a>: <a href="GA3-Testes-dos-servos-SG90.html">GA3 — Testes dos servos SG90</a>, <a href="GA3-Testes-dos-sensores-Hall.html">GA3 — Testes dos sensores Hall S10–S14</a> e <a href="GA3-Testes-dos-4-modulos-Mosfets.html">GA3 — Testes dos 4 módulos MOSFETs</a>. Publicação do código não equivale à aprovação dos sensores na via.</p>
+<p>Programas publicados estão disponíveis na <a href="biblioteca.html">Biblioteca. A publicação do código não equivale à aprovação dos sensores na via.</p>
 <h3>Organização do software e revisão das rotinas</h3>
 <p>Organizar o software em funções com tarefas, entradas e saídas definidas.</p>
 <p>Se os dados de entrada e saída forem preservados, revisar apenas a rotina afetada e testar suas dependências.</p>
@@ -314,7 +314,7 @@ fetch('cabecalho.html', { cache: 'no-cache' })
 <p>Concluído o lançamento dos fios verdes de controle.</p>
 <p>Consolidar cores, bitolas e transições no Projeto de Cabeamento.</p>
 <p>Preferência pelo Hall deitado entre os dormentes, próximo à parte inferior da locomotiva.</p>
-<p>Consultar <a href="instalacao-hall.html">Como instalar e interligar um sensor Hall</a> e os programas na <a href="biblioteca.html">Biblioteca / Programas da ESP32</a>.</p>
+<p>Consultar <a href="instalacao-hall.html">Como instalar e interligar um sensor Hall</a> e os programas na Esp32 <a href="biblioteca.html">Biblioteca.</a>.</p>
 <p>Aprovada a continuidade dos cinco sinais X4 (S10 a S14). O mapa foi posteriormente atualizado no teste das entradas. Consultar o mapa mais recente na <a href="diario-de-bordo-2.html#inicializacao">Parte 2/2 — Inicialização, testes e liberação</a>.</p>
 <p>Sensores Hall: barramento +5 V/GND, sinal individual em X4 e pull-up de 4,7 kΩ a 3,3 V. Não aplicar 5 V diretamente ao GPIO.</p>
 <p>Testar S10 a S14 na via, inicialmente com ímã e Hall. RFID será ensaiado depois na linha de carga.</p>
