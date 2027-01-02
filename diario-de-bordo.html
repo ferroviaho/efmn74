@@ -59,7 +59,7 @@ main { padding: 26px 16px 44px; }
 h1 { font-size: 1.75rem; }
 .intro { font-size: 1.05rem; }
 }
-.fotos-ga3 { display: flex; justify-content: flex-start; align-items: flex-start; margin: 1em 0; }
+.fotos-ga3 { display: flex; justify-content: center; align-items: flex-start; margin: 1em 0; }
 .fotos-ga3 figure + figure { margin-left: 12px !important; }
 .fotos-ga3 .figura-ga3 { width: 294px; max-width: calc(50% - 6px); margin: 0; }
 .figura-ga3 img { display: block; max-width: 100%; width: 100%; height: auto; }
@@ -136,7 +136,7 @@ fetch('cabecalho.html', { cache: 'no-cache' })
 <tr><td>COM</td><td>Comum</td><td>Terminal de contato</td></tr>
 <tr><td>PIP</td><td>Protetor de inversão de polaridade</td><td>Proteção CC</td></tr>
 <tr><td>GND</td><td>Referência de tensão</td><td>Retorno CC</td></tr>
-<tr><td>SSD</td><td>Sistema de autodiagnóstico</td><td>Supervisão e alarmes</td></tr>
+<tr><td>SSD</td><td>Sistema de autodiagnóstico</td><td>Supervisão e alarmes na GCP</td></tr>
 <tr><td>RSSI</td><td>Intensidade do sinal recebido</td><td>Qualidade do Wi-Fi</td></tr>
 <tr><td>AF</td><td>Alto-falante</td><td>Efeitos sonoros</td></tr>
 <tr><td>PROTO A / B</td><td>Protoboards A e B</td><td>Montagem na GCP</td></tr>
@@ -160,7 +160,7 @@ fetch('cabecalho.html', { cache: 'no-cache' })
 <p>As ESP32 das áreas comunicarão seus dados à GCP e terão software C++ próprio, permitindo desenvolvimento e testes independentes da GCP.</p>
 <p>A GES concentrará os efeitos sonoros com ESP32 e módulos próprios. As gavetas das áreas manterão sensores, desvios e iluminação e alarmes sonoros locais independentes do Wi-Fi.</p>
 <p>Adotados os modos Analógico e Digital/DCC, preservando o uso das locomotivas existentes. O comando da GCP será inicialmente pelo iPhone, via Wi-Fi local e, posteriormente, pelo tablet. A TV continuará prevista para visualização da operação.</p>
-<p>O SSD será distribuído pelas gavetas. Cada gaveta terá autodiagnóstico e buzzer local independente do Wi-Fi, com envio de alarmes à GCP para supervisão no painel web.</p>
+<p>O SSD ficará exclusivamente na GCP, com supervisão no painel web. As demais gavetas enviarão informações e alarmes à GCP e manterão seus buzzers locais independentes do Wi-Fi.</p>
 <p>Dispensada a CCE externa de comando. A chave de segurança (CS) NF ficará sobre a mesa, e o botão físico REARME ficará na própria GCP.</p>
 </article>
 <article id="layout-componentes">
@@ -168,7 +168,8 @@ fetch('cabecalho.html', { cache: 'no-cache' })
 <p>O desenho abaixo reúne o traçado, as três áreas de controle, os desvios e os sensores de presença da EFMN 74.</p>
 <p>D identifica desvios e S, sensores de presença. A escolha de sensores tipo Hall ou IV dependerá de instalação e confiabilidade em cada ponto.</p>
 <figure style="margin:1em 0">
-
+<a href="layout-e-componentes.png"><img src="layout-e-componentes.png" alt="Traçado, desvios, sensores e Áreas 1, 2 e 3" style="display:block; width:100%; height:auto;" loading="lazy"></a>
+<figcaption>Traçado da EFMN 74 com os desvios, os sensores de presença e os limites das três áreas de controle. A posição dos componentes poderá ser ajustada após os testes na via. Clique para ampliar.</figcaption>
 </figure>
 <p><a href="layout-e-componentes.pdf">Abrir o desenho em PDF</a></p>
 </article>
@@ -176,7 +177,7 @@ fetch('cabecalho.html', { cache: 'no-cache' })
 <h2>Alimentação elétrica e proteção</h2>
 <div style="display:flow-root;">
 <figure class="figura-energia" style="float:left; width:28%; max-width:260px; margin:.65em 1.25em .75em 0;">
-<a href="gcp-alimentacao-eletrica-115v.png"><img style="margin:0; max-height:230px; width:auto; max-width:100%; object-fit:contain;" src="gcp-alimentacao-eletrica-115v.png" alt="Diagrama anterior de blocos da alimentação geral da GCP"></a>
+<a href="gcp-alimentacao-eletrica-115v.png"><img style="margin:0 auto; max-height:230px; width:auto; max-width:100%; object-fit:contain;" src="gcp-alimentacao-eletrica-115v.png" alt="Diagrama anterior de blocos da alimentação geral da GCP"></a>
 <figcaption>Diagrama de blocos da alimentação geral da GCP. A revisão para comando via Wi-Fi está pendente. Clique para ampliar</figcaption>
 </figure>
 <p style="margin-top:.65em;"><strong>Filosofia adotada:</strong> alimentação protegida, setorizada e de fácil manutenção. Circuitos, proteções, terminais e bitolas serão detalhados nos projetos Elétrico e de Cabeamento.</p>
@@ -255,7 +256,7 @@ fetch('cabecalho.html', { cache: 'no-cache' })
 <h3>Montagem das próximas gavetas</h3>
 <div style="display:flow-root;">
 <figure class="figura-ga3" style="float:left;width:28%;max-width:252px;margin:0 1.25em .75em 0;">
-<img style="margin:0; max-height:196px; width:auto; max-width:100%; object-fit:contain;" src="esp32-entre-protoboards.jpg" alt="ESP32 de 30 pinos entre duas protoboards" loading="lazy">
+<img style="margin:0 auto; max-height:196px; width:auto; max-width:100%; object-fit:contain;" src="esp32-entre-protoboards.jpg" alt="ESP32 de 30 pinos entre duas protoboards" loading="lazy">
 </figure>
 <ol style="list-style-position:inside;padding-left:0;margin-top:0;">
 <li>Utilizar duas protoboards de 830 pontos, com ESP32 entre elas e acesso aos pinos.</li>
@@ -289,8 +290,8 @@ fetch('cabecalho.html', { cache: 'no-cache' })
 <p>Se os dados de entrada e saída forem preservados, revisar apenas a rotina afetada e testar suas dependências.</p>
 <p>Se uma saída mudar, identificar e ajustar as rotinas dependentes. Registrar alterações, testes e pendências.</p>
 <p>Cada código terá PDF itemizado, explicando linhas ou blocos reais. Em caso de falha, indicar qual, onde, o que fazer e procedimentos de TESTE/REARME antes da liberação segura.</p>
-<h3>SSD — Sistema de autodiagnóstico</h3>
-<p>Autodiagnóstico previsto: ESP32, Wi-Fi, Hall/IV, servos SG90, alimentações, curto e sobrecorrente, conforme dispositivos instalados. Os alarmes locais deverão funcionar mesmo sem Wi-Fi e ser transmitidos à GCP quando houver comunicação.</p>
+<h3>SSD — Sistema de autodiagnóstico da GCP</h3>
+<p>O SSD da GCP supervisionará ESP32, Wi-Fi, Hall/IV, servos SG90, alimentações, curto e sobrecorrente, conforme os dispositivos instalados e os dados recebidos das gavetas. As demais gavetas não terão SSD próprio.</p>
 <p>Recursos internos sem hardware adicional: supervisão recíproca ESP32-A/B por heartbeat, watchdog, causa de reinicialização, RSSI, memória disponível e supervisão da comunicação com as gavetas.</p>
 <p>Em falha de comunicação, timeout ou divergência de estado, manter as funções locais de segurança e impedir comandos não confirmados. Registrar a ocorrência e indicar o procedimento de teste e rearme no painel.</p>
 <p>Prever sinalização no painel web e buzzer local. A supervisão elétrica será incorporada conforme os dispositivos e etapas definidos no item Alimentação elétrica e proteção.</p>
