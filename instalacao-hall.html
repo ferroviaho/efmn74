@@ -7,51 +7,41 @@
   <style>
     :root { --azul:#153e66; --claro:#eaf2f9; --texto:#263543; --dark:#151515; --gold:#c89b2b; }
     * { box-sizing:border-box; }
-    body { margin:0; color:var(--texto); background:#f3f5f7; font:17px/1.65 Arial,Helvetica,sans-serif; }
-    .pagina { max-width:1050px; margin:20px auto; background:white; padding:30px 40px 40px; border-radius:10px; }
-    /* Cabeçalho original da página Como endurecer isopor */
-    .site-header { background:var(--dark); color:#fff; border-bottom:4px solid var(--gold); border-radius:0; }
-    .header-inner { max-width:1000px; margin:0 auto; padding:8px 20px; display:flex; align-items:center; justify-content:center; gap:16px; }
-    .header-logo { width:72px; height:auto; display:block; margin:0; flex:0 0 auto; }
-    .header-texto { text-align:left; font-family:Arial,Helvetica,sans-serif; }
-    .header-linha1 { margin:0; font-size:0.95rem; font-weight:600; color:#fff; }
-    .header-linha2 { margin:2px 0 0; font-size:0.9rem; color:#d8d8d8; }
-    h1 { color:var(--azul); font-size:30px; line-height:1.2; }
-    h2 { color:var(--azul); font-size:21px; margin-top:25px; padding-bottom:5px; border-bottom:1px solid #d6e2eb; }
-    .voltar { display:inline-block; font-weight:bold; color:var(--azul); margin:15px 0; text-decoration:none; }
-    figure { width:50%; max-width:425px; margin:20px auto; text-align:center; }
-    figure img { display:block; width:100%; height:auto; margin:0 auto; border:1px solid #d3dce5; border-radius:6px; }
-    figcaption { display:block; width:100%; font-size:14px; line-height:1.4; margin:7px 0 0; color:#555; text-align:center; overflow-wrap:break-word; }
+    body { margin:0; color:var(--texto); background:#f4f1ea; font:17px/1.35 Arial,Helvetica,sans-serif; }
+    .pagina { max-width:1050px; margin:20px auto; background:transparent; padding:16px 24px 24px; }
+    article p { margin:0.35em 0; }
+    h1 { color:var(--azul); font-size:30px; font-weight:700; line-height:1.35; }
+    h2 { color:var(--azul); font-size:21px; font-weight:700; margin-top:16px; padding-bottom:5px; border-bottom:1px solid #d6e2eb; }
+    .voltar { display:inline-block; font-weight:bold; color:var(--azul); margin:8px 0; text-decoration:none; }
+    figure { width:50%; max-width:425px; margin:12px 0; text-align:left; }
+    figure img { display:block; width:100%; height:auto; margin:0; border:1px solid #d3dce5; border-radius:6px; }
+    figcaption { display:block; width:100%; font-size:14px; line-height:1.35; margin:7px 0 0; color:#555; text-align:left; overflow-wrap:break-word; }
     .aviso { background:#fff5db; border-left:4px solid #d49b15; padding:12px 17px; }
     table { width:100%; border-collapse:collapse; }
     th,td { border:1px solid #d7e1ea; padding:8px 12px; text-align:left; }
     th { background:var(--claro); color:var(--azul); }
-    footer { border-top:1px solid #d6e2eb; margin-top:28px; }
+    footer { border-top:1px solid #d6e2eb; margin-top:16px; }
     @media(max-width:700px) {
       .pagina { margin:0; padding:16px; }
-      .header-inner { padding:8px 14px; gap:12px; }
-      .header-logo { width:62px; }
-      .header-linha1 { font-size:0.9rem; }
-      .header-linha2 { font-size:0.82rem; }
       figure { width:70%; }
       h1 { font-size:26px; }
     }
   </style>
 </head>
 <body>
-<header class="site-header">
-  <div class="header-inner">
-    <a href="index.html" title="Voltar à página inicial">
-      <img src="logo-efmn74.PNG" alt="Logomarca da Ferrovia EFMN 74" class="header-logo">
-    </a>
-    <div class="header-texto">
-      <p class="header-linha1">Ferrovia EFMN 74 - Escala HO</p>
-      <p class="header-linha2">Construção, automação, memória e documentação</p>
-    </div>
-  </div>
-</header>
+<div id="cabecalho"></div>
+<script>
+  fetch('cabecalho.html')
+    .then(resposta => {
+      if (!resposta.ok) throw new Error('Falha ao carregar o cabeçalho');
+      return resposta.text();
+    })
+    .then(html => { document.getElementById('cabecalho').innerHTML = html; })
+    .catch(erro => console.error(erro));
+</script>
 <main class="pagina">
-  <a class="voltar" href="manual-indice.html">← Voltar ao índice</a>
+<article>
+  <a class="voltar" href="manual-indice.html">← Voltar</a>
   <h1>Como instalar e interligar um sensor Hall</h1>
   <p>A automação da Ferrovia EFMN 74 utiliza sensores Hall para detectar a passagem das locomotivas em pontos estratégicos da maquete. O sensor é instalado junto à via e identifica a presença do ímã fixado na parte inferior da locomotiva. Além da instalação física, é necessário fazer a interligação elétrica correta entre o sensor e a gaveta de controle responsável pela leitura do sinal.</p>
   <figure>
@@ -92,7 +82,8 @@
   <p>O código do programa da ESP32 para testar os sensores Hall S10–S14 está disponível na <a href="GA3-Testes-dos-sensores-Hall-S10-S14.html">Biblioteca → Programas da Esp32 → GA3 - Testes dos sensores Hall S10-S14</a>.</p>
   <h2>Considerações finais</h2>
   <p>A instalação correta dos sensores Hall e sua interligação às gavetas de controle permitem uma detecção confiável das locomotivas e facilitam a manutenção e a automação da Ferrovia EFMN 74.</p>
-  <footer><a class="voltar" href="manual-indice.html">← Voltar ao índice</a></footer>
+  <footer><a class="voltar" href="manual-indice.html">← Voltar</a></footer>
+</article>
 </main>
 </body>
 </html>
