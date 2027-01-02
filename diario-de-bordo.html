@@ -10,8 +10,6 @@
 :root {
 --bg: #f4f1ea;
 --ink: #222;
---dark: #151515;
---gold: #c89b2b;
 --line: #ded7c8;
 --link: #0056b3;
 --max: 1000px;
@@ -24,31 +22,6 @@ color: var(--ink);
 font-family: Georgia, "Times New Roman", serif;
 line-height: 1.35;
 }
-header {
-background: var(--dark);
-color: white;
-border-bottom: 4px solid var(--gold);
-}
-.header-inner {
-max-width: var(--max);
-margin: 0 auto;
-padding: 8px 20px;
-display: flex;
-align-items: center;
-justify-content: center;
-gap: 16px;
-font-family: Arial, Helvetica, sans-serif;
-}
-.header-logo {
-width: 72px;
-height: auto;
-display: block;
-margin: 0;
-flex: 0 0 auto;
-}
-.header-texto { text-align: left; }
-.header-linha1 { margin: 0; font-size: 0.95rem; font-weight: 600; }
-.header-linha2 { margin: 2px 0 0; font-size: 0.9rem; color: #d8d8d8; }
 main {
 max-width: var(--max);
 margin: 0 auto;
@@ -63,7 +36,7 @@ font-family: Arial, Helvetica, sans-serif;
 font-size: 1rem;
 font-weight: 600;
 }
-h1 { margin: 0 0 18px; font-size: 2.1rem; }
+h1 { margin: 0 0 18px; font-size: 2.1rem; font-weight: 700; }
 .intro { margin-bottom: 30px; font-size: 1.1rem; }
 .indice {
 padding: 18px 20px;
@@ -75,15 +48,18 @@ background: rgba(255,255,255,0.28);
 .indice ul { margin: 0; padding-left: 22px; }
 .indice a { color: var(--link); }
 article { padding: 14px 0; border-top: 1px solid var(--line); }
-article h2 { margin-top: 0; font-size: 1.35rem; }
+article h2 { margin-top: 0; font-size: 1.35rem; font-weight: 700; }
+article h3 { font-weight: 700; }
 article p { margin: 0.35em 0; }
+article ul, article ol { margin: 0.35em 0; }
+article li { margin: 0.15em 0; }
+article img { max-width: 100%; height: auto; }
 @media (max-width: 700px) {
-.header-inner { padding: 16px; }
 main { padding: 26px 16px 44px; }
 h1 { font-size: 1.75rem; }
 .intro { font-size: 1.05rem; }
 }
-.fotos-ga3 { display: flex; justify-content: center; align-items: flex-start; margin: 1em 0; }
+.fotos-ga3 { display: flex; justify-content: flex-start; align-items: flex-start; margin: 1em 0; }
 .fotos-ga3 figure + figure { margin-left: 12px !important; }
 .fotos-ga3 .figura-ga3 { width: 294px; max-width: calc(50% - 6px); margin: 0; }
 .figura-ga3 img { display: block; max-width: 100%; width: 100%; height: auto; }
@@ -95,28 +71,26 @@ article::after { content: ""; display: block; clear: both; }
 .figura-energia { float: left; width: 40%; max-width: 380px; margin: .25em 1.25em .75em 0; }
 .figura-energia img { display: block; width: 100%; height: auto; }
 .figura-energia figcaption { margin-top: .35em; font-size: .9rem; }
-@media (max-width: 700px) { .figura-energia { float: none; width: 100%; max-width: 380px; margin: 1em auto; } }
+@media (max-width: 700px) { .figura-energia { float: none; width: 100%; max-width: 380px; margin: 1em 0; } }
 .simbologia { width:100%; border-collapse:collapse; font-size:.9rem; }
 .simbologia th, .simbologia td { border:1px solid var(--line); padding:4px 7px; text-align:left; vertical-align:top; }
 .simbologia th { background:#e8e1d3; }
 </style>
 </head>
 <body>
-<header>
-<div class="header-inner">
-<a href="index.html"><img src="logo-efmn74.PNG" alt="Logomarca da Ferrovia EFMN 74" class="header-logo"></a>
-<div class="header-texto">
-<p class="header-linha1">Ferrovia EFMN 74 - Escala HO</p>
-<p class="header-linha2">Construção, automação, memória e documentação</p>
-</div>
-</div>
-</header>
+<div id="cabecalho"></div>
+<script>
+fetch('cabecalho.html', { cache: 'no-cache' })
+  .then(r => { if (!r.ok) throw new Error('Cabeçalho indisponível'); return r.text(); })
+  .then(html => { document.getElementById('cabecalho').innerHTML = html; })
+  .catch(erro => { console.error(erro); document.getElementById('cabecalho').textContent = 'EFMN 74'; });
+</script>
 <main>
 <p class="voltar-inicio">
 <a href="index.html">← Voltar</a>
 </p>
 <h1>Diário de Bordo - Parte 1/2</h1>
-<p style="margin:-10px 0 24px; font-size:.9rem;">(Atualizado em 30/12/26)</p>
+<p style="margin:-10px 0 24px; font-size:.9rem;">(Atualizado em 01/01/27)</p>
 <div class="intro">
 <p>Este Diário de Bordo registra sucintamente a evolução e as decisões da EFMN 74, por assunto, como memória do projeto e fonte de requisitos para o software.</p>
 </div>
@@ -162,6 +136,10 @@ article::after { content: ""; display: block; clear: both; }
 <tr><td>COM</td><td>Comum</td><td>Terminal de contato</td></tr>
 <tr><td>PIP</td><td>Protetor de inversão de polaridade</td><td>Proteção CC</td></tr>
 <tr><td>GND</td><td>Referência de tensão</td><td>Retorno CC</td></tr>
+<tr><td>SSD</td><td>Sistema de autodiagnóstico</td><td>Supervisão e alarmes</td></tr>
+<tr><td>RSSI</td><td>Intensidade do sinal recebido</td><td>Qualidade do Wi-Fi</td></tr>
+<tr><td>AF</td><td>Alto-falante</td><td>Efeitos sonoros</td></tr>
+<tr><td>PROTO A / B</td><td>Protoboards A e B</td><td>Montagem na GCP</td></tr>
 <tr><td>GPIO</td><td>Entrada/saída de uso geral</td><td>ESP32</td></tr>
 <tr><td>OA</td><td>Optoacoplador</td><td>Detecção de polaridade</td></tr>
 <tr><td>PWM</td><td>Modulação por largura de pulso</td><td>Comando de cargas</td></tr>
@@ -180,8 +158,9 @@ article::after { content: ""; display: block; clear: both; }
 <p>GA1, GA2 e GA3 serão instaladas próximas aos componentes de suas áreas, reduzindo os cabos de sinal e facilitando testes e manutenção.</p>
 <p>Adotada arquitetura distribuída: duas ESP32 na GCP e uma em cada gaveta de área. Na GCP, a ESP32-A concentrará a supervisão operacional, a comunicação com as áreas e a caixa-preta. A ESP32-B ficará dedicada ao comando da alimentação e dos modos de operação.</p>
 <p>As ESP32 das áreas comunicarão seus dados à GCP e terão software C++ próprio, permitindo desenvolvimento e testes independentes da GCP.</p>
-<p>A GES concentrará os efeitos sonoros com ESP32 e módulos próprios. As gavetas das áreas manterão sensores, desvios e iluminação. buzzers locais independentes.</p>
+<p>A GES concentrará os efeitos sonoros com ESP32 e módulos próprios. As gavetas das áreas manterão sensores, desvios e iluminação e alarmes sonoros locais independentes do Wi-Fi.</p>
 <p>Adotados os modos Analógico e Digital/DCC, preservando o uso das locomotivas existentes. O comando da GCP será inicialmente pelo iPhone, via Wi-Fi local e, posteriormente, pelo tablet. A TV continuará prevista para visualização da operação.</p>
+<p>O SSD será distribuído pelas gavetas. Cada gaveta terá autodiagnóstico e buzzer local independente do Wi-Fi, com envio de alarmes à GCP para supervisão no painel web.</p>
 <p>Dispensada a CCE externa de comando. A chave de segurança (CS) NF ficará sobre a mesa, e o botão físico REARME ficará na própria GCP.</p>
 </article>
 <article id="layout-componentes">
@@ -189,13 +168,8 @@ article::after { content: ""; display: block; clear: both; }
 <p>O desenho abaixo reúne o traçado, as três áreas de controle, os desvios e os sensores de presença da EFMN 74.</p>
 <p>D identifica desvios e S, sensores de presença. A escolha de sensores tipo Hall ou IV dependerá de instalação e confiabilidade em cada ponto.</p>
 <figure style="margin:1em 0">
-<iframe
-src="layout-e-componentes.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
-title="Esquema geral de desvios, sensores S e Áreas 1, 2 e 3"
-style="display:block; width:100%; aspect-ratio:16/9; height:auto; border:0; overflow:hidden;"
-loading="lazy">
-</iframe>
-<figcaption>Traçado da EFMN 74 com os desvios, os sensores de presença e os limites das três áreas de controle. A posição dos componentes poderá ser ajustada após os testes na via.</figcaption>
+<a href="layout-e-componentes.png"><img src="layout-e-componentes.png" alt="Traçado, desvios, sensores e Áreas 1, 2 e 3" style="display:block; width:100%; height:auto;" loading="lazy"></a>
+<figcaption>Traçado da EFMN 74 com os desvios, os sensores de presença e os limites das três áreas de controle. A posição dos componentes poderá ser ajustada após os testes na via. Clique para ampliar.</figcaption>
 </figure>
 <p><a href="layout-e-componentes.pdf">Abrir o desenho em PDF</a></p>
 </article>
@@ -203,7 +177,7 @@ loading="lazy">
 <h2>Alimentação elétrica e proteção</h2>
 <div style="display:flow-root;">
 <figure class="figura-energia" style="float:left; width:28%; max-width:260px; margin:.65em 1.25em .75em 0;">
-<a href="gcp-alimentacao-eletrica-115v.png"><img style="margin:0 auto; max-height:230px; width:auto; max-width:100%; object-fit:contain;" src="gcp-alimentacao-eletrica-115v.png" alt="Diagrama anterior de blocos da alimentação geral da GCP"></a>
+<a href="gcp-alimentacao-eletrica-115v.png"><img style="margin:0; max-height:230px; width:auto; max-width:100%; object-fit:contain;" src="gcp-alimentacao-eletrica-115v.png" alt="Diagrama anterior de blocos da alimentação geral da GCP"></a>
 <figcaption>Diagrama de blocos da alimentação geral da GCP. A revisão para comando via Wi-Fi está pendente. Clique para ampliar</figcaption>
 </figure>
 <p style="margin-top:.65em;"><strong>Filosofia adotada:</strong> alimentação protegida, setorizada e de fácil manutenção. Circuitos, proteções, terminais e bitolas serão detalhados nos projetos Elétrico e de Cabeamento.</p>
@@ -212,7 +186,7 @@ loading="lazy">
 <p><strong>Segurança e rearme:</strong> a CS interromperá a alimentação a jusante, independentemente do Wi-Fi e do software. O circuito de comando terá alimentação própria, independente das saídas de K1 e dos modos D/A. A abertura da CS ou a perda total de alimentação exigirá REARME físico local e, depois, comando LIGA pelo iPhone. REARME não energizará a maquete.</p>
 <h3>GCP — Relé K1 e proteção contra religamento automático</h3>
 <p><strong>Testes em bancada:</strong> relé K1 com bobina de 110 Vca e resistência medida de 2,80 kΩ. Confirmados acionamento, LED próprio do relé e continuidade dos contatos. Na vista superior do soquete, da esquerda para a direita: 1/2 (NF), 3/4 (NA), 5/6 (COM) e 7/8 (bobina).</p>
-<p>Desenergizado: continuidade entre 1–5 e 2–6, sem continuidade entre 3–5 e 4–6. Energizado: situação inversa. </p>
+<p>Desenergizado: continuidade entre 1–5 e 2–6, sem continuidade entre 3–5 e 4–6. Energizado: situação inversa.</p>
 <p><strong>Falta e retorno de energia:</strong> durante a autonomia do SMA, a alimentação poderá ser mantida. Esgotada a bateria ou aberta a CS, K1 deverá desenergizar e a tração deverá ser interrompida, sem religamento automático.</p>
 <p>Restabelecida a alimentação e fechada a CS, K1 deverá permanecer desligado até o REARME físico local seguido de LIGA pelo iPhone. A sequência e o circuito de retenção estão previstos, ainda sujeitos à validação.</p>
 <p><strong>Resultado:</strong> aprovado o funcionamento básico do relé em bancada, sem carga. Pendentes os testes de comutação repetida, o comando de K1 pela ESP32-B, o circuito de retenção, a sinalização, a capacidade dos contatos e a validação da proteção contra religamento.</p>
@@ -227,11 +201,14 @@ loading="lazy">
 <figcaption>GCP — proposta de comando do relé K1 via Wi-Fi. Sujeita à validação em bancada. Clique para ampliar.</figcaption>
 </figure>
 <h3>Seleção dos modos de operação e distribuição de baixa tensão</h3>
-<p><strong>Seleção virtual D–0–A:</strong> "D" habilita o sistema digital, "0" desabilita os dois modos e a tração e "A" habilita a GAR Frateschi. A proposta prevê dois contatores (KD e KA), com intertravamentos elétrico e mecânico independentes da ESP32-B. Toda mudança de modo deverá passar por "0" e confirmar o desligamento anterior antes da liberação do outro modo.</p>
-<p>Para o barramento geral, mantém-se prevista uma fonte dedicada de 115 Vca/5 Vcc na GCP. A fonte de 24 V e o buck, já ensaiados, serão usados inicialmente na bancada da ESP32-B, com o buck reajustado para 5 V. Consultar <a href="teste-fonte-24v-buck.html">Teste da fonte de 24 V com Buck</a>.</p>
+<p><strong>Seleção virtual D–0–A:</strong> "D" habilita o sistema digital, "0" desabilita os dois modos e a tração e "A" habilita a GAR Frateschi. A proposta prevê dois contatores (KD e KA), com intertravamentos elétrico e mecânico independentes da ESP32-B. Toda mudança de modo deverá passar por "0" e confirmar o desligamento anterior antes da liberação do outro modo. Comandos simultâneos de D e A deverão ser rejeitados. A confirmação será por contatos auxiliares de KD e KA, preferencialmente contatos espelho quando aplicáveis.</p>
+<p>Para o barramento geral, mantém-se prevista uma fonte dedicada de 115 Vca/5 Vcc na GCP. A fonte de 24 V e o buck, já ensaiados, serão usados inicialmente na bancada da ESP32-B, com o buck reajustado para 5 V. Consultar <a href="teste-fonte-24v-buck.html">Teste da fonte de 24 V com Buck</a>. Avaliar posteriormente o reaproveitamento do conjunto fonte de 24 V e buck na GES.</p>
 <p>Instalados os barramentos de L1, L2, +5 V e GND fechados em anel. O barramento de 5 V atende sensores e iluminação. Servos recebem alimentação das gavetas locais por meio do relé. Consultar <a href="#ga3-fontes">GA3 — Alimentação elétrica</a>.</p>
-<p><strong>Testes da ESP32-B:</strong> bancada em 5 Vcc, sem SMA, ESP32-A, K1, KD, KA ou tração. Ensaiar módulo de dois relés (compatibilidade com 3,3 V a confirmar), REARME e iPhone. Simular D e A com LEDs de baixa tensão, sem cargas de rede nos contatos.</p>
-<p>Simular LIGA/DESLIGA, passagem por "0", perda de Wi-Fi, abertura e fechamento da CS e falta/retorno de energia. Registrar os resultados antes da montagem definitiva.</p>
+<p><strong>Testes da ESP32-B:</strong> bancada em 5 Vcc, sem SMA, ESP32-A, K1, KD, KA ou tração. Utilizar tomada protegida a montante, DPS, CS NF e fonte de 24 V com buck ajustado e medido em 5 V antes de conectar a ESP32-B. Ensaiar módulo de dois relés (compatibilidade com 3,3 V a confirmar), REARME e iPhone. Simular D e A com LEDs de baixa tensão, sem cargas de rede nos contatos.</p>
+<p>Simular LIGA/DESLIGA, passagem por "0", perda de Wi-Fi, abertura e fechamento da CS e falta/retorno de energia. Registrar os resultados antes da montagem definitiva. Testes previstos após 05/01/27. Consultar <a href="gcp-teste-preliminar-wifi.html">Teste preliminar do comando da GCP via Wi-Fi</a>.</p>
+<h3>Supervisão elétrica da GCP</h3>
+<p>Prioridade do SSD: prever seis pontos de detecção isolada de presença de tensão CA — rede, saída do SMA, após CS, saída de K1 e saídas de KD e KA. A implementação depende da validação dos módulos isolados e do projeto elétrico.</p>
+<p>Prever realimentação dos contatos auxiliares de KD e KA. Em etapa posterior, supervisionar a tensão de 5 V, a corrente CC e a temperatura, conforme os componentes e limites a definir. Manter as proteções elétricas independentes do software.</p>
 <h3>Histórico da proteção e alimentação da GA3</h3>
 <p>Instalado o PIP (Protetor de Inversão de Polaridade) na GA3. Proteção contra curto e sobrecorrente foi definida no item acima Alimentação elétrica e proteção.</p>
 <p>Instalada barra de cobre GND na GA3. Padrão dos condutores: vermelho para +5 V e preto para GND, incluindo os jumpers de GND.</p>
@@ -256,12 +233,12 @@ loading="lazy">
 </ul>
 <p>Na GA3 foi adotado um relé para comandar em conjunto a alimentação dos cinco servos. MOSFETs destinados à iluminação e a outras cargas.</p>
 <p>A montagem, o cabeamento e os testes detalhados da GA3 serão mantidos no Guia de instalação e na documentação técnica.</p>
-<p>Mapa de comandos dos servos registrado na GA3: D5/GPIO13, D6/GPIO18, D8/GPIO19, D9/GPIO21 e D10/GPIO22. </p>
+<p>Mapa de comandos dos servos registrado na GA3: D5/GPIO13, D6/GPIO18, D8/GPIO19, D9/GPIO21 e D10/GPIO22.</p>
 <p>Aprovados em bancada cinco servos sem carga, pares aleatórios, dez ciclos, interrupção manual, buzzer e falha simulada com bloqueio e reconhecimento. Instalação mecânica e validação na via pendentes.</p>
 <p>Buzzer da GA3 aprovado: 3,24 V, três bipes, acionamento por nível baixo e silêncio ao término. Comando no GPIO25.</p>
 <p>Identificação atual dos conectores: X0 — 5 V/GND. X1 — +5 V dos servos pelo relé. X2 — LEDs. X3 — sinais dos servos. X4 — sinais Hall/IV. O antigo X2 de GND dos servos foi desativado.</p>
 <p>Confirmados GPIO23 → IN1, NO → X1 e MOSFET 1 PWM → GPIO26. Registrar o destino físico e a cor de VIN− no mapa de ligações.</p>
-<p>Aprovados os quatro MOSFETs em bancada (0 V desligado e aproximadamente 4,9 V ligado). Falta validar as cargas reais. Consultar <a href="biblioteca.html">Biblioteca</a> / <a href="GA3-Testes-dos-4-modulos-Mosfets.html">GA3 — Testes dos 4 módulos Mosfets</a>.</p>
+<p>Aprovados os quatro MOSFETs em bancada (0 V desligado e aproximadamente 4,9 V ligado). Falta validar as cargas reais. Consultar <a href="biblioteca.html">Biblioteca</a> / <a href="GA3-Testes-dos-4-modulos-Mosfets.html">GA3 — Testes dos 4 módulos MOSFETs</a>.</p>
 <h3 id="ga3-fontes">GA3 — Alimentação elétrica</h3>
 <p>A fonte de 5 V/10 A da GA3 alimenta a própria gaveta por X0 e, provisoriamente, o barramento geral de +5 V/GND até a conclusão da GCP. Os servos permanecem subordinados ao relé.</p>
 <p>O circuito de alimentação dos servos utiliza X0, fusível, PIP, relé e X1.</p>
@@ -273,21 +250,22 @@ loading="lazy">
 </figure>
 <figure class="figura-ga3">
 <img src="ga3-servos-gnd.png" alt="Ligação dos cinco retornos à barra GND sob a mesa" loading="lazy">
-<figcaption>Em uma junção separada, unir os fios de GND dos cinco servos. Ligar essa junção diretamente à barra GND sob a mesa com um único fio preto de 1,5 mm². </figcaption>
+<figcaption>Em uma junção separada, unir os fios de GND dos cinco servos. Ligar essa junção diretamente à barra GND sob a mesa com um único fio preto de 1,5 mm².</figcaption>
 </figure>
 </div>
-<h3>Montagem das próximas gavetas </h3>
+<h3>Montagem das próximas gavetas</h3>
 <div style="display:flow-root;">
 <figure class="figura-ga3" style="float:left;width:28%;max-width:252px;margin:0 1.25em .75em 0;">
-<img style="margin:0 auto; max-height:196px; width:auto; max-width:100%; object-fit:contain;" src="esp32-entre-protoboards.jpg" alt="ESP32 de 30 pinos entre duas protoboards" loading="lazy">
+<img style="margin:0; max-height:196px; width:auto; max-width:100%; object-fit:contain;" src="esp32-entre-protoboards.jpg" alt="ESP32 de 30 pinos entre duas protoboards" loading="lazy">
 </figure>
 <ol style="list-style-position:inside;padding-left:0;margin-top:0;">
-<p>Utilizar duas protoboards de 830 pontos, com ESP32 entre elas e acesso aos pinos.</p>
-<p>Fixar as protoboards na vertical, com acesso ao USB da ESP32 pela borda inferior do MDF.</p>
+<li>Utilizar duas protoboards de 830 pontos, com ESP32 entre elas e acesso aos pinos.</li>
+<li>Fixar as protoboards na vertical, com acesso ao USB da ESP32 pela borda inferior do MDF.</li>
 </ol>
 <p>Fixar provisoriamente os Sindais de baixa tensão com Tekbond 125. Parafusar após concluir a gaveta.</p>
 <p>As setas do desenho identificam os furos disponíveis para os jumpers.</p>
 <p>Aplicar esta solução às próximas gavetas. Manter a disposição atual da GA3.</p>
+<p><strong>GCP:</strong> montagem de duas ESP32 DevKit V1 de 30 pinos entre PROTO A e PROTO B. ESP32-A na posição inferior, com USB para baixo. ESP32-B na posição superior, com USB preferencialmente para cima (a confirmar na montagem). Afastar as antenas, posicionando-as em extremidades opostas e livres de obstruções.</p>
 </div>
 <div style="clear:both;"></div>
 </article>
@@ -298,32 +276,37 @@ loading="lazy">
 <p>Disponibilizado no site curso de C++ voltado ao ferromodelismo.</p>
 <p>Desenvolvido o conceito do testador TTD-01 para motores e sensores.</p>
 <p>ESP32 reconhecida pelo computador (USB-Enhanced-SERIAL CH9102/COM3) e GPIO25 testado.</p>
-  <p>A ESP32-B utilizará C++ no Arduino IDE e servidor HTML local, acessado pelo Safari do iPhone através de Wi-Fi, sem depender da internet. Definir o endereço IP e criar atalho na tela inicial. A interface será transferida posteriormente para o tablet.</p>
+<p>A ESP32-B utilizará C++ no Arduino IDE e servidor HTML local, acessado pelo Safari do iPhone através de Wi-Fi, sem depender da internet. Definir o endereço IP e criar atalho na tela inicial. A interface será transferida posteriormente para o tablet.</p>
 <p>Cada ESP32 terá firmware próprio e será gravada individualmente. Alterações locais não exigem regravar as demais.</p>
 <p>Atualizações: salvar, compilar, gravar a placa correspondente e realizar teste funcional.</p>
-  <p>Estudar futuramente a automação de compilação, gravação, monitor serial e testes com Arduino CLI ou PlatformIO.</p>
+<p>Estudar futuramente a automação de compilação, gravação, monitor serial e testes com Arduino CLI ou PlatformIO.</p>
 <p>Desenvolver e testar GA1, GA2 e GA3 independentemente da conclusão da GCP, com modo de bancada para simular respostas e comandos da supervisão.</p>
 <p>A comunicação deverá prever confirmação, tempo limite de resposta e tratamento seguro de indisponibilidade, sem travar as rotinas locais. A integração final será validada com a GCP.</p>
 <p>Aprovados os 19 servos dos desvios no teste individual em bancada.</p>
 <p>Calibrar cada desvio após instalação. Os valores lembrados de 67° e 97° não são posições confirmadas. O código original não está disponível. Os testes já aprovados permanecem válidos nas condições ensaiadas.</p>
-<p>Programas publicados na <a href="biblioteca.html">Biblioteca / Programas da ESP32</a>: <a href="GA3-Testes-dos-servos-SG90.html">GA3 — Testes dos servos SG90</a>, <a href="GA3-Testes-dos-sensores-Hall.html">GA3 — Testes dos sensores Hall S10–S14</a> e <a href="GA3-Testes-dos-4-modulos-Mosfets.html">GA3 — Testes dos 4 módulos Mosfets</a>. Publicação do código não equivale à aprovação dos sensores na via.</p>
+<p>Programas publicados na <a href="biblioteca.html">Biblioteca / Programas da ESP32</a>: <a href="GA3-Testes-dos-servos-SG90.html">GA3 — Testes dos servos SG90</a>, <a href="GA3-Testes-dos-sensores-Hall.html">GA3 — Testes dos sensores Hall S10–S14</a> e <a href="GA3-Testes-dos-4-modulos-Mosfets.html">GA3 — Testes dos 4 módulos MOSFETs</a>. Publicação do código não equivale à aprovação dos sensores na via.</p>
 <h3>Organização do software e revisão das rotinas</h3>
 <p>Organizar o software em funções com tarefas, entradas e saídas definidas.</p>
 <p>Se os dados de entrada e saída forem preservados, revisar apenas a rotina afetada e testar suas dependências.</p>
 <p>Se uma saída mudar, identificar e ajustar as rotinas dependentes. Registrar alterações, testes e pendências.</p>
 <p>Cada código terá PDF itemizado, explicando linhas ou blocos reais. Em caso de falha, indicar qual, onde, o que fazer e procedimentos de TESTE/REARME antes da liberação segura.</p>
-<p>Autodiagnóstico previsto: ESP32, Wi-Fi, Hall/IV, servos SG90, alimentações, curto e sobrecorrente, conforme dispositivos instalados.</p>
+<h3>SSD — Sistema de autodiagnóstico</h3>
+<p>Autodiagnóstico previsto: ESP32, Wi-Fi, Hall/IV, servos SG90, alimentações, curto e sobrecorrente, conforme dispositivos instalados. Os alarmes locais deverão funcionar mesmo sem Wi-Fi e ser transmitidos à GCP quando houver comunicação.</p>
+<p>Recursos internos sem hardware adicional: supervisão recíproca ESP32-A/B por heartbeat, watchdog, causa de reinicialização, RSSI, memória disponível e supervisão da comunicação com as gavetas.</p>
+<p>Em falha de comunicação, timeout ou divergência de estado, manter as funções locais de segurança e impedir comandos não confirmados. Registrar a ocorrência e indicar o procedimento de teste e rearme no painel.</p>
+<p>Prever sinalização no painel web e buzzer local. A supervisão elétrica será incorporada conforme os dispositivos e etapas definidos no item Alimentação elétrica e proteção.</p>
 <p>Em estudo emissor IV de 940 nm pela ESP32 da GCP para ligar a TV na inicialização ou pelo tablet, sem internet.</p>
 <h3>Caixa-preta da EFMN 74</h3>
 <p>Recebido o módulo microSD, previsto para a ESP32-A da GCP. Instalação e testes pendentes.</p>
 <p>A caixa-preta da EFMN 74 gravará automaticamente eventos e testes em CSV. Análises e relatórios em Word (DOC/DOCX) ou PDF.</p>
+<p>O SSD supervisionará a presença do microSD, sua disponibilidade e o resultado das gravações, sinalizando falhas e evitando considerar a operação de registro bem-sucedida sem confirmação.</p>
 <p>Consultar <a href="registro-e-analise-dos-testes-operacionais.html">Registro e análise dos testes operacionais</a>.</p>
 </article>
 <article id="sensores">
 <h2>Sensores de presença</h2>
 <p><strong>Filosofia adotada:</strong> registrar as decisões, instalações e resultados dos sensores. Consultar o <a href="estudo-preliminar-sensores.html">Estudo preliminar dos sensores</a> e as sequências operacionais no dB2.</p>
 <p>Adotado o padrão Sx para identificar os sensores de presença.</p>
-  <p>Adotados inicialmente sensores Hall A3144, com vermelho para alimentação, preto para GND e verde para sinal.</p>
+<p>Adotados inicialmente sensores Hall A3144, com vermelho para alimentação, preto para GND e verde para sinal.</p>
 <p>Revisado o posicionamento dos sensores e a numeração para reduzir pontos desnecessários sem comprometer a segurança.</p>
 <p>Disponíveis 40 sensores Hall. Destinados 19 à instalação inicial e os demais à reserva.</p>
 <p>Adquiridos 100 m de fio verde de 0,50 mm² para os sinais individuais.</p>
@@ -345,8 +328,8 @@ loading="lazy">
 <p>IV1 instalado fisicamente em S10/L2 com suportes em L, emissor na montanha e receptor na vegetação. Consultar <a href="teste-bancada-iv1.html">Teste em bancada do sensor infravermelho IV1</a>.</p>
 <p>Dois resistores de 4,7 kΩ em série entre si, na associação entre sinal e GND, apresentaram 3,20 a 3,22 V. Validar o sinal no Sindal da GA3 com feixe livre/interrompido e servos em funcionamento, sem conectar à ESP32.</p>
 <h3>Posição dos sensores na fronteira S2</h3>
-<img class="registro-foto" src="s2-hall-opt.png" alt="Hall e barreira infravermelha alinhados entre D18 e D6">
-<p><strong>Fronteira S2 entre D18 e D6:</strong> Hall e feixe IV alinhados na mesma seção da via, com possível diferença no instante de detecção.</p>
+<img class="registro-foto" src="s2-hall-opt.png" alt="Registro histórico do Hall e da barreira infravermelha na fronteira S2">
+<p><strong>Fronteira S2 entre A1 e A3:</strong> Hall e feixe IV alinhados na mesma seção da via, com possível diferença no instante de detecção. A identificação anterior entre D18 e D6 consta do desenho histórico. Como D18 foi cancelado, confirmar a referência atual no layout antes da instalação.</p>
 <p>S2 pertence à GA1. Testar a redundância em entradas independentes, incluindo divergências e perda de comunicação. Eventual leitura pela GA3 será provisória.</p>
 </article>
 <p class="voltar-final"><a href="index.html">← Voltar</a></p>
