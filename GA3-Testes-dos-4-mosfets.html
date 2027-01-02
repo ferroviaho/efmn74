@@ -7,35 +7,36 @@
 <style>
 :root { --azul:#153e66; --claro:#eaf2f9; --texto:#263543; }
 * { box-sizing:border-box; }
-body { margin:0; color:var(--texto); background:#f4f1ea; font:17px/1.65 Arial,Helvetica,sans-serif; }
-.site-header { background:#151515; border-bottom:4px solid #c89b2b; color:#fff; }
-.header-inner { max-width:1050px; margin:auto; padding:8px 20px; display:flex; align-items:center; justify-content:center; gap:18px; }
-.header-logo { display:block; width:72px; height:auto; }
-.header-texto { text-align:center; font-family:Arial,Helvetica,sans-serif; }
-.header-linha1 { margin:0; font-size:22px; font-weight:bold; }
-.header-linha2 { margin:2px 0 0; font-size:14px; color:#ddd; }
-.pagina { max-width:1050px; margin:20px auto; background:#fffdf8; padding:30px 40px 40px; border-radius:10px; }
-h1 { color:var(--azul); font-size:30px; line-height:1.2; text-align:left; }
-h2 { color:var(--azul); font-size:21px; margin-top:25px; padding-bottom:5px; border-bottom:1px solid #d6e2eb; }
+body { margin:0; color:var(--texto); background:#f4f1ea; font:17px/1.35 Arial,Helvetica,sans-serif; }
+article p { margin:0.35em 0; }
+article, article h1, article h2, article ul, article ol { text-align:left; }
+article figure { margin:1em auto; text-align:center; }
+article figure img { max-width:100%; height:auto; }
+article figcaption { text-align:center; }
+.pagina { max-width:1050px; margin:20px auto; background:#fffdf8; padding:30px 40px 40px; border-radius:10px; text-align:left; }
+h1 { color:var(--azul); font-size:30px; font-weight:bold; line-height:1.2; text-align:left; }
+h2 { color:var(--azul); font-size:21px; margin:1em 0 0.35em; font-weight:bold; padding-bottom:5px; border-bottom:1px solid #d6e2eb; }
 a { color:var(--azul); }
 .voltar { display:inline-block; font-weight:bold; text-decoration:none; margin:10px 0; }
-table { width:100%; border-collapse:collapse; }
+table { width:auto; max-width:100%; border-collapse:collapse; }
 th,td { border:1px solid #d7e1ea; padding:8px 12px; text-align:left; }
 th { background:var(--claro); color:var(--azul); }
 pre { white-space:pre; overflow-x:auto; background:#eef2f6; border-left:4px solid var(--azul); padding:18px; font:13px/1.5 Consolas,'Courier New',monospace; }
 .aviso { background:#fff5db; border-left:4px solid #d49b15; padding:12px 17px; }
 footer { border-top:1px solid #d6e2eb; margin-top:28px; }
-@media(max-width:640px) { .pagina { margin:0; padding:16px; } .header-inner { padding:7px 12px; gap:12px; } .header-logo { width:72px; } .header-linha1 { font-size:17px; } .header-linha2 { font-size:12px; } h1 {font-size:25px;} }
+@media(max-width:640px) { .pagina { margin:0 auto; padding:16px; } h1 {font-size:25px;} th,td {padding:6px;} }
 </style>
 </head>
 <body>
-<header class="site-header">
-  <div class="header-inner">
-    <a href="index.html" title="Voltar à página inicial"><img class="header-logo" src="logo-efmn74.PNG" alt="Logomarca da Ferrovia EFMN 74"></a>
-    <div class="header-texto"><p class="header-linha1">Ferrovia EFMN 74 - Escala HO</p><p class="header-linha2">Construção, automação, memória e documentação</p></div>
-  </div>
-</header>
+<div id="cabecalho"></div>
+<script>
+fetch("cabecalho.html")
+  .then(resposta => { if (!resposta.ok) throw new Error("Cabeçalho indisponível"); return resposta.text(); })
+  .then(html => { document.getElementById("cabecalho").innerHTML = html; })
+  .catch(erro => console.error(erro));
+</script>
 <main class="pagina">
+<article>
 <a class="voltar" href="biblioteca.html">&larr; Voltar </a>
 <h1>GA3 – Testes dos 4 Mosfets</h1>
 <p>Código-fonte de referência dos testes realizados nos quatro módulos Mosfet da GA3.</p>
@@ -96,6 +97,7 @@ void loop() {
 <tr><td>Mosfet 4</td><td>Funcionamento confirmado no encerramento dos ensaios</td><td>Aprovado</td></tr>
 </tbody></table>
 <footer><a class="voltar" href="biblioteca.html">&larr; Voltar </a></footer>
+</article>
 </main>
 </body>
 </html>
