@@ -102,7 +102,7 @@ fetch('cabecalho.html')
 </p>
 
 <h1>Diário de Bordo - Parte 2/2</h1>
-<p style="margin:-10px 0 24px; font-size:.9rem;">(Atualizado em 31/12/26)</p>
+<p style="margin:-10px 0 24px; font-size:.9rem;">(Atualizado em 01/01/27)</p>
 
 <div class="indice">
 <h2>Assuntos</h2>
@@ -1092,7 +1092,7 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <li><strong>Relé K1 — PDF.</strong> Finalizar os ensaios e publicar o PDF definitivo.</li>
 <li><strong>Relé K1 — página.</strong> Separar os resultados históricos na Biblioteca das interligações na Documentação → GCP.</li>
 <li><strong>Biblioteca e Documentação.</strong> Conferir títulos e links transferidos. Manter apenas documentos finais na Biblioteca.</li>
-<li><strong>Padronização.</strong> Aplicar os padrões do Registro de informações guardadas às páginas novas e revisadas.</li>
+<li><strong>Padronização.</strong> Aplicar as definições de cabeçalho, CSS e navegação do Registro de informações guardadas.</li>
 </ol>
 </article>
 
@@ -1103,9 +1103,9 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <table class="registro-tabela">
 <thead><tr><th>Nº</th><th>Informação guardada</th><th>Como utilizar</th><th>Quando utilizar</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>Utilizar o cabeçalho cabecalho.html nas páginas do site.</td><td>Carregar o cabeçalho comum, sem duplicá-lo.</td><td>Em páginas novas e revisões.</td></tr>
-<tr><td>2</td><td>Manter o padrão de alinhamento das páginas.</td><td>Preservar margens e alinhamentos do site.</td><td>Ao criar ou revisar páginas.</td></tr>
-<tr><td>3</td><td>Padronizar as entrelinhas conforme o dB1 de 30/12/26.</td><td>Usar 1,35 e parágrafos com margem de 0,35em.</td><td>Em todas as revisões e páginas novas.</td></tr>
+<tr><td>1</td><td>Utilizar exclusivamente o cabeçalho comum <code>cabecalho.html</code>.</td><td>Carregar com <code>fetch()</code> no início do corpo da página. O arquivo comum contém a marcação e o CSS do cabeçalho. Não duplicar o cabeçalho nem definir CSS local conflitante para <code>header</code>, <code>.efmn-topo</code> ou <code>#cabecalho img</code>.</td><td>Em páginas novas e revisões.</td></tr>
+<tr><td>2</td><td>Manter margens, alinhamentos e imagens conforme o padrão do site.</td><td>Área principal com largura máxima de 1000px, centralizada. Textos alinhados à esquerda e imagens à esquerda quando aplicável. Imagens com largura máxima de 100% e altura automática.</td><td>Em páginas novas e revisões.</td></tr>
+<tr><td>3</td><td>Padronizar as entrelinhas e os parágrafos conforme o dB1.</td><td>Aplicar <code>body { line-height: 1.35; }</code> e <code>article p { margin: 0.35em 0; }</code>. Manter listas e tabelas compactas.</td><td>Em páginas novas e revisões.</td></tr>
 <tr><td>4</td><td>Entregar códigos HTML em arquivos Word quando solicitado.</td><td>Inserir o código completo e copiável no DOCX.</td><td>Quando solicitado HTML no Word.</td></tr>
 <tr><td>5</td><td>Manter dB1 e dB2 sucintos.</td><td>Registrar decisões, evolução e testes sem repetir detalhes técnicos.</td><td>Em toda revisão dos Diários.</td></tr>
 <tr><td>6</td><td>Numerar as pendências, limitando-as a duas linhas.</td><td>Escrever somente a ação a executar.</td><td>Ao atualizar Falta fazer…</td></tr>
@@ -1114,6 +1114,9 @@ yQWtZEQDTkpuiIB3KCiICb2UXREAHFSiIBxS6IgFwh7ERARxREQEpbmiIACOKXuURASbKOaIgAtdLXRE
 <tr><td>9</td><td>Iniciar com maiúscula textos após itemização.</td><td>Usar inicial maiúscula após o marcador ou rótulo.</td><td>Na elaboração de listas.</td></tr>
 <tr><td>10</td><td>Interpretar “pp” como passo a passo.</td><td>Aplicar a abreviatura aos pedidos de orientação.</td><td>Quando solicitado um pp.</td></tr>
 <tr><td>11</td><td>Utilizar o multifilar aprovado como referência visual para desenhos elétricos.</td><td>Manter clareza, organização e identificação conforme o modelo aprovado.</td><td>Ao elaborar ou revisar diagramas elétricos.</td></tr>
+<tr><td>12</td><td>Manter as definições visuais do cabeçalho compartilhado.</td><td>Fundo preto <code>#000</code>, texto branco <code>#fff</code>, borda inferior dourada de 4px <code>#c9a227</code>, logomarca com largura de 72px e altura automática. Fonte Arial e bloco de texto alinhado à esquerda, ao lado da logomarca. O CSS pertence a <code>cabecalho.html</code>.</td><td>Em páginas novas e revisões.</td></tr>
+<tr><td>13</td><td>Manter o CSS básico do conteúdo.</td><td>Fundo bege-claro <code>#f4f1ea</code>, texto <code>#222</code>, links <code>#0056b3</code>, fonte Georgia/Times New Roman. Títulos em negrito (<code>font-weight: 700</code>) e título principal destacado.</td><td>Em páginas novas e revisões.</td></tr>
+<tr><td>14</td><td>Inserir o link ← Voltar no topo e na base de cada página.</td><td>Os dois links devem retornar à página de origem. Preservar os nomes de arquivos e os endereços dos links.</td><td>Em páginas novas e revisões.</td></tr>
 </tbody>
 </table>
 </div>
